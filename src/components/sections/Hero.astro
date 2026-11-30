@@ -7,27 +7,66 @@ interface Props {
 }
 
 const { t } = Astro.props;
+const workflow = [
+  ['channel', 'WhatsApp'],
+  ['orchestrator', 'n8n'],
+  ['handler', 'AI agent'],
+  ['lookup', 'ordersApi'],
+  ['fallback', t.editorFallback]
+];
 ---
 
-<section data-section="opening" aria-labelledby="title" class="container-page proposal-opening">
-  <p class="proposal-kicker text-sm font-semibold text-accent-strong">{t.side}</p>
-  <div class="min-w-0">
-    <h1 id="title" class="max-w-[16ch] text-display wrap-anywhere">{t.title}</h1>
-    <p class="mt-5 max-w-lg text-base leading-relaxed text-muted sm:text-lg">{t.lead}</p>
+<section data-section="opening" aria-labelledby="title" class="relative isolate overflow-hidden bg-white">
+  <div class="hero-glow pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="container-page grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16 lg:py-24">
+    <div class="min-w-0">
+      <p class="inline-flex items-center gap-2 rounded-full border border-line bg-white/80 px-3.5 py-1.5 text-xs font-medium text-muted">
+        <span class="size-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+        {t.side}
+      </p>
+      <h1 id="title" class="mt-5 max-w-[15ch] text-display wrap-anywhere">{t.title}</h1>
+      <p class="mt-5 max-w-lg text-base leading-relaxed text-muted sm:text-lg">{t.lead}</p>
 
-    <div class="mt-7 flex flex-wrap gap-3">
-      <a href="#contact" class="btn btn-primary min-h-11">
-        {t.action}
-        <Icon name="arrowRight" class="size-4 shrink-0" />
-      </a>
-      <a href="#services" class="btn btn-ghost min-h-11">
-        {t.viewServices}
-        <Icon name="arrowDown" class="size-4 shrink-0" />
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="#contact" class="btn btn-primary min-h-11">
+          {t.action}
+          <Icon name="arrowRight" class="size-4 shrink-0" />
+        </a>
+        <a href="#services" class="btn btn-ghost min-h-11">
+          {t.viewServices}
+        </a>
+      </div>
+
+      <a href="#project" class="mt-7 flex max-w-md items-start gap-4 rounded-2xl border border-line bg-white/85 p-4 transition-colors hover:border-accent/50 hover:bg-white">
+        <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent-strong">
+          <Icon name="layers" class="size-5" />
+        </span>
+        <span class="min-w-0 wrap-anywhere">
+          <span class="block font-mono text-eyebrow leading-snug text-accent-strong uppercase">{t.projectLabel}</span>
+          <span class="mt-1 block text-sm font-semibold text-ink">{t.projectTitle}</span>
+          <span class="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-ink">
+            {t.viewProject}
+            <Icon name="arrowRight" class="size-4" />
+          </span>
+        </span>
       </a>
     </div>
-    <a href="#project" class="mt-3 inline-flex min-h-11 max-w-full items-center gap-2 rounded-sm text-sm font-semibold text-accent-strong underline decoration-accent/40 underline-offset-4 hover:decoration-current">
-      {t.viewProject}: {t.projectTitle}
-      <Icon name="arrowUpRight" class="size-4 shrink-0" />
-    </a>
+
+    <figure class="hero-editor mx-auto w-full min-w-0 max-w-lg overflow-hidden rounded-4xl border border-ink/10 bg-ink text-white shadow-float">
+      <figcaption class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-white/15 px-5 py-4 sm:px-6">
+        <span class="flex items-center gap-2 font-mono text-xs text-white/75">
+          <span class="size-2.5 rounded-full bg-white/20" aria-hidden="true"></span>
+          <span class="size-2.5 rounded-full bg-white/20" aria-hidden="true"></span>
+          <span class="mr-2 size-2.5 rounded-full bg-white/20" aria-hidden="true"></span>
+          workflow.ts
+        </span>
+        <span class="font-mono text-xs text-mint">{t.flowLabel}</span>
+      </figcaption>
+      <pre class="px-5 py-6 font-mono text-xs leading-7 whitespace-pre-wrap wrap-anywhere text-white/85 sm:px-6 sm:text-sm"><code><span class="text-mint">const</span>{' workflow = {\n'}{workflow.map(([key, value]) => <>{`  ${key}: `}<span class="text-accent-soft">{`'${value}'`}</span>{',\n'}</>)}{'};'}</code></pre>
+      <p class="flex items-center gap-2 border-t border-white/15 px-5 py-3 font-mono text-xs leading-relaxed text-white/75 sm:px-6">
+        <span class="size-1.5 shrink-0 rounded-full bg-mint" aria-hidden="true"></span>
+        {t.flowTitle}
+      </p>
+    </figure>
   </div>
 </section>

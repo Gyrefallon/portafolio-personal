@@ -18,8 +18,8 @@ The selected direction is [Propuesta abierta](design/portfolio-freelance/01-prop
 ## Composition
 
 - An in-flow header carries the name, language switch and section links. Links remain at least 44px tall and switch to a grid at smaller widths with no swipe-only navigation.
-- The opening pairs a narrow identity column with the offer and the primary contact action. Secondary links lead to services and the real client case.
+- The opening pairs the offer and primary contact action with an illustrative workflow in a dark code-editor frame. Secondary links lead to the services and the real client case. The code is static, readable text, not a live editor or a claim about delivered work.
 - Services, experience and project proof use inset sheets with ruled rows. The illustrative WhatsApp flow lives alongside the four services, distinct from the anonymous loyalty project and experience timeline.
 - A static, wrapping technology list and a three-step engagement process lead to the contact closing and the ruled footer. The contact form's behavior is unchanged.
-- The opening and editorial rows use a 1:2 grid at medium widths and up, and otherwise stack in source order. The core offer and actions do not depend on motion or hover.
+- The opening uses two columns at wide widths, while editorial rows keep their 1:2 grid at medium widths and up. Both stack in source order on narrow screens. The offer, code example, and actions do not depend on motion or hover. The editor has a one-time, transform-only entrance when reduced motion is not requested; the code remains visible throughout.
 - No raster assets, fabricated screenshots, testimonials or metrics are used.

@@ -89,17 +89,8 @@
     @apply py-20 sm:py-24 lg:py-28;
   }
 
-  .proposal-opening,
   .proposal-row {
     @apply grid min-w-0 gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-10 lg:gap-14;
-  }
-
-  .proposal-opening {
-    @apply items-start py-12 sm:py-16 lg:py-24;
-  }
-
-  .proposal-kicker {
-    @apply max-w-[24ch] md:pt-2;
   }
 
   .proposal-sheet {
@@ -172,6 +163,18 @@
 
 @utility hero-glow {
   background: radial-gradient(52% 52% at 68% 32%, var(--color-accent-soft) 0%, transparent 72%);
+}
+
+/* Keep the code readable from the first frame; only its frame moves. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-editor {
+    transform: translateY(0);
+    transition: transform 300ms var(--ease-expo);
+  }
+
+  @starting-style {
+    .hero-editor { transform: translateY(0.5rem); }
+  }
 }
 
 /* Progressive enhancement: sections settle into place as they enter the

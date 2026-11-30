@@ -13,6 +13,7 @@ export const content = {
     lead: 'Diseño agentes de IA, chatbots para WhatsApp e integraciones con n8n. Si tu operación necesita un sistema propio, también desarrollo software a medida.',
     action: 'Hablemos de tu proyecto', ctaShort: 'Hablemos', viewProject: 'Ver proyecto', viewServices: 'Ver servicios',
     flowLabel: 'Ejemplo de automatización',
+    editorFallback: 'Derivar al equipo',
     flowTitle: 'De una consulta al siguiente paso',
     flow: [
       ['Llega un mensaje por WhatsApp', 'Un cliente quiere saber en qué estado está su pedido.'],
@@ -95,6 +96,7 @@ export const content = {
     lead: 'I build AI agents, WhatsApp chatbots and n8n integrations. If your team needs a system of its own, I also build custom software.',
     action: 'Let’s talk about your project', ctaShort: 'Let’s talk', viewProject: 'View project', viewServices: 'Explore services',
     flowLabel: 'Example automation',
+    editorFallback: 'Hand off to the team',
     flowTitle: 'From a customer question to the next action',
     flow: [
       ['A WhatsApp message comes in', 'A customer wants to know the status of their order.'],
