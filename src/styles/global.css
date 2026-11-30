@@ -101,6 +101,10 @@
     @apply rounded-4xl bg-canvas p-6 sm:p-10 lg:p-14;
   }
 
+  .proposal-paper-dark {
+    @apply rounded-4xl border border-white/[0.08] bg-ink p-6 text-white shadow-float sm:p-10 lg:p-14;
+  }
+
   .proposal-row {
     @apply border-t border-accent/25 py-5 wrap-anywhere sm:py-6;
   }
@@ -115,6 +119,10 @@
 
   .btn-primary {
     @apply bg-ink px-6 py-3.5 text-white shadow-card hover:-translate-y-0.5 hover:bg-ink-soft hover:shadow-float disabled:translate-y-0 disabled:cursor-progress disabled:opacity-60;
+  }
+
+  .btn-accent {
+    @apply bg-accent px-6 py-3.5 text-white shadow-card hover:bg-accent-strong hover:shadow-float motion-safe:hover:-translate-y-0.5 disabled:translate-y-0 disabled:cursor-progress disabled:opacity-60;
   }
 
   .btn-ghost {
@@ -165,7 +173,7 @@
   background: radial-gradient(52% 52% at 68% 32%, var(--color-accent-soft) 0%, transparent 72%);
 }
 
-/* Keep the code readable from the first frame; only its frame moves. */
+/* Keep the conversation readable from the first frame; only its frame moves. */
 @media (prefers-reduced-motion: no-preference) {
   .hero-editor {
     transform: translateY(0);
@@ -185,7 +193,7 @@
     .reveal {
       animation: reveal-up linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 26%;
+      animation-range: entry 0% entry 35%;
     }
   }
 }

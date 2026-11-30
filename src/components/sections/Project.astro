@@ -1,33 +1,36 @@
 ---
-import type { PortfolioContent } from '../../content/portfolio';
+import type { PortfolioContent, ProjectCase } from '../../content/portfolio';
+import SectionHeading from '../ui/SectionHeading.astro';
 import Icon from '../ui/Icon.astro';
 
-interface Props {
-  t: PortfolioContent;
-}
-
+interface Props { t: PortfolioContent }
 const { t } = Astro.props;
+const projects: ProjectCase[] = t.projects;
 ---
 
-<section id="project" class="container-page proposal-sheet scroll-mt-20" aria-labelledby="project-title">
-  <div class="proposal-paper">
-    <p class="flex items-center gap-2 font-mono text-eyebrow text-accent-strong uppercase">
-      <Icon name="lock" class="size-3.5 shrink-0" />
-      {t.projectLabel}
-    </p>
-    <h2 id="project-title" class="mt-5 text-h2">{t.projectTitle}</h2>
-    <p class="mt-4 max-w-xl leading-relaxed text-muted">{t.projectIntro}</p>
-
-    <div class="proposal-row mt-8">
-      <ul class="min-w-0 space-y-2" role="list">
-        {t.projectHighlights.map((highlight) => (
-          <li class="flex items-start gap-2 text-sm leading-relaxed text-ink">
-            <Icon name="check" class="mt-0.5 size-4 shrink-0 text-accent-strong" />
-            <span>{highlight}</span>
-          </li>
-        ))}
-      </ul>
-      <p class="max-w-[60ch] text-sm leading-relaxed text-muted">{t.projectDetails}</p>
+<section id="projects" class="container-page proposal-sheet scroll-mt-6" aria-labelledby="projects-title">
+  <div class="proposal-paper-dark">
+    <SectionHeading index="02" label={t.nav[1]} title={t.projectsTitle} titleId="projects-title" tone="dark" />
+    <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+      {projects.map((project) => (
+        <article class="flex min-w-0 flex-col rounded-3xl border border-white/15 bg-white/[0.04] p-5 sm:p-8">
+          <p class="flex items-start gap-2 font-mono text-xs leading-relaxed text-mint">
+            <Icon name={project.icon} class="mt-0.5 size-4 shrink-0" />{project.label}
+          </p>
+          <h3 class="mt-3 text-xl font-semibold tracking-tight text-white">{project.title}</h3>
+          <p class="mt-3 text-sm leading-relaxed text-white/75">{project.description}</p>
+          <ul class="mt-5 space-y-2" role="list">
+            {project.highlights.map((highlight) => (
+              <li class="flex items-start gap-2 text-sm leading-relaxed text-white/80"><Icon name="check" class="mt-0.5 size-4 shrink-0 text-mint" />{highlight}</li>
+            ))}
+          </ul>
+          <p class="mt-5 border-t border-white/15 pt-4 text-xs leading-relaxed text-white/75">{project.note}</p>
+          {project.href && project.hrefLabel && <a href={project.href} class="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-mint underline underline-offset-4">{project.hrefLabel}</a>}
+          <ul class="mt-auto flex flex-wrap gap-2 pt-5" role="list">
+            {project.stack.map((item) => <li class="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 font-mono text-xs text-mint">{item}</li>)}
+          </ul>
+        </article>
+      ))}
     </div>
   </div>
 </section>

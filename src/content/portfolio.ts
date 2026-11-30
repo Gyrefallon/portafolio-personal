@@ -1,8 +1,5 @@
 export type Language = 'es' | 'en';
 
-// Language-neutral tools shown below the work examples.
-export const stack = ['.NET', 'C#', 'Oracle PL/SQL', 'Azure', 'Databricks', 'Jenkins', 'REST APIs', 'MySQL', 'TypeScript'];
-
 export const siteProfile = {
   name: 'Gonzalo Peña Páez',
   initials: 'GP',
@@ -17,29 +14,56 @@ export const siteProfile = {
   avatarPath: ''
 };
 
+export interface ProjectCase {
+  icon: string;
+  label: string;
+  title: string;
+  description: string;
+  highlights: string[];
+  note: string;
+  stack: string[];
+  href?: string;
+  hrefLabel?: string;
+}
+
 export const content = {
   es: {
+    description: 'Desarrollo freelance de agentes de IA, chatbots para WhatsApp, integraciones con n8n y software a medida para empresas y equipos.',
+    skip: 'Saltar al contenido', navLabel: 'Navegación principal', languages: 'Idioma',
+    nav: ['Servicios', 'Proyectos', 'Experiencia', 'Contacto'],
+    side: 'Desarrollo freelance',
+    title: 'Automatiza tareas. Conecta tus sistemas.',
+    lead: 'Reduce el trabajo manual y responde más rápido con agentes de IA, chatbots para WhatsApp, integraciones con n8n y software a medida.',
+    action: 'Hablemos de tu proyecto',
+    viewCases: 'Ver casos',
+    credibility: ['+3 años en sistemas empresariales', 'Español nativo e inglés C1'],
     seo: {
       title: 'Automatización, IA y software freelance',
       jobTitle: 'Desarrollador de software freelance',
       serviceName: 'Automatización y desarrollo de software freelance',
       imageAlt: 'Gonzalo Peña Páez: agentes de IA, WhatsApp, n8n y software a medida.'
     },
-    description: 'Desarrollo freelance de agentes de IA, chatbots para WhatsApp, integraciones con n8n y software a medida para empresas y equipos.',
-    skip: 'Saltar al contenido', navLabel: 'Navegación principal', languages: 'Idioma',
-    nav: ['Servicios', 'Experiencia', 'Proyecto', 'Contacto'],
-    side: 'Gonzalo Peña Páez · Desarrollo freelance',
-    title: 'Automatiza tareas. Conecta tus sistemas.',
-    lead: 'Diseño agentes de IA, chatbots para WhatsApp e integraciones con n8n. Si tu operación necesita un sistema propio, también desarrollo software a medida.',
-    action: 'Hablemos de tu proyecto', ctaShort: 'Hablemos', viewProject: 'Ver proyecto', viewServices: 'Ver servicios',
+    demo: {
+      label: 'Ejemplo de automatización', title: 'Asistente WhatsApp', subtitle: 'Conectado a tu operación', badge: 'n8n + IA',
+      customerLabel: 'Cliente · 10:14', question: 'Hola, ¿en qué estado está el pedido #4821?',
+      steps: ['n8n · Consulta API de ventas', 'Agente IA · Valida estado'], botLabel: 'Bot · 10:14 (2 s)',
+      answer: '¡Hola! Tu pedido #4821 salió hoy y llega mañana antes de las 14:00. ¿Te ayudo con algo más?',
+      handoff: 'Si falta un dato o surge una excepción, se deriva a tu equipo con resumen.'
+    },
     flowLabel: 'Ejemplo de automatización',
-    editorFallback: 'Derivar al equipo',
-    flowTitle: 'De una consulta al siguiente paso',
+    flowTitle: 'Otro flujo habitual: de consulta web a CRM y borrador listo',
     flow: [
-      ['Llega un mensaje por WhatsApp', 'Un cliente quiere saber en qué estado está su pedido.'],
-      ['El bot consulta el estado', 'Un flujo en n8n busca el pedido en el sistema de ventas.'],
-      ['El cliente recibe una respuesta', 'Si faltan datos o hay una excepción, la consulta pasa a tu equipo.']
+      ['Llega una consulta', 'Un cliente escribe desde tu web o por correo pidiendo soporte o cotización.'],
+      ['n8n ordena y el agente prepara', 'Registra los datos en tu CRM y redacta una respuesta usando tu documentación interna.'],
+      ['Tu equipo recibe el borrador', 'El responsable recibe el aviso con contexto para revisar y responder sin copiar datos a mano.']
     ],
+    askService: 'Consultar este servicio',
+    midCta: {
+      title: '¿Tienes un proceso manual que te quita horas cada semana?',
+      text: 'Cuéntame cómo funciona hoy y te propongo el primer paso más simple para automatizarlo.',
+      action: 'Cuéntame tu caso'
+    },
+    processLabel: 'Proceso',
     servicesTitle: '¿Qué necesitas resolver?',
     servicesIntro: 'Podemos empezar por un proceso puntual o combinar varias piezas si el problema lo requiere.',
     services: [
@@ -63,19 +87,27 @@ export const content = {
       { title: 'Socius / Santander Cloud', date: 'Jul 2023 — Mar 2024', text: 'Modernización en Azure con Data Factory y Databricks, desarrollo de APIs REST en .NET 6 y trabajo con Jenkins.' },
       { title: 'Socius / Actiobiz', date: 'May — Jul 2023', text: 'Desarrollo de un sistema de gestión interno con Angular 13, TypeScript, .NET Core, C# y MySQL.' }
     ],
-    skillsTitle: 'Herramientas y formación',
     toolsTitle: 'Herramientas',
     educationTitle: 'Formación',
-    skills: 'C# · VB.NET · .NET Framework y .NET 6 · ASP.NET · APIs REST · Oracle PL/SQL · MySQL · Azure Data Factory · Databricks · Jenkins CI/CD · Git · Jira · Angular 13 · TypeScript',
+    toolGroups: [
+      { title: 'Automatización e IA', items: ['n8n', 'Agentes de IA (LLMs)', 'RAG', 'WhatsApp Business API', 'Webhooks', 'Integraciones API'] },
+      { title: 'Backend y Cloud', items: ['C#', '.NET 6 / .NET Framework', 'VB.NET', 'ASP.NET', 'APIs REST', 'Oracle PL/SQL', 'MySQL', 'Azure Data Factory', 'Databricks', 'Jenkins CI/CD', 'TypeScript', 'Angular 13', 'Git', 'Jira'] }
+    ],
     education: 'Ingeniería en Informática, INACAP (título obtenido en 2026). Formación previa en aplicaciones web y telecomunicaciones y redes. Español nativo e inglés C1.',
-    projectLabel: 'Proyecto de cliente · Identidad reservada',
-    projectTitle: 'Una plataforma de fidelización y referidos.',
-    projectIntro: 'Un proyecto real de cliente que reúne un portal, puntos y campañas, conectado con una plataforma de ventas.',
-    projectHighlights: ['Portal de fidelización y referidos.', 'Puntos y campañas para clientes.', 'Integración con una plataforma de ventas.'],
-    projectDetails: 'El nombre del cliente y el de la plataforma de ventas se mantienen en reserva hasta contar con autorización para divulgarlos. No se incluyen capturas ni resultados cuantificados.',
+    projectsTitle: 'Trabajo aplicado y arquitectura.',
+    projects: [
+      { icon: 'lock', label: 'Proyecto de cliente · Confidencial', title: 'Plataforma de fidelización y referidos',
+        description: 'Sistema a medida con portal de fidelización, puntos y campañas, conectado a la plataforma de ventas del negocio.',
+        highlights: ['Portal de fidelización y referidos.', 'Puntos y campañas para clientes.', 'Integración con una plataforma de ventas.'],
+        note: 'Nombre del cliente y detalles comerciales bajo confidencialidad.', stack: ['Software a medida', 'Fidelización', 'Integración de ventas'] },
+      { icon: 'workflow', label: 'Arquitectura de referencia · Automatización e IA', title: 'Asistente operativo de WhatsApp con n8n y agente de IA',
+        description: 'Conecta mensajería, documentación interna y APIs para automatizar consultas frecuentes sin perder supervisión humana.',
+        highlights: ['Recibe consultas por WhatsApp y clasifica la intención con n8n.', 'Consulta fuentes autorizadas y APIs de CRM o pedidos para redactar respuestas.', 'Deriva excepciones a una persona con un resumen del contexto.'],
+        note: 'Arquitectura demostrativa adaptable a tu CRM, ERP o sistema de soporte actual.', stack: ['WhatsApp API', 'n8n', 'Agente de IA', 'RAG', 'APIs REST'] }
+    ] satisfies ProjectCase[],
     contactTitle: 'Cuéntame qué quieres resolver.',
     contactText: 'Cuéntame cómo lo resuelves hoy y qué te gustaría mejorar. Si lo prefieres, puedes escribirme por correo o por LinkedIn.',
-    contactEmail: 'gonzalopena.work@protonmail.com',
+    profile: { photoAlt: 'Gonzalo Peña Páez', booking: 'Llamada de 15 min', bookingNote: 'Revisamos tu caso sin compromiso', copy: 'Copiar', copied: 'Copiado', copyFailed: 'No se pudo copiar. Selecciona el correo para copiarlo manualmente.' },
     form: {
       title: 'Escríbeme',
       nameLabel: 'Nombre',
@@ -87,13 +119,15 @@ export const content = {
       companyLabel: 'Empresa',
       noScript: 'Sin JavaScript, escríbeme directamente a',
       submit: 'Enviar mensaje',
+      draft: 'Preparar correo',
+      subjectPrefix: 'Contacto desde el portfolio',
       sending: 'Enviando…',
       success: 'Mensaje enviado. Te responderé a la brevedad.',
       failure: 'No se pudo enviar el mensaje.',
       helperMailto: 'Si tu navegador lo permite, al enviar se abrirá tu aplicación de correo con el mensaje preparado. Sin JavaScript, usa la dirección de correo indicada arriba.',
       helperEndpoint: 'El formulario envía el mensaje directamente. También puedes escribirme por correo.',
       verificationRequired: 'Completa la verificación anti-bots antes de enviar.',
-      privacy: 'Uso tus datos solo para responderte. No los almaceno ni los comparto.',
+      privacy: 'Uso los datos de contacto para responder a tu consulta.',
       errors: {
         name_required: 'Escribe tu nombre.',
         name_short: 'El nombre necesita al menos 2 caracteres.',
@@ -108,27 +142,42 @@ export const content = {
     email: 'Enviar un correo', linkedin: 'Conectar en LinkedIn', github: 'Ver GitHub', footer: 'Desarrollo freelance'
   },
   en: {
+    description: 'Freelance development of AI agents, WhatsApp chatbots, n8n integrations and custom software for businesses and teams.',
+    skip: 'Skip to content', navLabel: 'Main navigation', languages: 'Language',
+    nav: ['Services', 'Projects', 'Experience', 'Contact'],
+    side: 'Freelance development',
+    title: 'Automate the busywork. Connect your systems.',
+    lead: 'Reduce manual work and respond faster with AI agents, WhatsApp chatbots, n8n integrations, and custom software.',
+    action: 'Let’s talk about your project',
+    viewCases: 'See examples',
+    credibility: ['3+ years in enterprise backend', 'Native Spanish and C1 English'],
     seo: {
       title: 'Freelance automation, AI and software',
       jobTitle: 'Freelance software developer',
       serviceName: 'Freelance software development and automation',
       imageAlt: 'Gonzalo Peña Páez: AI agents, WhatsApp, n8n, and custom software.'
     },
-    description: 'Freelance development of AI agents, WhatsApp chatbots, n8n integrations and custom software for businesses and teams.',
-    skip: 'Skip to content', navLabel: 'Main navigation', languages: 'Language',
-    nav: ['Services', 'Experience', 'Project', 'Contact'],
-    side: 'Gonzalo Peña Páez · Freelance developer',
-    title: 'Automate the busywork. Connect your systems.',
-    lead: 'I build AI agents, WhatsApp chatbots and n8n integrations. If your team needs a system of its own, I also build custom software.',
-    action: 'Let’s talk about your project', ctaShort: 'Let’s talk', viewProject: 'View project', viewServices: 'Explore services',
+    demo: {
+      label: 'Example automation', title: 'WhatsApp Assistant', subtitle: 'Connected to your stack', badge: 'n8n + AI',
+      customerLabel: 'Customer · 10:14', question: 'Hi, what’s the status of order #4821?',
+      steps: ['n8n · Sales API lookup', 'AI agent · Checks status'], botLabel: 'Bot · 10:14 (2 s)',
+      answer: 'Hi! Order #4821 shipped today and arrives tomorrow before 2:00 PM. Anything else I can help with?',
+      handoff: 'If details are missing or an exception occurs, it hands off to your team with context.'
+    },
     flowLabel: 'Example automation',
-    editorFallback: 'Hand off to the team',
-    flowTitle: 'From a customer question to the next action',
+    flowTitle: 'Another common flow: from web inquiry to CRM and ready draft',
     flow: [
-      ['A WhatsApp message comes in', 'A customer wants to know the status of their order.'],
-      ['The chatbot checks the status', 'An n8n workflow looks up the order in the sales system.'],
-      ['The customer gets an answer', 'If details are missing or something is off, the question goes to your team.']
+      ['An inquiry comes in', 'A customer asks for support or a quote through your website or by email.'],
+      ['n8n logs it and the agent drafts a reply', 'The workflow records it in your CRM and drafts a reply using your internal documentation.'],
+      ['Your team receives the draft', 'The person handling it gets the context they need to review and respond without copying data manually.']
     ],
+    askService: 'Ask about this',
+    midCta: {
+      title: 'Have a manual workflow costing your team hours every week?',
+      text: 'Tell me how it works today and I’ll propose the simplest first step to automate it.',
+      action: 'Tell me your case'
+    },
+    processLabel: 'Process',
     servicesTitle: 'What do you need to solve?',
     servicesIntro: 'We can start with one process or combine several services if the problem calls for it.',
     services: [
@@ -152,19 +201,27 @@ export const content = {
       { title: 'Socius / Santander Cloud', date: 'Jul 2023 — Mar 2024', text: 'Azure modernization with Data Factory and Databricks, REST API development in .NET 6 and work with Jenkins.' },
       { title: 'Socius / Actiobiz', date: 'May — Jul 2023', text: 'Development of an internal management system using Angular 13, TypeScript, .NET Core, C# and MySQL.' }
     ],
-    skillsTitle: 'Tools and education',
     toolsTitle: 'Tools',
     educationTitle: 'Education',
-    skills: 'C# · VB.NET · .NET Framework and .NET 6 · ASP.NET · REST APIs · Oracle PL/SQL · MySQL · Azure Data Factory · Databricks · Jenkins CI/CD · Git · Jira · Angular 13 · TypeScript',
+    toolGroups: [
+      { title: 'Automation & AI', items: ['n8n', 'AI agents (LLMs)', 'RAG', 'WhatsApp Business API', 'Webhooks', 'API integrations'] },
+      { title: 'Backend & Cloud', items: ['C#', '.NET 6 / .NET Framework', 'VB.NET', 'ASP.NET', 'REST APIs', 'Oracle PL/SQL', 'MySQL', 'Azure Data Factory', 'Databricks', 'Jenkins CI/CD', 'TypeScript', 'Angular 13', 'Git', 'Jira'] }
+    ],
     education: 'Informatics Engineering, INACAP (degree awarded in 2026). Previous training in web applications and telecommunications and networks. Native Spanish and C1 English.',
-    projectLabel: 'Client project · Identity withheld',
-    projectTitle: 'A loyalty and referral platform.',
-    projectIntro: 'A real client project bringing together a portal, points and campaigns, connected to a sales platform.',
-    projectHighlights: ['Loyalty and referral portal.', 'Points and campaigns for customers.', 'Integration with a sales platform.'],
-    projectDetails: 'The client and sales platform names are withheld until disclosure is authorized. No screenshots or quantified results are included.',
+    projectsTitle: 'Applied work and architecture.',
+    projects: [
+      { icon: 'lock', label: 'Client project · Confidential', title: 'Loyalty and referral platform',
+        description: 'A custom loyalty and referral portal with points and campaigns, connected to the business’s sales platform.',
+        highlights: ['Loyalty and referral portal.', 'Points and campaigns for customers.', 'Integration with a sales platform.'],
+        note: 'The client’s identity and commercial details remain confidential.', stack: ['Custom software', 'Loyalty', 'Sales integration'] },
+      { icon: 'workflow', label: 'Reference architecture · Automation & AI', title: 'WhatsApp operations assistant with n8n and an AI agent',
+        description: 'Connects messaging, internal documentation, and business APIs to automate common inquiries while keeping people in control.',
+        highlights: ['Receive WhatsApp inquiries and classify their intent with n8n.', 'Use authorized sources and order or CRM APIs to draft replies.', 'Hand exceptions over to a person with a summary of the context.'],
+        note: 'An example architecture adaptable to your CRM, ERP, or support system.', stack: ['WhatsApp API', 'n8n', 'AI agent', 'RAG', 'REST APIs'] }
+    ] satisfies ProjectCase[],
     contactTitle: 'Tell me what you want to solve.',
     contactText: 'Tell me how you handle it today and what you want to improve. If you prefer, reach out by email or on LinkedIn.',
-    contactEmail: 'gonzalopena.work@protonmail.com',
+    profile: { photoAlt: 'Gonzalo Peña Páez', booking: '15-min intro call', bookingNote: 'Quick walkthrough of your process', copy: 'Copy', copied: 'Copied', copyFailed: 'Could not copy. Select the address to copy it manually.' },
     form: {
       title: 'Write to me',
       nameLabel: 'Name',
@@ -176,13 +233,15 @@ export const content = {
       companyLabel: 'Company',
       noScript: 'Without JavaScript, email me directly at',
       submit: 'Send message',
+      draft: 'Draft email',
+      subjectPrefix: 'Portfolio inquiry',
       sending: 'Sending…',
       success: 'Message sent. I will reply as soon as I can.',
       failure: 'The message could not be sent.',
       helperMailto: 'If your browser allows it, sending opens your email app with the message ready. Without JavaScript, use the direct email above.',
       helperEndpoint: 'The form sends the message directly. You can also email me.',
       verificationRequired: 'Complete the anti-bot verification before sending.',
-      privacy: 'I use your details only to reply. I do not store or share them.',
+      privacy: 'I use your contact details to respond to your inquiry.',
       errors: {
         name_required: 'Enter your name.',
         name_short: 'Your name needs at least 2 characters.',

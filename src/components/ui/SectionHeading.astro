@@ -4,21 +4,19 @@ interface Props {
   label: string;
   title: string;
   intro?: string;
-  invert?: boolean;
-  titleId?: string;
+  titleId: string;
+  tone?: 'light' | 'dark';
 }
 
-const { index, label, title, intro, invert = false, titleId } = Astro.props;
+const { index, label, title, intro, titleId, tone = 'light' } = Astro.props;
+const dark = tone === 'dark';
 ---
 
-<div class="max-w-3xl">
-  <p class:list={['font-mono text-eyebrow uppercase', invert ? 'text-mint' : 'text-accent']}>
-    <span class:list={[invert ? 'text-white/40' : 'text-muted/60']}>({index})</span> · {label}
+<div class="max-w-2xl">
+  <p class:list={['mb-4 flex items-center gap-3 font-mono text-eyebrow uppercase', dark ? 'text-mint' : 'text-accent-strong']}>
+    <span class:list={[dark ? 'text-white/60' : 'text-muted']} aria-hidden="true">({index})</span>
+    {label}
   </p>
-  <h2 id={titleId} class:list={['mt-4 text-h2', invert ? 'text-white' : 'text-ink']}>{title}</h2>
-  {intro && (
-    <p class:list={['mt-4 max-w-2xl text-base leading-relaxed sm:text-lg', invert ? 'text-white/70' : 'text-muted']}>
-      {intro}
-    </p>
-  )}
+  <h2 id={titleId} class:list={['text-h2', dark ? 'text-white' : 'text-ink']}>{title}</h2>
+  {intro && <p class:list={['mt-4 text-base leading-relaxed', dark ? 'text-white/75' : 'text-muted']}>{intro}</p>}
 </div>
