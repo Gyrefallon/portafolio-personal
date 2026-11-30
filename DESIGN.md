@@ -18,7 +18,8 @@ The selected direction is a light, editorial portfolio in the spirit of current 
 ## Composition
 
 - On wide screens the sticky header carries the monogram, language switch, section navigation and a short contact CTA. At narrower widths it stays in the page flow, with equally sized section links in a grid. Section and language links have 44px minimum height; there is no swipe-only navigation.
-- The hero pairs a large statement with a dark code-profile panel and a floating experience badge. It replaces invented portraits or project imagery with a truthful visual.
-- A moving stack band separates the hero from numbered sections: services cards, an experience timeline with derived technology tags, a dark project case panel and a two-column contact section with a rounded form.
-- Layouts are mobile-first and stack in source order; anchor targets carry scroll margins for the sticky header. The technology strip is a single static list that wraps, and decorative profile code wraps rather than requiring horizontal scrolling.
+- The hero pairs a direct offer and a primary contact action with a dark, explicitly illustrative WhatsApp automation flow. It links to both the services and the real client case.
+- Four offer cards share a structure: service, what it does, and one possible application. The verified experience timeline and anonymous loyalty project remain distinct from illustrative examples.
+- A static, wrapping technology list follows the proof sections. A three-step engagement process leads into the two-column contact section without changing form mechanics.
+- Layouts are mobile-first and stack in source order; anchor targets carry scroll margins for the sticky header. The core offer and actions are visible without motion or hover.
 - No raster assets, fabricated screenshots, testimonials or metrics are used.

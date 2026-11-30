@@ -50,8 +50,8 @@ for (const [language, html] of [['es', () => es], ['en', () => en]]) {
 }
 
 for (const [language, html, title, projectLink, contactLink] of [
-  ['es', () => es, 'Backend e integraciones para tu negocio.', 'Ver proyecto', 'Hablemos de tu proyecto'],
-  ['en', () => en, 'Backend and integrations for your business.', 'View project', 'Let’s talk about your project']
+  ['es', () => es, 'Automatizá tareas. Conectá tus sistemas.', 'Ver proyecto', 'Hablemos de tu proyecto'],
+  ['en', () => en, 'Automate the busywork. Connect your systems.', 'View project', 'Let’s talk about your project']
 ]) {
   const opening = () => {
     const section = html().match(/<section[^>]*data-section="opening"[\s\S]*?<\/section>/)?.[0];
@@ -76,9 +76,14 @@ test('project title uses referrals in both languages wherever it appears', () =>
   assert.equal(en.split('A loyalty and referral platform.').length - 1, 2);
 });
 
-test('both languages explain the anonymous loyalty project and services', () => {
-  for (const phrase of ['fidelización', 'puntos', 'campañas', 'plataforma de ventas', 'Backend', 'integraciones']) assert.ok(es.includes(phrase), phrase);
-  for (const phrase of ['loyalty', 'points', 'campaigns', 'sales platform', 'Backend', 'integrations']) assert.ok(en.includes(phrase), phrase);
+test('both languages explain the real anonymous loyalty project', () => {
+  for (const [page, phrases] of [
+    [es, ['fidelización', 'puntos', 'campañas', 'plataforma de ventas', 'proyecto real de cliente']],
+    [en, ['loyalty', 'points', 'campaigns', 'sales platform', 'real client project']]
+  ]) {
+    const project = page.match(/<section[^>]+id="project"[\s\S]*?<\/section>/)?.[0] ?? '';
+    for (const phrase of phrases) assert.ok(project.includes(phrase), phrase);
+  }
 });
 
 test('assets and internal page links respect the GitHub Pages base', () => {
@@ -196,14 +201,33 @@ test('decorative status and technology list do not play continuously', () => {
   }
 });
 
-test('the decorative profile code can wrap at narrow widths', () => {
-  for (const page of [es, en]) {
-    const code = page.match(/<pre[^>]*>[\s\S]*?<\/pre>/)?.[0];
-    assert.ok(code, 'Missing profile code');
-    assert.match(code, /\bwhitespace-pre-wrap\b/);
-    assert.doesNotMatch(code, /\boverflow-x-auto\b/);
-  }
-});
+for (const [locale, page, labels] of [
+  ['es', () => es, ['Agentes de IA', 'Chatbots para WhatsApp', 'Integraciones con n8n', 'Software a medida', 'Ejemplo de automatización', 'Cómo trabajamos', 'Ver servicios']],
+  ['en', () => en, ['AI agents', 'WhatsApp chatbots', 'n8n integrations', 'Custom software', 'Example automation', 'How we work together', 'Explore services']]
+]) {
+  test(`${locale}: four freelance offers are separately explained in the services section`, () => {
+    const services = page().match(/<section[^>]+id="services"[\s\S]*?<\/section>/)?.[0] ?? '';
+    assert.equal([...services.matchAll(/<h3[^>]*>/g)].length, 4);
+    for (const label of labels.slice(0, 4)) assert.ok(services.includes(`>${label}</h3>`), label);
+  });
+
+  test(`${locale}: hero gives visitors an accessible example and a path to the services`, () => {
+    const hero = page().match(/<section[^>]*data-section="opening"[\s\S]*?<\/section>/)?.[0] ?? '';
+    const example = hero.match(/<figure[^>]*>[\s\S]*?<\/figure>/)?.[0] ?? '';
+    assert.ok(example.includes(labels[4]), 'Example must be identified explicitly');
+    assert.doesNotMatch(example, /<figure[^>]+aria-hidden/);
+    assert.equal([...example.matchAll(/<li(?: |>)/g)].length, 3);
+    const serviceLink = hero.match(/<a[^>]*href="#services"[\s\S]*?<\/a>/)?.[0] ?? '';
+    assert.ok(serviceLink.includes(labels[6]));
+  });
+
+  test(`${locale}: the work process explains how to get started before the form`, () => {
+    const process = page().match(/<section[^>]+id="process"[\s\S]*?<\/section>/)?.[0] ?? '';
+    assert.ok(process.includes(labels[5]));
+    assert.equal([...process.matchAll(/<li(?: |>)/g)].length, 3);
+    assert.ok(page().indexOf('id="process"') < page().indexOf('id="contact"'));
+  });
+}
 
 test('S12: contact card grid uses a shrinkable column on narrow screens', () => {
   for (const [language, page] of [['es', () => es], ['en', () => en]]) {
@@ -238,12 +262,6 @@ test('contact form has a safe no-JavaScript fallback and bounded fields', () => 
       assert.match(markup, new RegExp(`id="contact-${field}"[^>]*maxlength="${limit}"`), `${language}: ${field} needs maxlength ${limit}`);
     }
   }
-});
-
-test('the English page carries no Spanish copy from the hero code panel', () => {
-  assert.ok(!en.includes('3+ años'), 'English page must not show the Spanish panel copy');
-  assert.ok(!en.includes('perfil.ts'), 'English page must not show the Spanish panel filename');
-  assert.ok(en.includes('3+ years'), 'English panel must keep the English fact');
 });
 
 test('cloudflare headers enforce HSTS for the site and its subdomains', () => {
