@@ -48,7 +48,8 @@ export const content = {
       customerLabel: 'Cliente · 10:14', question: 'Hola, ¿en qué estado está el pedido #4821?',
       steps: ['n8n · Consulta API de ventas', 'Agente IA · Valida estado'], botLabel: 'Bot · 10:14 (2 s)',
       answer: '¡Hola! Tu pedido #4821 salió hoy y llega mañana antes de las 14:00. ¿Te ayudo con algo más?',
-      handoff: 'Si falta un dato o surge una excepción, se deriva a tu equipo con resumen.'
+      handoff: 'Si falta un dato o surge una excepción, se deriva a tu equipo con resumen.',
+      pause: 'Pausar animación', play: 'Reproducir animación'
     },
     flowLabel: 'Ejemplo de automatización',
     flowTitle: 'Otro flujo habitual: de consulta web a CRM y borrador listo',
@@ -162,7 +163,8 @@ export const content = {
       customerLabel: 'Customer · 10:14', question: 'Hi, what’s the status of order #4821?',
       steps: ['n8n · Sales API lookup', 'AI agent · Checks status'], botLabel: 'Bot · 10:14 (2 s)',
       answer: 'Hi! Order #4821 shipped today and arrives tomorrow before 2:00 PM. Anything else I can help with?',
-      handoff: 'If details are missing or an exception occurs, it hands off to your team with context.'
+      handoff: 'If details are missing or an exception occurs, it hands off to your team with context.',
+      pause: 'Pause animation', play: 'Play animation'
     },
     flowLabel: 'Example automation',
     flowTitle: 'Another common flow: from web inquiry to CRM and ready draft',

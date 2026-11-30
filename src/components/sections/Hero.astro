@@ -31,7 +31,7 @@ const credibility = [...t.credibility, siteProfile.location[language]].filter(Bo
       </ul>
     </div>
 
-    <figure class="hero-editor mx-auto w-full min-w-0 max-w-lg overflow-hidden rounded-4xl border border-white/10 bg-ink text-white shadow-float">
+    <figure data-chat-demo class="hero-editor mx-auto w-full min-w-0 max-w-lg overflow-hidden rounded-4xl border border-white/10 bg-ink text-white shadow-float">
       <figcaption class="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 px-5 py-4 sm:px-6">
         <span class="flex min-w-0 items-center gap-3">
           <span class="grid size-10 shrink-0 place-items-center rounded-full bg-accent/25 text-mint"><Icon name="chat" class="size-5" /></span>
@@ -43,15 +43,26 @@ const credibility = [...t.credibility, siteProfile.location[language]].filter(Bo
         <span class="rounded-full border border-mint/25 bg-mint/10 px-2.5 py-1 font-mono text-xs text-mint">{demo.badge}</span>
       </figcaption>
       <div class="space-y-3 px-5 py-4 sm:px-6">
-        <p class="font-mono text-xs text-mint">{demo.label}</p>
-        <div class="mr-4 max-w-sm rounded-2xl rounded-tl-sm bg-white/10 px-4 py-3">
+        <div class="flex min-h-11 flex-wrap items-center justify-between gap-x-3">
+          <p class="font-mono text-xs text-mint">{demo.label}</p>
+          <button type="button" hidden data-chat-toggle data-pause-label={demo.pause} data-play-label={demo.play} class="min-h-11 rounded-full px-3 text-xs font-medium text-white/75 hover:bg-white/10 hover:text-white">{demo.pause}</button>
+        </div>
+        <div data-chat-step class="mr-4 max-w-sm rounded-2xl rounded-tl-sm bg-white/10 px-4 py-3">
           <p class="mb-1 text-xs text-white/75">{demo.customerLabel}</p>
           <p class="text-sm leading-relaxed text-white/90">{demo.question}</p>
         </div>
         <ul class="grid gap-2 border-l border-mint/30 pl-3 font-mono text-xs text-white/80" role="list">
-          {demo.steps.map((step) => <li class="flex min-w-0 items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2 wrap-anywhere"><Icon name="check" class="size-4 shrink-0 text-mint" />{step}</li>)}
+          {demo.steps.map((step) => (
+            <li data-chat-step class="flex min-w-0 items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2 wrap-anywhere">
+              <span class="relative grid size-4 shrink-0 place-items-center text-mint" aria-hidden="true">
+                <span data-chat-check><Icon name="check" class="size-4" /></span>
+                <span data-chat-progress class="absolute size-3 rounded-full border border-mint/30 border-t-mint opacity-0"></span>
+              </span>
+              {step}
+            </li>
+          ))}
         </ul>
-        <div class="ml-4 rounded-2xl rounded-tr-sm border border-mint/25 bg-accent/25 px-4 py-3">
+        <div data-chat-step class="ml-4 rounded-2xl rounded-tr-sm border border-mint/25 bg-accent/25 px-4 py-3">
           <p class="mb-1 text-xs text-mint">{demo.botLabel}</p>
           <p class="text-sm leading-relaxed text-white">{demo.answer}</p>
         </div>
@@ -62,3 +73,21 @@ const credibility = [...t.credibility, siteProfile.location[language]].filter(Bo
     </figure>
   </div>
 </section>
+
+<script>
+  import { initHeroConversation } from '../../lib/hero-conversation';
+
+  const demo = document.querySelector<HTMLElement>('[data-chat-demo]');
+  if (demo) {
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry?.isIntersecting) return;
+        observer.disconnect();
+        initHeroConversation(demo);
+      }, { threshold: 0.25 });
+      observer.observe(demo);
+    } else {
+      initHeroConversation(demo);
+    }
+  }
+</script>

@@ -266,6 +266,17 @@ test('the hero shows a clearly labeled WhatsApp demo with exactly two actions', 
   }
 });
 
+test('the animated chat has a static bilingual transcript and a progressively enhanced pause button', () => {
+  for (const [page, pause, play] of [[es, 'Pausar animación', 'Reproducir animación'], [en, 'Pause animation', 'Play animation']]) {
+    const demo = page.match(/<figure[^>]*data-chat-demo[^>]*>[\s\S]*?<\/figure>/)?.[0] ?? '';
+    assert.equal([...demo.matchAll(/\bdata-chat-step(?=\s|>)/g)].length, 4);
+    assert.equal([...demo.matchAll(/\bdata-chat-progress(?=\s|>)/g)].length, 2);
+    assert.match(demo, new RegExp(`<button(?=[^>]*\\bhidden)(?=[^>]*data-chat-toggle)(?=[^>]*data-pause-label="${pause}")(?=[^>]*data-play-label="${play}")[^>]*>`));
+    assert.doesNotMatch(demo, /aria-live|role="log"|workflow\.ts/);
+    assert.match(demo, /#4821/);
+  }
+});
+
 test('the hero editor has a short transform-only entrance and respects reduced motion', () => {
   for (const page of [es, en]) assert.match(page, /<figure[^>]+class="[^"]*\bhero-editor\b/);
   assert.match(css, /@media\s*\(prefers-reduced-motion:no-preference\)\{\.hero-editor\{[^}]*transition:transform\s+\.3s\s+var\(--ease-expo\)[^}]*\}@starting-style\{\.hero-editor\{transform:translateY\(\.5rem\)\}/);
