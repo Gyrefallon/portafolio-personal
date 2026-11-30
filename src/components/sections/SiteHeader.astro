@@ -1,6 +1,6 @@
 ---
 import { pageUrl } from '../../lib/urls';
-import type { Language, PortfolioContent } from '../../content/portfolio';
+import { siteProfile, type Language, type PortfolioContent } from '../../content/portfolio';
 
 interface Props {
   t: PortfolioContent;
@@ -8,43 +8,27 @@ interface Props {
 }
 
 const { t, language } = Astro.props;
-const links = ['services', 'experience', 'project', 'contact'];
+const links = ['services', 'projects', 'experience', 'contact'];
 ---
 
-<header class="container-page">
-  <div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 border-b border-accent/35 py-2 lg:flex lg:min-h-16 lg:gap-6">
-    <a href={pageUrl(language)} class="flex min-h-11 min-w-0 items-center gap-2 py-3 lg:mr-auto">
-      <span class="text-sm font-semibold tracking-tight wrap-anywhere">Gonzalo Peña Páez</span>
-    </a>
-
-    <nav aria-label={t.languages} class="flex items-center gap-1 rounded-full border border-line bg-canvas p-0.5">
-      {(['es', 'en'] as const).map((locale) => (
-        <a
-          href={pageUrl(locale)}
-          hreflang={locale}
-          lang={locale}
-          aria-current={language === locale ? 'page' : undefined}
-          class:list={[
-            'grid min-h-11 min-w-11 place-items-center rounded-full text-[11px] font-semibold tracking-wider transition-colors',
-            language === locale ? 'bg-ink text-white' : 'text-muted hover:text-ink active:bg-accent-soft'
-          ]}
-        >{locale.toUpperCase()}</a>
-      ))}
-    </nav>
-
-    <nav
-      aria-label={t.navLabel}
-      class="col-span-2 grid grid-cols-2 gap-1 border-t border-accent/25 py-2 sm:grid-cols-4 lg:flex lg:border-0 lg:py-0"
-    >
-      {links.map((link, index) => (
-        <a
-          href={`#${link}`}
-          class="grid min-h-11 min-w-0 place-items-center rounded-xl px-2 py-1 text-center text-sm font-medium text-muted wrap-anywhere transition-colors hover:bg-canvas hover:text-ink hover:underline active:bg-accent-soft lg:px-3"
-        >
-          {t.nav[index]}
-        </a>
-      ))}
-    </nav>
-
+<header class="bg-white">
+  <div class="container-page">
+    <div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 border-b border-line lg:flex lg:gap-6">
+      <a href={pageUrl(language)} class="flex min-h-11 min-w-0 items-center py-2 text-sm font-semibold tracking-tight wrap-anywhere lg:mr-auto">
+        {siteProfile.name}
+      </a>
+      <nav aria-label={t.languages} class="flex items-center gap-1 py-1">
+        {(['es', 'en'] as const).map((locale) => (
+          <a href={pageUrl(locale)} hreflang={locale} lang={locale} aria-current={language === locale ? 'page' : undefined}
+            class:list={['grid min-h-11 min-w-11 place-items-center rounded-full text-xs font-semibold transition-colors', language === locale ? 'bg-ink text-white' : 'text-muted hover:bg-canvas hover:text-ink']}
+          >{locale.toUpperCase()}</a>
+        ))}
+      </nav>
+      <nav aria-label={t.navLabel} class="col-span-2 grid grid-cols-4 gap-1 lg:flex">
+        {links.map((link, index) => (
+          <a href={`#${link}`} class="grid min-h-11 min-w-0 place-items-center rounded-xl px-1 py-1 text-center text-xs font-medium text-muted wrap-anywhere transition-colors hover:bg-canvas hover:text-ink sm:text-sm lg:px-3">{t.nav[index]}</a>
+        ))}
+      </nav>
+    </div>
   </div>
 </header>

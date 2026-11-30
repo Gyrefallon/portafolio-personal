@@ -1,0 +1,17 @@
+---
+import type { PortfolioContent } from '../../content/portfolio';
+import Icon from '../ui/Icon.astro';
+
+interface Props { t: PortfolioContent }
+const { t } = Astro.props;
+---
+
+<aside class="container-page proposal-sheet" aria-labelledby="mid-cta-title">
+  <div class="flex flex-col items-start justify-between gap-5 rounded-3xl border border-accent/25 bg-white px-6 py-6 shadow-card sm:flex-row sm:items-center sm:px-8 sm:py-7">
+    <div class="min-w-0">
+      <p id="mid-cta-title" class="text-base font-semibold tracking-tight text-ink sm:text-lg">{t.midCta.title}</p>
+      <p class="mt-1 text-sm text-muted">{t.midCta.text}</p>
+    </div>
+    <a href="#contact" class="btn btn-accent min-h-11 shrink-0">{t.midCta.action}<Icon name="arrowRight" class="size-4 shrink-0" /></a>
+  </div>
+</aside>

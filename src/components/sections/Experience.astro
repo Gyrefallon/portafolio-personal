@@ -7,7 +7,6 @@ interface Props {
 }
 
 const { t } = Astro.props;
-const skills = t.skills.split(' · ');
 const roleTags = [
   ['VB.NET', 'C#', 'Oracle PL/SQL'],
   ['Azure', 'Data Factory', 'Databricks', '.NET 6', 'Jenkins'],
@@ -15,12 +14,12 @@ const roleTags = [
 ];
 ---
 
-<section id="experience" class="container-page proposal-sheet scroll-mt-20" aria-labelledby="experience-title">
+<section id="experience" class="container-page proposal-sheet scroll-mt-6" aria-labelledby="experience-title">
   <div class="proposal-paper">
     <div class="reveal">
       <SectionHeading
-        index="02"
-        label={t.nav[1]}
+        index="03"
+        label={t.nav[2]}
         title={t.experienceTitle}
         intro={t.experienceIntro}
         titleId="experience-title"
@@ -49,12 +48,20 @@ const roleTags = [
 
     <div class="proposal-row">
       <div class="min-w-0">
-        <h3 class="font-mono text-eyebrow uppercase text-accent">{t.toolsTitle}</h3>
-        <ul class="mt-5 flex flex-wrap gap-2">
-          {skills.map((skill) => (
-            <li class="rounded-full bg-canvas px-3 py-1.5 text-xs font-medium text-ink/80">{skill}</li>
-          ))}
-        </ul>
+        <h3 class="text-lg font-semibold text-ink">{t.toolsTitle}</h3>
+        {t.toolGroups.map((group, index) => (
+          <div class="mt-4">
+            <h4 class="text-sm font-semibold text-ink">{group.title}</h4>
+            <ul class="mt-2 flex flex-wrap gap-2" role="list">
+              {group.items.map((item) => (
+                <li class:list={[
+                  'rounded-full border px-2.5 py-1 text-xs font-medium',
+                  index === 0 ? 'border-accent/20 bg-accent-soft/70 text-accent-strong' : 'border-line bg-white text-ink/80'
+                ]}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
       <div class="min-w-0">
         <h3 class="font-mono text-eyebrow uppercase text-accent-strong">{t.educationTitle}</h3>

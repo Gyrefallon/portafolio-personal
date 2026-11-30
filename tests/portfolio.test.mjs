@@ -3,11 +3,13 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 
-const base = '/portfolio-preview/';
+const base = '/portafolio-personal/';
+const pagesSite = 'https://gyrefallon.github.io';
+const rootSite = 'https://gyrefallon-portfolio.gonzalo-2800.workers.dev';
 let es, en, css;
 before(() => {
   const build = spawnSync('npm', ['run', 'build'], {
-    encoding: 'utf8', env: { ...process.env, SITE_BASE: base, SITE_URL: 'https://example.com' }
+    encoding: 'utf8', env: { ...process.env, SITE_BASE: base, SITE_URL: pagesSite, PUBLIC_CONTACT_ENDPOINT: 'https://contact.test/', PUBLIC_TURNSTILE_SITE_KEY: '' }
   });
   assert.equal(build.status, 0, `Build failed:\n${build.stdout}\n${build.stderr}`);
   es = readFileSync('dist/index.html', 'utf8');
@@ -25,13 +27,13 @@ for (const [language, html] of [['es', () => es], ['en', () => en]]) {
     assert.match(page, /<main[^>]+id="main"/);
     assert.match(page, /href="#main"/);
     assert.match(page, /<nav[^>]+aria-label=/);
-    for (const anchor of ['services', 'experience', 'project', 'contact']) {
+    for (const anchor of ['services', 'projects', 'experience', 'contact']) {
       assert.match(page, new RegExp(`id="${anchor}"`));
       assert.match(page, new RegExp(`href="#${anchor}"`));
     }
-    assert.match(page, /href="\/portfolio-preview\/"[^>]*hreflang="es"/);
-    assert.match(page, /href="\/portfolio-preview\/en\/"[^>]*hreflang="en"/);
-    assert.match(page, /href="https:\/\/example\.com\/portfolio-preview\//);
+    assert.match(page, /href="\/portafolio-personal\/"[^>]*hreflang="es"/);
+    assert.match(page, /href="\/portafolio-personal\/en\/"[^>]*hreflang="en"/);
+    assert.match(page, /href="https:\/\/gyrefallon\.github\.io\/portafolio-personal\//);
     assert.match(page, /aria-current="page"/);
   });
   test(`${language}: factual portfolio and working contact links`, () => {
@@ -50,8 +52,8 @@ for (const [language, html] of [['es', () => es], ['en', () => en]]) {
 }
 
 for (const [language, html, title, projectLink, contactLink] of [
-  ['es', () => es, 'Automatiza tareas. Conecta tus sistemas.', 'Ver proyecto', 'Hablemos de tu proyecto'],
-  ['en', () => en, 'Automate the busywork. Connect your systems.', 'View project', 'Let’s talk about your project']
+  ['es', () => es, 'Automatiza tareas. Conecta tus sistemas.', 'Ver casos', 'Hablemos de tu proyecto'],
+  ['en', () => en, 'Automate the busywork. Connect your systems.', 'See examples', 'Let’s talk about your project']
 ]) {
   const opening = () => {
     const section = html().match(/<section[^>]*data-section="opening"[\s\S]*?<\/section>/)?.[0];
@@ -60,7 +62,7 @@ for (const [language, html, title, projectLink, contactLink] of [
   };
   test(`${language}: opening names the offer`, () => assert.ok(opening().includes(title)));
   test(`${language}: opening links directly to the project`, () => {
-    const anchor = opening().match(/<a[^>]*href="#project"[\s\S]*?<\/a>/)?.[0];
+    const anchor = opening().match(/<a[^>]*href="#projects"[\s\S]*?<\/a>/)?.[0];
     assert.ok(anchor, 'Missing project link');
     assert.ok(anchor.includes(projectLink), 'Project link must name the project view');
   });
@@ -86,18 +88,16 @@ test('Spanish sales and contact copy uses neutral forms', () => {
   }
 });
 
-test('project title uses referrals in both languages wherever it appears', () => {
-  assert.equal(es.split('Una plataforma de fidelización y referidos.').length - 1, 2);
-  assert.equal(en.split('A loyalty and referral platform.').length - 1, 2);
-});
-
-test('both languages explain the real anonymous loyalty project', () => {
+test('the real project and reference architecture are clearly distinguished', () => {
   for (const [page, phrases] of [
-    [es, ['fidelización', 'puntos', 'campañas', 'plataforma de ventas', 'proyecto real de cliente']],
-    [en, ['loyalty', 'points', 'campaigns', 'sales platform', 'real client project']]
+    [es, ['Proyecto de cliente · Confidencial', 'Plataforma de fidelización y referidos', 'puntos', 'campañas', 'plataforma de ventas', 'Arquitectura de referencia · Automatización e IA']],
+    [en, ['Client project · Confidential', 'Loyalty and referral platform', 'points', 'campaigns', 'sales platform', 'Reference architecture · Automation &amp; AI']]
   ]) {
-    const project = page.match(/<section[^>]+id="project"[\s\S]*?<\/section>/)?.[0] ?? '';
+    const project = page.match(/<section[^>]+id="projects"[\s\S]*?<\/section>/)?.[0] ?? '';
+    assert.match(project, /proposal-paper-dark/);
+    assert.equal([...project.matchAll(/<article\b/g)].length, 2);
     for (const phrase of phrases) assert.ok(project.includes(phrase), phrase);
+    assert.doesNotMatch(project, /No se incluyen capturas|No screenshots/);
   }
 });
 
@@ -106,29 +106,36 @@ test('assets and internal page links respect the GitHub Pages base', () => {
     for (const [, url] of page.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
       assert.ok(url.startsWith(base), `Not base-aware: ${url}`);
     }
-    assert.ok(page.includes('<style>') || /href="\/portfolio-preview\/_astro\/[^"]+\.css"/.test(page), 'Styles must be inline or base-aware');
+    assert.ok(page.includes('<style>') || /href="\/portafolio-personal\/_astro\/[^"]+\.css"/.test(page), 'Styles must be inline or base-aware');
   }
 });
 
 test('root deployment uses root language and canonical URLs', () => {
   const build = spawnSync('npm', ['run', 'build'], {
-    encoding: 'utf8', env: { ...process.env, SITE_BASE: '/', SITE_URL: 'https://example.com' }
+    encoding: 'utf8', env: { ...process.env, SITE_BASE: '', SITE_URL: rootSite, PUBLIC_CONTACT_ENDPOINT: 'https://contact.test/', PUBLIC_TURNSTILE_SITE_KEY: 'test-key' }
   });
   assert.equal(build.status, 0, `Build failed:\n${build.stdout}\n${build.stderr}`);
   const root = readFileSync('dist/index.html', 'utf8');
   const english = readFileSync('dist/en/index.html', 'utf8');
   assert.match(root, /href="\/"[^>]*hreflang="es"/);
   assert.match(root, /href="\/en\/"[^>]*hreflang="en"/);
-  assert.match(root, /rel="canonical" href="https:\/\/example\.com\/"/);
-  assert.match(english, /rel="canonical" href="https:\/\/example\.com\/en\/"/);
+  assert.match(root, /rel="canonical" href="https:\/\/gyrefallon-portfolio\.gonzalo-2800\.workers\.dev\/"/);
+  assert.match(english, /rel="canonical" href="https:\/\/gyrefallon-portfolio\.gonzalo-2800\.workers\.dev\/en\/"/);
   assert.ok(root.includes('<style>') || /href="\/_astro\/[^"]+\.css"/.test(root), 'Styles must be inline or root-relative');
+  for (const [page, label] of [[root, 'Enviar mensaje'], [english, 'Send message']]) {
+    const form = page.match(/<form(?=[^>]*data-contact-form)[\s\S]*?<\/form>/)?.[0] ?? '';
+    assert.match(form, /data-endpoint="https:\/\/contact\.test\/"/);
+    assert.match(form, /class="cf-turnstile"[^>]+data-sitekey="test-key"/);
+    assert.match(form, new RegExp(`<button[^>]*type="submit"[^>]*>${label}</button>`));
+    assert.equal([...form.matchAll(/<a[^>]*href="mailto:/g)].length, 1, 'only the noscript link is rendered before failure');
+  }
 });
 
 for (const [language, html, expected] of [
   ['es', () => es, {
     labels: ['Nombre', 'Correo', 'Mensaje'],
-    submit: 'Enviar mensaje',
-    privacy: 'Uso tus datos solo para responderte. No los almaceno ni los comparto.',
+    submit: 'Preparar correo',
+    privacy: 'Uso los datos de contacto para responder a tu consulta.',
     errors: [
       'Escribe tu nombre.',
       'El nombre necesita al menos 2 caracteres.',
@@ -142,8 +149,8 @@ for (const [language, html, expected] of [
   }],
   ['en', () => en, {
     labels: ['Name', 'Email', 'Message'],
-    submit: 'Send message',
-    privacy: 'I use your details only to reply. I do not store or share them.',
+    submit: 'Draft email',
+    privacy: 'I use your contact details to respond to your inquiry.',
     errors: [
       'Enter your name.',
       'Your name needs at least 2 characters.',
@@ -187,6 +194,7 @@ for (const [language, html, expected] of [
     assert.match(markup, /href="mailto:gonzalopena\.work@protonmail\.com"/);
     assert.ok(markup.includes(expected.privacy), 'Missing privacy note');
     for (const message of expected.errors) assert.ok(markup.includes(message), `Missing error message: ${message}`);
+    assert.match(markup, /data-endpoint(?:="")?(?=\s|>)/);
     assert.doesNotMatch(markup, /cf-turnstile|challenges\.cloudflare\.com/, 'Turnstile must not load without a site key');
   });
 }
@@ -198,27 +206,27 @@ test('section navigation fits narrow screens without swipe-only access', () => {
       .map(([markup]) => markup)
       .find((markup) => markup.includes('href="#services"'));
     assert.ok(nav, 'Missing section navigation');
-    assert.match(nav, /grid-cols-2/);
+    assert.match(nav, /grid-cols-4/);
     assert.doesNotMatch(nav, /overflow-x-auto/);
     const links = [...nav.matchAll(/<a href="#([^"]+)"[^>]+class="([^"]+)"/g)];
-    assert.deepEqual(links.map(([, anchor]) => anchor), ['services', 'experience', 'project', 'contact']);
+    assert.deepEqual(links.map(([, anchor]) => anchor), ['services', 'projects', 'experience', 'contact']);
     for (const [, , classes] of links) assert.match(classes, /\bmin-h-11\b/);
   }
 });
 
-test('decorative status and technology list do not play continuously', () => {
+test('the sales sections are ordered and numbered without a duplicate stack strip', () => {
   for (const page of [es, en]) {
-    assert.equal(/\banimate-(?:ping|marquee)\b/.test(page), false, 'Found a decorative animation loop');
-    const stack = page.match(/<ul[^>]*data-technology-stack[^>]*>[\s\S]*?<\/ul>/g) ?? [];
-    assert.equal(stack.length, 1);
-    assert.match(stack[0], /\bflex-wrap\b/);
-    assert.doesNotMatch(stack[0], /<ul[^>]*aria-hidden=/);
+    assert.doesNotMatch(page, /data-technology-stack|animate-(?:ping|marquee)/);
+    assert.deepEqual([...page.matchAll(/\((0[1-5])\)/g)].map((m) => m[1]), ['01', '02', '03', '04', '05']);
+    const offsets = ['services', 'projects', 'experience', 'process', 'contact'].map((id) => page.indexOf(`id="${id}"`));
+    assert.ok(offsets.every((offset, index) => offset > (offsets[index - 1] ?? 0)));
+    assert.match(page, /<aside[^>]*>[\s\S]*?href="#contact"/);
   }
 });
 
 for (const [locale, page, labels] of [
-  ['es', () => es, ['Agentes de IA', 'Chatbots para WhatsApp', 'Integraciones con n8n', 'Software a medida', 'Ejemplo de automatización', 'Cómo trabajamos', 'Ver servicios']],
-  ['en', () => en, ['AI agents', 'WhatsApp chatbots', 'n8n integrations', 'Custom software', 'Example automation', 'How we work together', 'Explore services']]
+  ['es', () => es, ['Agentes de IA', 'Chatbots para WhatsApp', 'Integraciones con n8n', 'Software a medida', 'Otro flujo habitual: de consulta web a CRM y borrador listo', 'Cómo trabajamos', 'Ver casos']],
+  ['en', () => en, ['AI agents', 'WhatsApp chatbots', 'n8n integrations', 'Custom software', 'Another common flow: from web inquiry to CRM and ready draft', 'How we work together', 'See examples']]
 ]) {
   test(`${locale}: four freelance offers are separately explained in the services section`, () => {
     const services = page().match(/<section[^>]+id="services"[\s\S]*?<\/section>/)?.[0] ?? '';
@@ -226,14 +234,14 @@ for (const [locale, page, labels] of [
     for (const label of labels.slice(0, 4)) assert.ok(services.includes(`>${label}</h3>`), label);
   });
 
-  test(`${locale}: the hero links to services, where visitors find an accessible example`, () => {
+  test(`${locale}: the hero links to projects and services has an accessible CRM example`, () => {
     const hero = page().match(/<section[^>]*data-section="opening"[\s\S]*?<\/section>/)?.[0] ?? '';
     const services = page().match(/<section[^>]+id="services"[\s\S]*?<\/section>/)?.[0] ?? '';
     const example = services.match(/<figure[^>]*>[\s\S]*?<\/figure>/)?.[0] ?? '';
     assert.ok(example.includes(labels[4]), 'Example must be identified explicitly');
     assert.doesNotMatch(example, /<figure[^>]+aria-hidden/);
     assert.equal([...example.matchAll(/<li(?: |>)/g)].length, 3);
-    const serviceLink = hero.match(/<a[^>]*href="#services"[\s\S]*?<\/a>/)?.[0] ?? '';
+    const serviceLink = hero.match(/<a[^>]*href="#projects"[\s\S]*?<\/a>/)?.[0] ?? '';
     assert.ok(serviceLink.includes(labels[6]));
   });
 
@@ -245,20 +253,16 @@ for (const [locale, page, labels] of [
   });
 }
 
-test('the opening presents a bilingual workflow code preview beside the offer', () => {
-  for (const [page, label, fallback] of [
-    [es, 'Ejemplo de automatización', 'Derivar al equipo'],
-    [en, 'Example automation', 'Hand off to the team']
+test('the hero shows a clearly labeled WhatsApp demo with exactly two actions', () => {
+  for (const [page, title, disclaimer, handoff] of [
+    [es, 'Asistente WhatsApp', 'Ejemplo de automatización', 'se deriva a tu equipo con resumen'],
+    [en, 'WhatsApp Assistant', 'Example automation', 'it hands off to your team with context']
   ]) {
     const opening = page.match(/<section[^>]*data-section="opening"[\s\S]*?<\/section>/)?.[0] ?? '';
-    assert.match(opening, /<h1[^>]+id="title"[\s\S]*<figure/);
-    const editor = opening.match(/<figure[^>]*>[\s\S]*?<\/figure>/)?.[0] ?? '';
-    assert.match(editor, /<figcaption[^>]*>/);
-    assert.doesNotMatch(editor, /<figure[^>]+aria-hidden/);
-    assert.match(editor, /<pre[^>]*\bwhitespace-pre-wrap\b[^>]*>\s*<code>/);
-    for (const text of [label, 'workflow.ts', 'WhatsApp', 'n8n', 'AI', 'ordersApi', fallback]) {
-      assert.ok(editor.includes(text), `Missing editor content: ${text}`);
-    }
+    const demo = opening.match(/<figure[^>]*>[\s\S]*?<\/figure>/)?.[0] ?? '';
+    for (const text of [title, disclaimer, 'n8n', '#4821', handoff]) assert.ok(demo.includes(text), text);
+    assert.doesNotMatch(opening, /workflow\.ts|<pre\b/);
+    assert.equal([...opening.matchAll(/<a\b/g)].length, 2);
   }
 });
 
@@ -267,22 +271,16 @@ test('the hero editor has a short transform-only entrance and respects reduced m
   assert.match(css, /@media\s*\(prefers-reduced-motion:no-preference\)\{\.hero-editor\{[^}]*transition:transform\s+\.3s\s+var\(--ease-expo\)[^}]*\}@starting-style\{\.hero-editor\{transform:translateY\(\.5rem\)\}/);
 });
 
-test('Propuesta abierta keeps the editorial sheets below the opening', () => {
-  for (const page of [es, en]) {
-    for (const anchor of ['services', 'experience']) {
-      const sheet = page.match(new RegExp(`<section[^>]+id="${anchor}"[\\s\\S]*?<\\/section>`))?.[0] ?? '';
-      assert.match(sheet, /class="[^"]*\bproposal-sheet\b/);
-      assert.match(sheet, /class="[^"]*\bproposal-row\b/);
-    }
-    assert.match(page, /<section[^>]+id="contact"[^>]+class="[^"]*\bproposal-contact\b/);
-  }
-});
-
-test('S12: contact card grid uses a shrinkable column on narrow screens', () => {
-  for (const [language, page] of [['es', () => es], ['en', () => en]]) {
-    const grid = page().match(/<div class="mt-8 grid[^"]*"/)?.[0];
-    assert.ok(grid, `${language}: missing contact card grid`);
-    assert.match(grid, /grid-cols-1|grid-cols-\[minmax\(0/, `${language}: contact card grid must not use an auto track`);
+test('contact renders the initials, hides optional booking and does not duplicate the fallback', () => {
+  for (const [page, copy] of [[es, 'Copiar'], [en, 'Copy']]) {
+    const contact = page.match(/<section[^>]+id="contact"[\s\S]*?<\/section>/)?.[0] ?? '';
+    assert.match(contact, />GP<\//);
+    assert.doesNotMatch(contact, /<img\b|cal\.com/);
+    assert.match(contact, new RegExp(`<button[^>]+data-copy-email[^>]*>${copy}</button>`));
+    assert.match(contact, /data-copy-status[^>]*aria-live="polite"/);
+    const form = contact.match(/<form[^>]*>/)?.[0] ?? '';
+    assert.doesNotMatch(form, /\breveal\b/);
+    assert.equal([...contact.matchAll(/<a[^>]*href="mailto:/g)].length, 2, 'one visible email link and one noscript fallback');
   }
 });
 

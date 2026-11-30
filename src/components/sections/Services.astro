@@ -3,53 +3,37 @@ import type { PortfolioContent } from '../../content/portfolio';
 import SectionHeading from '../ui/SectionHeading.astro';
 import Icon from '../ui/Icon.astro';
 
-interface Props {
-  t: PortfolioContent;
-}
-
+interface Props { t: PortfolioContent }
 const { t } = Astro.props;
-const steps = ['mail', 'plug', 'check'];
+const serviceIcons = ['sparkle', 'chat', 'workflow', 'layers'];
 ---
 
-<section id="services" class="container-page proposal-sheet scroll-mt-20" aria-labelledby="services-title">
+<section id="services" class="container-page proposal-sheet scroll-mt-6 pt-8 sm:pt-12" aria-labelledby="services-title">
   <div class="proposal-paper">
-    <SectionHeading
-      index="01"
-      label={t.nav[0]}
-      title={t.servicesTitle}
-      intro={t.servicesIntro}
-      titleId="services-title"
-    />
-
-    <div class="mt-8">
-      {t.services.map(([title, description, example]) => (
-        <article class="proposal-row">
-          <h3 class="text-lg font-semibold tracking-tight text-ink">{title}</h3>
-          <div class="min-w-0">
-            <p class="max-w-[60ch] leading-relaxed text-muted">{description}</p>
-            <p class="mt-2 text-sm leading-relaxed text-ink">
-              <strong class="font-semibold text-accent-strong">{t.exampleLabel}:</strong> {example}
-            </p>
-          </div>
+    <SectionHeading index="01" label={t.nav[0]} title={t.servicesTitle} intro={t.servicesIntro} titleId="services-title" />
+    <div class="mt-8 grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
+      {t.services.map(([title, description, example], index) => (
+        <article class="flex min-w-0 flex-col rounded-3xl border border-line bg-white p-6 shadow-xs transition duration-300 ease-expo hover:border-accent/40 hover:shadow-card motion-safe:hover:-translate-y-0.5 sm:p-7">
+          <span class="grid size-10 place-items-center rounded-xl bg-accent-soft text-accent-strong"><Icon name={serviceIcons[index] ?? 'layers'} class="size-5" /></span>
+          <h3 class="mt-4 text-lg font-semibold tracking-tight text-ink">{title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{description}</p>
+          <p class="mt-4 rounded-2xl bg-canvas p-3.5 text-sm leading-relaxed text-ink"><strong class="font-semibold text-accent-strong">{t.exampleLabel}:</strong> {example}</p>
+          <a class="mt-auto inline-flex min-h-11 items-center gap-1.5 self-start pt-1 text-sm font-semibold text-accent-strong underline-offset-4 hover:underline" href="#contact">
+            {t.askService}<Icon name="arrowRight" class="size-4 shrink-0" />
+          </a>
         </article>
       ))}
     </div>
-
-    <figure class="proposal-row">
-      <figcaption class="min-w-0">
-        <span class="font-mono text-xs font-semibold tracking-wider text-accent-strong uppercase">{t.flowLabel}</span>
-        <span class="mt-2 block text-xl font-semibold tracking-tight wrap-anywhere sm:text-2xl">{t.flowTitle}</span>
+    <figure class="mt-6 rounded-3xl border border-accent/20 bg-white/80 p-6 sm:p-7">
+      <figcaption>
+        <p class="font-mono text-eyebrow uppercase text-accent-strong">{t.flowLabel}</p>
+        <p class="mt-2 text-xl font-semibold tracking-tight">{t.flowTitle}</p>
       </figcaption>
-      <ol class="min-w-0 space-y-4" role="list">
-        {t.flow.map(([title, description], index) => (
-          <li class="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3">
-            <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent-strong" aria-hidden="true">
-              <Icon name={steps[index]} class="size-4" />
-            </span>
-            <div class="min-w-0 wrap-anywhere">
-              <p class="text-sm font-semibold">{title}</p>
-              <p class="mt-1 text-sm leading-relaxed text-muted">{description}</p>
-            </div>
+      <ol class="mt-5 grid gap-4 lg:grid-cols-3" role="list">
+        {t.flow.map(([title, detail], index) => (
+          <li class="flex min-w-0 items-start gap-3 border-t border-line pt-4">
+            <span aria-hidden="true" class="shrink-0 font-mono text-xs font-semibold text-accent-strong">0{index + 1}</span>
+            <div class="min-w-0 wrap-anywhere"><p class="text-sm font-semibold">{title}</p><p class="mt-1 text-sm leading-relaxed text-muted">{detail}</p></div>
           </li>
         ))}
       </ol>

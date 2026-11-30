@@ -5,7 +5,7 @@ import '@fontsource-variable/inter';
 import '../styles/global.css';
 import SiteHeader from './sections/SiteHeader.astro';
 import Hero from './sections/Hero.astro';
-import StackBand from './sections/StackBand.astro';
+import MidCta from './sections/MidCta.astro';
 import Services from './sections/Services.astro';
 import Experience from './sections/Experience.astro';
 import Project from './sections/Project.astro';
@@ -39,11 +39,11 @@ const t = content[language];
     <SiteHeader t={t} language={language} />
 
     <main id="main" class="flex-1">
-      <Hero t={t} />
+      <Hero t={t} language={language} />
       <Services t={t} />
-      <Experience t={t} />
       <Project t={t} />
-      <StackBand />
+      <MidCta t={t} />
+      <Experience t={t} />
       <Process t={t} />
       <Contact t={t} language={language} />
     </main>
@@ -53,7 +53,12 @@ const t = content[language];
     <script>
       import { initContactForm } from '../lib/contact-form';
 
-      const form = document.querySelector('[data-contact-form]');
+      import { initCopyEmail } from '../lib/copy-email';
+
+      const profile = document.querySelector<HTMLElement>('[data-email-profile]');
+      if (profile?.dataset.copyMessages) initCopyEmail(profile, JSON.parse(profile.dataset.copyMessages));
+
+      const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
       if (form) {
         let messages = null;
         try {
