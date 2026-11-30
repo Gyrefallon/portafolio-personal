@@ -3,8 +3,28 @@ export type Language = 'es' | 'en';
 // Language-neutral tools shown below the work examples.
 export const stack = ['.NET', 'C#', 'Oracle PL/SQL', 'Azure', 'Databricks', 'Jenkins', 'REST APIs', 'MySQL', 'TypeScript'];
 
+export const siteProfile = {
+  name: 'Gonzalo Peña Páez',
+  initials: 'GP',
+  email: 'gonzalopena.work@protonmail.com',
+  social: {
+    linkedin: 'https://www.linkedin.com/in/gonzalopenapaez/',
+    github: 'https://github.com/Gyrefallon'
+  },
+  location: { es: '', en: '' },
+  availability: { es: '', en: '' },
+  bookingUrl: '',
+  avatarPath: ''
+};
+
 export const content = {
   es: {
+    seo: {
+      title: 'Automatización, IA y software freelance',
+      jobTitle: 'Desarrollador de software freelance',
+      serviceName: 'Automatización y desarrollo de software freelance',
+      imageAlt: 'Gonzalo Peña Páez: agentes de IA, WhatsApp, n8n y software a medida.'
+    },
     description: 'Desarrollo freelance de agentes de IA, chatbots para WhatsApp, integraciones con n8n y software a medida para empresas y equipos.',
     skip: 'Saltar al contenido', navLabel: 'Navegación principal', languages: 'Idioma',
     nav: ['Servicios', 'Experiencia', 'Proyecto', 'Contacto'],
@@ -88,6 +108,12 @@ export const content = {
     email: 'Enviar un correo', linkedin: 'Conectar en LinkedIn', github: 'Ver GitHub', footer: 'Desarrollo freelance'
   },
   en: {
+    seo: {
+      title: 'Freelance automation, AI and software',
+      jobTitle: 'Freelance software developer',
+      serviceName: 'Freelance software development and automation',
+      imageAlt: 'Gonzalo Peña Páez: AI agents, WhatsApp, n8n, and custom software.'
+    },
     description: 'Freelance development of AI agents, WhatsApp chatbots, n8n integrations and custom software for businesses and teams.',
     skip: 'Skip to content', navLabel: 'Main navigation', languages: 'Language',
     nav: ['Services', 'Experience', 'Project', 'Contact'],
