@@ -1,0 +1,84 @@
+---
+import { siteProfile, type Language, type PortfolioContent } from '../content/portfolio';
+import { absoluteUrl, assetUrl, pageUrl } from '../lib/urls';
+
+interface Props {
+  t: PortfolioContent;
+  language: Language;
+}
+
+const { t, language } = Astro.props;
+const { name, email, location, social } = siteProfile;
+const { title, jobTitle, serviceName, imageAlt } = t.seo;
+const { description } = t;
+const urls = {
+  es: absoluteUrl(pageUrl('es'), Astro.site),
+  en: absoluteUrl(pageUrl('en'), Astro.site)
+};
+const canonicalUrl = urls[language];
+const image = absoluteUrl(assetUrl('og-image.png'), Astro.site);
+const locales = { es: 'es_ES', en: 'en_US' };
+const alternateLanguage = language === 'es' ? 'en' : 'es';
+const personId = `${urls.es}#person`;
+const homeLocation = location[language].trim();
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name,
+      jobTitle,
+      url: canonicalUrl,
+      email: `mailto:${email}`,
+      sameAs: [social.linkedin, social.github],
+      knowsLanguage: ['es', 'en'],
+      knowsAbout: ['AI Agents', 'WhatsApp Chatbots', 'n8n', 'Backend Development', 'C#', '.NET', 'Oracle PL/SQL', 'Azure'],
+      ...(homeLocation ? { homeLocation: { '@type': 'Place', name: homeLocation } } : {})
+    },
+    {
+      '@type': 'ProfessionalService',
+      name: serviceName,
+      url: canonicalUrl,
+      provider: { '@id': personId },
+      serviceType: t.services.map(([service]) => service)
+    },
+    {
+      '@type': 'WebSite',
+      name,
+      url: canonicalUrl,
+      inLanguage: language
+    }
+  ]
+};
+// Treat content as JSON, never HTML, even if a field later contains a closing script tag.
+const jsonLd = JSON.stringify(structuredData).replace(/</g, '\\u003c');
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="icon" type="image/svg+xml" href={assetUrl('favicon.svg')} />
+<link rel="canonical" href={canonicalUrl} />
+<link rel="alternate" hreflang="es" href={urls.es} />
+<link rel="alternate" hreflang="en" href={urls.en} />
+<link rel="alternate" hreflang="x-default" href={urls.es} />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:locale" content={locales[language]} />
+<meta property="og:locale:alternate" content={locales[alternateLanguage]} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:image:alt" content={imageAlt} />
+
+<script is:inline type="application/ld+json" set:html={jsonLd} />

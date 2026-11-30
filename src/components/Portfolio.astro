@@ -1,6 +1,6 @@
 ---
 import { content, type Language } from '../content/portfolio';
-import { pageUrl } from '../lib/urls';
+import SeoHead from './SeoHead.astro';
 import '@fontsource-variable/inter';
 import '../styles/global.css';
 import SiteHeader from './sections/SiteHeader.astro';
@@ -19,7 +19,6 @@ interface Props {
 
 const { language } = Astro.props;
 const t = content[language];
-const canonical = new URL(pageUrl(language), Astro.site);
 ---
 
 <!doctype html>
@@ -27,14 +26,9 @@ const canonical = new URL(pageUrl(language), Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Gonzalo Peña Páez · {t.footer}</title>
-    <meta name="description" content={t.description} />
     <meta name="theme-color" content="#dff1ec" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
-    <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="es" href={new URL(pageUrl('es'), Astro.site)} />
-    <link rel="alternate" hreflang="en" href={new URL(pageUrl('en'), Astro.site)} />
+    <SeoHead t={t} language={language} />
   </head>
   <body class="flex min-h-dvh flex-col bg-accent-soft">
     <a
