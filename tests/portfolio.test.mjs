@@ -50,7 +50,7 @@ for (const [language, html] of [['es', () => es], ['en', () => en]]) {
 }
 
 for (const [language, html, title, projectLink, contactLink] of [
-  ['es', () => es, 'Automatizá tareas. Conectá tus sistemas.', 'Ver proyecto', 'Hablemos de tu proyecto'],
+  ['es', () => es, 'Automatiza tareas. Conecta tus sistemas.', 'Ver proyecto', 'Hablemos de tu proyecto'],
   ['en', () => en, 'Automate the busywork. Connect your systems.', 'View project', 'Let’s talk about your project']
 ]) {
   const opening = () => {
@@ -70,6 +70,21 @@ for (const [language, html, title, projectLink, contactLink] of [
     assert.ok(anchor.includes(contactLink), 'Contact action must keep its label');
   });
 }
+
+test('Spanish sales and contact copy uses neutral forms', () => {
+  for (const phrase of [
+    '¿Qué necesitas resolver?',
+    'cómo lo resuelves hoy',
+    'qué herramientas utilizas y qué quieres mejorar',
+    'Cuéntame qué quieres resolver.',
+    'Si lo prefieres, puedes escribirme',
+    'el resultado que buscas',
+    'Sin JavaScript, escríbeme directamente a',
+    'usa la dirección de correo indicada arriba'
+  ]) {
+    assert.ok(es.includes(phrase), `Missing neutral Spanish copy: ${phrase}`);
+  }
+});
 
 test('project title uses referrals in both languages wherever it appears', () => {
   assert.equal(es.split('Una plataforma de fidelización y referidos.').length - 1, 2);
@@ -211,9 +226,10 @@ for (const [locale, page, labels] of [
     for (const label of labels.slice(0, 4)) assert.ok(services.includes(`>${label}</h3>`), label);
   });
 
-  test(`${locale}: hero gives visitors an accessible example and a path to the services`, () => {
+  test(`${locale}: the hero links to services, where visitors find an accessible example`, () => {
     const hero = page().match(/<section[^>]*data-section="opening"[\s\S]*?<\/section>/)?.[0] ?? '';
-    const example = hero.match(/<figure[^>]*>[\s\S]*?<\/figure>/)?.[0] ?? '';
+    const services = page().match(/<section[^>]+id="services"[\s\S]*?<\/section>/)?.[0] ?? '';
+    const example = services.match(/<figure[^>]*>[\s\S]*?<\/figure>/)?.[0] ?? '';
     assert.ok(example.includes(labels[4]), 'Example must be identified explicitly');
     assert.doesNotMatch(example, /<figure[^>]+aria-hidden/);
     assert.equal([...example.matchAll(/<li(?: |>)/g)].length, 3);
@@ -228,6 +244,21 @@ for (const [locale, page, labels] of [
     assert.ok(page().indexOf('id="process"') < page().indexOf('id="contact"'));
   });
 }
+
+test('Propuesta abierta uses a text-first opening and grouped editorial sheets', () => {
+  for (const page of [es, en]) {
+    const opening = page.match(/<section[^>]*data-section="opening"[\s\S]*?<\/section>/)?.[0] ?? '';
+    assert.match(opening, /class="[^"]*\bproposal-opening\b/);
+    assert.match(opening, /\bproposal-kicker\b[\s\S]*<h1[^>]+id="title"/);
+    assert.doesNotMatch(opening, /<figure\b/);
+    for (const anchor of ['services', 'experience']) {
+      const sheet = page.match(new RegExp(`<section[^>]+id="${anchor}"[\\s\\S]*?<\\/section>`))?.[0] ?? '';
+      assert.match(sheet, /class="[^"]*\bproposal-sheet\b/);
+      assert.match(sheet, /class="[^"]*\bproposal-row\b/);
+    }
+    assert.match(page, /<section[^>]+id="contact"[^>]+class="[^"]*\bproposal-contact\b/);
+  }
+});
 
 test('S12: contact card grid uses a shrinkable column on narrow screens', () => {
   for (const [language, page] of [['es', () => es], ['en', () => en]]) {

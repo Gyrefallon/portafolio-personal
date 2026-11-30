@@ -1,6 +1,6 @@
 # Portfolio visual system
 
-The selected direction is a light, editorial portfolio in the spirit of current Tailwind portfolio and résumé templates: oversized tight headlines, generous whitespace, rounded media and content cards, numbered sections and a slim sticky header.
+The selected direction is [Propuesta abierta](design/portfolio-freelance/01-propuesta-abierta.html): a text-first freelance proposal with a mint-colored page, an understated ruled header and inset editorial sheets. The implementation uses the palette and typography in [design/system.md](design/system.md), not the prototype's inline styles.
 
 ## Stack and token layer
 
@@ -17,9 +17,9 @@ The selected direction is a light, editorial portfolio in the spirit of current 
 
 ## Composition
 
-- On wide screens the sticky header carries the monogram, language switch, section navigation and a short contact CTA. At narrower widths it stays in the page flow, with equally sized section links in a grid. Section and language links have 44px minimum height; there is no swipe-only navigation.
-- The hero pairs a direct offer and a primary contact action with a dark, explicitly illustrative WhatsApp automation flow. It links to both the services and the real client case.
-- Four offer cards share a structure: service, what it does, and one possible application. The verified experience timeline and anonymous loyalty project remain distinct from illustrative examples.
-- A static, wrapping technology list follows the proof sections. A three-step engagement process leads into the two-column contact section without changing form mechanics.
-- Layouts are mobile-first and stack in source order; anchor targets carry scroll margins for the sticky header. The core offer and actions are visible without motion or hover.
+- An in-flow header carries the name, language switch and section links. Links remain at least 44px tall and switch to a grid at smaller widths with no swipe-only navigation.
+- The opening pairs a narrow identity column with the offer and the primary contact action. Secondary links lead to services and the real client case.
+- Services, experience and project proof use inset sheets with ruled rows. The illustrative WhatsApp flow lives alongside the four services, distinct from the anonymous loyalty project and experience timeline.
+- A static, wrapping technology list and a three-step engagement process lead to the contact closing and the ruled footer. The contact form's behavior is unchanged.
+- The opening and editorial rows use a 1:2 grid at medium widths and up, and otherwise stack in source order. The core offer and actions do not depend on motion or hover.
 - No raster assets, fabricated screenshots, testimonials or metrics are used.

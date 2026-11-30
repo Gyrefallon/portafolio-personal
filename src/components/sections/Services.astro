@@ -8,36 +8,51 @@ interface Props {
 }
 
 const { t } = Astro.props;
-const icons = ['layers', 'mail', 'plug', 'code'];
+const steps = ['mail', 'plug', 'check'];
 ---
 
-<section id="services" class="section scroll-mt-28 border-t border-line md:scroll-mt-20" aria-labelledby="services-title">
-  <div class="container-page">
-    <div class="reveal">
-      <SectionHeading
-        index="01"
-        label={t.nav[0]}
-        title={t.servicesTitle}
-        intro={t.servicesIntro}
-        titleId="services-title"
-      />
-    </div>
+<section id="services" class="container-page proposal-sheet scroll-mt-20" aria-labelledby="services-title">
+  <div class="proposal-paper">
+    <SectionHeading
+      index="01"
+      label={t.nav[0]}
+      title={t.servicesTitle}
+      intro={t.servicesIntro}
+      titleId="services-title"
+    />
 
-    <div class="mt-9 grid gap-4 sm:grid-cols-2">
-      {t.services.map(([title, description, example], index) => (
-        <article class="min-w-0 rounded-3xl border border-line bg-white p-5 wrap-anywhere sm:p-7">
-          <div class="flex items-center gap-3">
-            <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent-strong">
-              <Icon name={icons[index] ?? 'code'} class="size-5" />
-            </span>
-            <h3 class="text-lg font-semibold tracking-tight text-ink">{title}</h3>
+    <div class="mt-8">
+      {t.services.map(([title, description, example]) => (
+        <article class="proposal-row">
+          <h3 class="text-lg font-semibold tracking-tight text-ink">{title}</h3>
+          <div class="min-w-0">
+            <p class="max-w-[60ch] leading-relaxed text-muted">{description}</p>
+            <p class="mt-2 text-sm leading-relaxed text-ink">
+              <strong class="font-semibold text-accent-strong">{t.exampleLabel}:</strong> {example}
+            </p>
           </div>
-          <p class="mt-3 text-base leading-relaxed text-muted">{description}</p>
-          <p class="mt-4 border-t border-line pt-4 text-sm leading-relaxed text-ink">
-            <strong class="font-semibold text-accent-strong">{t.exampleLabel}:</strong> {example}
-          </p>
         </article>
       ))}
     </div>
+
+    <figure class="proposal-row">
+      <figcaption class="min-w-0">
+        <span class="font-mono text-xs font-semibold tracking-wider text-accent-strong uppercase">{t.flowLabel}</span>
+        <span class="mt-2 block text-xl font-semibold tracking-tight wrap-anywhere sm:text-2xl">{t.flowTitle}</span>
+      </figcaption>
+      <ol class="min-w-0 space-y-4" role="list">
+        {t.flow.map(([title, description], index) => (
+          <li class="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3">
+            <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent-strong" aria-hidden="true">
+              <Icon name={steps[index]} class="size-4" />
+            </span>
+            <div class="min-w-0 wrap-anywhere">
+              <p class="text-sm font-semibold">{title}</p>
+              <p class="mt-1 text-sm leading-relaxed text-muted">{description}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </figure>
   </div>
 </section>

@@ -29,14 +29,14 @@ const canonical = new URL(pageUrl(language), Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Gonzalo Peña Páez · {t.footer}</title>
     <meta name="description" content={t.description} />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#dff1ec" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="es" href={new URL(pageUrl('es'), Astro.site)} />
     <link rel="alternate" hreflang="en" href={new URL(pageUrl('en'), Astro.site)} />
   </head>
-  <body class="flex min-h-dvh flex-col bg-white">
+  <body class="flex min-h-dvh flex-col bg-accent-soft">
     <a
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
       href="#main"

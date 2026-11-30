@@ -23,9 +23,9 @@ const clientMessages = {
 };
 ---
 
-<section id="contact" class="section scroll-mt-28 border-t border-line md:scroll-mt-20" aria-labelledby="contact-title">
+<section id="contact" class="proposal-contact section scroll-mt-20" aria-labelledby="contact-title">
   <div class="container-page grid grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-    <div class="lg:sticky lg:top-24 lg:self-start">
+    <div class="min-w-0">
       <div class="reveal">
         <SectionHeading
           index="04"
@@ -46,7 +46,7 @@ const clientMessages = {
           </span>
           <span class="min-w-0">
             <span class="block text-[11px] uppercase tracking-wider text-muted">{t.form.emailLabel}</span>
-            <span class="block truncate text-sm font-semibold text-ink">{t.contactEmail}</span>
+            <span class="block text-sm font-semibold wrap-anywhere text-ink">{t.contactEmail}</span>
           </span>
           <Icon name="arrowUpRight" class="ml-auto size-4 shrink-0 text-muted transition group-hover:text-ink" />
         </a>
