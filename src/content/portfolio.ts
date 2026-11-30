@@ -1,23 +1,39 @@
 export type Language = 'es' | 'en';
 
-// Language-neutral stack shown in the moving band under the hero.
+// Language-neutral tools shown below the work examples.
 export const stack = ['.NET', 'C#', 'Oracle PL/SQL', 'Azure', 'Databricks', 'Jenkins', 'REST APIs', 'MySQL', 'TypeScript'];
 
 export const content = {
   es: {
-    description: 'Desarrollo freelance de backend, APIs e integraciones para empresas y equipos. Experiencia con .NET, Oracle y Azure.',
+    description: 'Desarrollo freelance de agentes de IA, chatbots para WhatsApp, integraciones con n8n y software a medida para empresas y equipos.',
     skip: 'Saltar al contenido', navLabel: 'Navegación principal', languages: 'Idioma',
     nav: ['Servicios', 'Experiencia', 'Proyecto', 'Contacto'],
-    side: 'Desarrollo freelance para empresas y equipos',
-    title: 'Backend e integraciones para tu negocio.',
-    lead: 'Desarrollo backend e integraciones para convertir necesidades de negocio en soluciones claras y mantenibles.',
-    action: 'Hablemos de tu proyecto', ctaShort: 'Hablemos', viewProject: 'Ver proyecto', heroBadge: '3+ años backend',
-    servicesTitle: 'Del problema a una solución clara.',
-    servicesIntro: 'Puedo colaborar con tu equipo o ayudarte a desarrollar una solución para tu negocio.',
+    side: 'Gonzalo Peña Páez · Desarrollo freelance',
+    title: 'Automatizá tareas. Conectá tus sistemas.',
+    lead: 'Diseño agentes de IA, chatbots para WhatsApp e integraciones con n8n. Si tu operación necesita un sistema propio, también desarrollo software a medida.',
+    action: 'Hablemos de tu proyecto', ctaShort: 'Hablemos', viewProject: 'Ver proyecto', viewServices: 'Ver servicios',
+    flowLabel: 'Ejemplo de automatización',
+    flowTitle: 'De una consulta al siguiente paso',
+    flow: [
+      ['Llega un mensaje por WhatsApp', 'Un cliente quiere saber en qué estado está su pedido.'],
+      ['El bot consulta el estado', 'Un flujo en n8n busca el pedido en el sistema de ventas.'],
+      ['El cliente recibe una respuesta', 'Si faltan datos o hay una excepción, la consulta pasa a tu equipo.']
+    ],
+    servicesTitle: '¿Qué necesitás resolver?',
+    servicesIntro: 'Podemos empezar por un proceso puntual o combinar varias piezas si el problema lo requiere.',
     services: [
-      ['Backend empresarial', 'Desarrollo de lógica de negocio y mantenimiento de sistemas con .NET y bases de datos relacionales.'],
-      ['APIs e integraciones', 'Servicios REST y conexiones entre aplicaciones para compartir información entre sistemas.'],
-      ['Modernización en Azure', 'Apoyo en iniciativas de modernización con Azure Data Factory, Databricks y servicios .NET.']
+      ['Agentes de IA', 'Asistentes que consultan fuentes autorizadas, preparan respuestas y pasan los casos dudosos a una persona.', 'Preparar borradores para el equipo de soporte usando tu documentación.'],
+      ['Chatbots para WhatsApp', 'Bots para responder preguntas, ordenar consultas y derivar a una persona cuando hace falta.', 'Responder por el estado de un pedido o tomar los datos para una reserva.'],
+      ['Integraciones con n8n', 'Flujos para conectar tus aplicaciones y dejar de copiar datos de una herramienta a otra.', 'Registrar una consulta en tu CRM y avisar al equipo que la tiene que atender.'],
+      ['Software a medida', 'Aplicaciones internas, portales y APIs para procesos que tus herramientas actuales no cubren.', 'Un portal donde tus clientes puedan consultar sus solicitudes.']
+    ],
+    exampleLabel: 'Por ejemplo',
+    processTitle: 'Cómo trabajamos',
+    processIntro: 'No hace falta que tengas una especificación técnica. Alcanzan un problema concreto y un ejemplo de cómo lo resolvés hoy.',
+    process: [
+      ['Entendemos el problema', 'Me contás cómo funciona hoy el proceso, qué herramientas usás y qué querés mejorar.'],
+      ['Acordamos el alcance', 'Te propongo qué resolver primero, qué queda afuera y cómo vamos a validar la entrega.'],
+      ['Construyo y te entrego', 'Probamos con ejemplos de tu operación y te explico cómo usar y mantener lo que entrego.']
     ],
     experienceTitle: 'Experiencia aplicada.',
     experienceIntro: 'Más de tres años de experiencia backend en equipos que trabajan con sistemas empresariales.',
@@ -36,8 +52,8 @@ export const content = {
     projectIntro: 'Un proyecto real de cliente que reúne un portal, puntos y campañas, conectado con una plataforma de ventas.',
     projectHighlights: ['Portal de fidelización y referidos.', 'Puntos y campañas para clientes.', 'Integración con una plataforma de ventas.'],
     projectDetails: 'El nombre del cliente y el de la plataforma de ventas se mantienen en reserva hasta contar con autorización para divulgarlos. No se incluyen capturas ni resultados cuantificados.',
-    contactTitle: 'Conversemos sobre lo que necesitas.',
-    contactText: 'Cuéntame qué estás construyendo o en qué necesita apoyo tu equipo. También puedes escribirme por correo o conectar conmigo en LinkedIn.',
+    contactTitle: 'Contame qué querés resolver.',
+    contactText: 'Contame cómo lo resolvés hoy y qué te gustaría mejorar. Si preferís, también podés escribirme por correo o por LinkedIn.',
     contactEmail: 'gonzalopena.work@protonmail.com',
     form: {
       title: 'Escríbeme',
@@ -46,7 +62,7 @@ export const content = {
       emailLabel: 'Correo',
       emailHint: 'Solo para responderte.',
       messageLabel: 'Mensaje',
-      messageHint: 'Contexto, alcance y plazos que tienes en mente.',
+      messageHint: 'El problema, las herramientas que usás y el resultado que buscás.',
       companyLabel: 'Empresa',
       noScript: 'Sin JavaScript, escribime directamente a',
       submit: 'Enviar mensaje',
@@ -71,19 +87,35 @@ export const content = {
     email: 'Enviar un correo', linkedin: 'Conectar en LinkedIn', github: 'Ver GitHub', footer: 'Desarrollo freelance'
   },
   en: {
-    description: 'Freelance backend development, APIs and integrations for businesses and teams. Experience with .NET, Oracle and Azure.',
+    description: 'Freelance development of AI agents, WhatsApp chatbots, n8n integrations and custom software for businesses and teams.',
     skip: 'Skip to content', navLabel: 'Main navigation', languages: 'Language',
     nav: ['Services', 'Experience', 'Project', 'Contact'],
-    side: 'Freelance development for businesses and teams',
-    title: 'Backend and integrations for your business.',
-    lead: 'Backend development and integrations that turn business needs into clear, maintainable solutions.',
-    action: 'Let’s talk about your project', ctaShort: 'Let’s talk', viewProject: 'View project', heroBadge: '3+ years backend',
-    servicesTitle: 'From the problem to a clear solution.',
-    servicesIntro: 'I can collaborate with your team or help develop a solution for your business.',
+    side: 'Gonzalo Peña Páez · Freelance developer',
+    title: 'Automate the busywork. Connect your systems.',
+    lead: 'I build AI agents, WhatsApp chatbots and n8n integrations. If your team needs a system of its own, I also build custom software.',
+    action: 'Let’s talk about your project', ctaShort: 'Let’s talk', viewProject: 'View project', viewServices: 'Explore services',
+    flowLabel: 'Example automation',
+    flowTitle: 'From a customer question to the next action',
+    flow: [
+      ['A WhatsApp message comes in', 'A customer wants to know the status of their order.'],
+      ['The chatbot checks the status', 'An n8n workflow looks up the order in the sales system.'],
+      ['The customer gets an answer', 'If details are missing or something is off, the question goes to your team.']
+    ],
+    servicesTitle: 'What do you need to solve?',
+    servicesIntro: 'We can start with one process or combine several services if the problem calls for it.',
     services: [
-      ['Enterprise backend', 'Business logic development and maintenance for systems built with .NET and relational databases.'],
-      ['APIs and integrations', 'REST services and connections between applications to share information across systems.'],
-      ['Azure modernization', 'Support for modernization initiatives using Azure Data Factory, Databricks and .NET services.']
+      ['AI agents', 'Assistants that use approved sources, draft answers and hand uncertain cases over to a person.', 'Draft replies for your support team based on your documentation.'],
+      ['WhatsApp chatbots', 'Bots that answer questions, sort requests and bring in a person when needed.', 'Share order status or collect the details for a booking.'],
+      ['n8n integrations', 'Workflows that connect your apps so your team does not have to copy data between tools.', 'Log an inquiry in your CRM and notify the team responsible for it.'],
+      ['Custom software', 'Internal applications, portals and APIs for processes existing tools do not cover.', 'Give customers a portal where they can check their requests.']
+    ],
+    exampleLabel: 'For example',
+    processTitle: 'How we work together',
+    processIntro: 'You do not need a technical brief. Start with a concrete problem and an example of how you handle it today.',
+    process: [
+      ['Understand the problem', 'Tell me how the process works today, what tools you use and what you want to improve.'],
+      ['Agree on the scope', 'I propose what to solve first, what is out of scope and how we will test the delivery.'],
+      ['Build and hand over', 'We test with examples from your business, and I explain how to use and maintain what I deliver.']
     ],
     experienceTitle: 'Experience in practice.',
     experienceIntro: 'More than three years of backend experience on teams working with enterprise systems.',
@@ -102,8 +134,8 @@ export const content = {
     projectIntro: 'A real client project bringing together a portal, points and campaigns, connected to a sales platform.',
     projectHighlights: ['Loyalty and referral portal.', 'Points and campaigns for customers.', 'Integration with a sales platform.'],
     projectDetails: 'The client and sales platform names are withheld until disclosure is authorized. No screenshots or quantified results are included.',
-    contactTitle: 'Let’s talk about what you need.',
-    contactText: 'Tell me what you are building or where your team needs support. You can also email me or connect on LinkedIn.',
+    contactTitle: 'Tell me what you want to solve.',
+    contactText: 'Tell me how you handle it today and what you want to improve. If you prefer, reach out by email or on LinkedIn.',
     contactEmail: 'gonzalopena.work@protonmail.com',
     form: {
       title: 'Write to me',
@@ -112,7 +144,7 @@ export const content = {
       emailLabel: 'Email',
       emailHint: 'Only to reply to you.',
       messageLabel: 'Message',
-      messageHint: 'Context, scope and timing you have in mind.',
+      messageHint: 'The problem, your current tools and the outcome you want.',
       companyLabel: 'Company',
       noScript: 'Without JavaScript, email me directly at',
       submit: 'Send message',
