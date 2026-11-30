@@ -7,54 +7,27 @@ interface Props {
 }
 
 const { t } = Astro.props;
-const steps = ['mail', 'plug', 'check'];
 ---
 
-<section data-section="opening" aria-labelledby="title" class="relative isolate overflow-hidden border-b border-line bg-canvas">
-  <div class="hero-glow pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
-  <div class="container-page grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] lg:gap-12 lg:py-22">
-    <div class="min-w-0">
-      <p class="flex items-center gap-2 text-sm font-medium text-accent-strong">
-        <span class="size-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
-        {t.side}
-      </p>
-      <h1 id="title" class="mt-5 max-w-[16ch] text-display wrap-anywhere">{t.title}</h1>
-      <p class="mt-5 max-w-lg text-base leading-relaxed text-muted sm:text-lg">{t.lead}</p>
+<section data-section="opening" aria-labelledby="title" class="container-page proposal-opening">
+  <p class="proposal-kicker text-sm font-semibold text-accent-strong">{t.side}</p>
+  <div class="min-w-0">
+    <h1 id="title" class="max-w-[16ch] text-display wrap-anywhere">{t.title}</h1>
+    <p class="mt-5 max-w-lg text-base leading-relaxed text-muted sm:text-lg">{t.lead}</p>
 
-      <div class="mt-7 flex flex-wrap gap-3">
-        <a href="#contact" class="btn btn-primary min-h-11">
-          {t.action}
-          <Icon name="arrowRight" class="size-4 shrink-0" />
-        </a>
-        <a href="#services" class="btn btn-ghost min-h-11">
-          {t.viewServices}
-          <Icon name="arrowDown" class="size-4 shrink-0" />
-        </a>
-      </div>
-      <a href="#project" class="mt-6 inline-flex min-h-11 max-w-full items-center gap-2 rounded-sm text-sm font-semibold text-accent-strong underline decoration-accent/40 underline-offset-4 hover:decoration-current">
-        {t.viewProject}: {t.projectTitle}
-        <Icon name="arrowUpRight" class="size-4 shrink-0" />
+    <div class="mt-7 flex flex-wrap gap-3">
+      <a href="#contact" class="btn btn-primary min-h-11">
+        {t.action}
+        <Icon name="arrowRight" class="size-4 shrink-0" />
+      </a>
+      <a href="#services" class="btn btn-ghost min-h-11">
+        {t.viewServices}
+        <Icon name="arrowDown" class="size-4 shrink-0" />
       </a>
     </div>
-
-    <figure class="min-w-0 rounded-4xl border border-ink/10 bg-ink p-5 text-white shadow-float sm:p-7">
-      <figcaption class="border-b border-white/20 pb-5">
-        <span class="font-mono text-xs font-semibold tracking-wider text-mint uppercase">{t.flowLabel}</span>
-        <span class="mt-2 block text-xl font-semibold tracking-tight wrap-anywhere sm:text-2xl">{t.flowTitle}</span>
-      </figcaption>
-      <ol class="divide-y divide-white/15" role="list">
-        {t.flow.map(([title, description], index) => (
-          <li class="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 py-4 last:pb-0">
-            <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-mint/10 text-mint" aria-hidden="true">
-              <Icon name={steps[index]} class="size-4" />
-            </span>
-            <div class="min-w-0 wrap-anywhere">
-              <p class="text-sm font-semibold">{title}</p>
-              <p class="mt-1 text-sm leading-relaxed text-white/75">{description}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </figure>
+    <a href="#project" class="mt-3 inline-flex min-h-11 max-w-full items-center gap-2 rounded-sm text-sm font-semibold text-accent-strong underline decoration-accent/40 underline-offset-4 hover:decoration-current">
+      {t.viewProject}: {t.projectTitle}
+      <Icon name="arrowUpRight" class="size-4 shrink-0" />
+    </a>
   </div>
 </section>

@@ -89,6 +89,35 @@
     @apply py-20 sm:py-24 lg:py-28;
   }
 
+  .proposal-opening,
+  .proposal-row {
+    @apply grid min-w-0 gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-10 lg:gap-14;
+  }
+
+  .proposal-opening {
+    @apply items-start py-12 sm:py-16 lg:py-24;
+  }
+
+  .proposal-kicker {
+    @apply max-w-[24ch] md:pt-2;
+  }
+
+  .proposal-sheet {
+    @apply mb-8 sm:mb-12;
+  }
+
+  .proposal-paper {
+    @apply rounded-4xl bg-canvas p-6 sm:p-10 lg:p-14;
+  }
+
+  .proposal-row {
+    @apply border-t border-accent/25 py-5 wrap-anywhere sm:py-6;
+  }
+
+  .proposal-contact {
+    @apply pt-8 sm:pt-12;
+  }
+
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-full text-sm font-semibold tracking-tight transition duration-300 ease-expo;
   }

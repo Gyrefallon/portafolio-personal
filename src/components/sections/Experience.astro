@@ -15,8 +15,8 @@ const roleTags = [
 ];
 ---
 
-<section id="experience" class="section scroll-mt-28 border-t border-line bg-canvas md:scroll-mt-20" aria-labelledby="experience-title">
-  <div class="container-page">
+<section id="experience" class="container-page proposal-sheet scroll-mt-20" aria-labelledby="experience-title">
+  <div class="proposal-paper">
     <div class="reveal">
       <SectionHeading
         index="02"
@@ -27,9 +27,9 @@ const roleTags = [
       />
     </div>
 
-    <div class="mt-12 border-t border-line">
+    <div class="mt-8">
       {t.roles.map((role, index) => (
-        <article class="group grid gap-3 border-b border-line py-8 md:grid-cols-[11rem_1fr] md:gap-10 md:py-10">
+        <article class="proposal-row">
           <div class="flex items-center gap-2.5 md:items-start">
             <span class="mt-1.5 hidden size-2 shrink-0 rounded-full bg-accent md:block" aria-hidden="true"></span>
             <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">{role.date}</p>
@@ -47,8 +47,8 @@ const roleTags = [
       ))}
     </div>
 
-    <div class="mt-12 grid gap-4 lg:grid-cols-[1.5fr_1fr]">
-      <div class="reveal rounded-3xl border border-line bg-white p-7">
+    <div class="proposal-row">
+      <div class="min-w-0">
         <h3 class="font-mono text-eyebrow uppercase text-accent">{t.toolsTitle}</h3>
         <ul class="mt-5 flex flex-wrap gap-2">
           {skills.map((skill) => (
@@ -56,9 +56,9 @@ const roleTags = [
           ))}
         </ul>
       </div>
-      <div class="reveal rounded-3xl bg-ink p-7 text-white">
-        <h3 class="font-mono text-eyebrow uppercase text-mint">{t.educationTitle}</h3>
-        <p class="mt-4 text-sm leading-relaxed text-white/70">{t.education}</p>
+      <div class="min-w-0">
+        <h3 class="font-mono text-eyebrow uppercase text-accent-strong">{t.educationTitle}</h3>
+        <p class="mt-4 text-sm leading-relaxed text-muted">{t.education}</p>
       </div>
     </div>
   </div>
