@@ -36,12 +36,6 @@
   --shadow-card: 0 1px 2px rgb(11 21 18 / 0.04), 0 18px 40px -24px rgb(11 21 18 / 0.25);
   --shadow-float: 0 30px 60px -28px rgb(11 21 18 / 0.45);
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --animate-marquee: marquee 44s linear infinite;
-
-  @keyframes marquee {
-    to { transform: translateX(-50%); }
-  }
-
   @keyframes reveal-up {
     from { opacity: 0; transform: translateY(1.25rem); }
     to { opacity: 1; transform: none; }
@@ -135,10 +129,6 @@
     @apply hidden;
   }
 
-  .marquee-mask {
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-  }
 }
 
 @utility bg-dot-grid-light {
