@@ -76,10 +76,14 @@ export function validateContact(input: unknown): ContactResult {
   return { ok: true, value: { name, email, message } };
 }
 
-export function buildMailto(value: ContactValue, to: string): string {
+export function buildMailto(
+  value: ContactValue,
+  to: string,
+  subjectPrefix = 'Contacto desde el portfolio'
+): string {
+  const cleanPrefix = subjectPrefix.replace(/[\r\n]+/g, ' ').trim() || 'Contacto desde el portfolio';
   const name = value.name.replace(/[\r\n]+/g, ' ').trim();
-  const subject = `Contacto desde el portfolio · ${name}`;
+  const subject = `${cleanPrefix} · ${name}`;
   const body = `${value.message}\n\n— ${name}\n${value.email}`;
-  const params = new URLSearchParams({ subject, body });
-  return `mailto:${to}?${params.toString()}`;
+  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

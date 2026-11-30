@@ -8,10 +8,11 @@ import {
   type ContactErrorCode,
   type ContactErrors,
   type ContactValue
-} from './contact';
+} from './contact.ts';
 
 export interface ContactFormMessages {
   to: string;
+  subjectPrefix: string;
   sending: string;
   success: string;
   failure: string;
@@ -32,7 +33,8 @@ function errorFor(form: HTMLFormElement, field: string): HTMLElement | null {
 }
 
 export function initContactForm(form: HTMLFormElement, messages: ContactFormMessages): void {
-  const endpoint = (form.dataset.endpoint || import.meta.env?.PUBLIC_CONTACT_ENDPOINT || '').trim();
+  // An explicit empty data-endpoint selects mailto even if an endpoint was configured at build time.
+  const endpoint = (form.dataset.endpoint ?? import.meta.env?.PUBLIC_CONTACT_ENDPOINT ?? '').trim();
   const status = form.querySelector<HTMLElement>('#contact-status');
   const note = form.querySelector<HTMLElement>('#contact-form-note');
   const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
@@ -66,7 +68,7 @@ export function initContactForm(form: HTMLFormElement, messages: ContactFormMess
     if (!status) return;
     status.textContent = `${messages.failure} `;
     const link = document.createElement('a');
-    link.href = buildMailto(value, messages.to);
+    link.href = buildMailto(value, messages.to, messages.subjectPrefix);
     link.textContent = messages.mailtoLabel;
     status.appendChild(link);
   }
@@ -96,7 +98,7 @@ export function initContactForm(form: HTMLFormElement, messages: ContactFormMess
     // hand the message to the visitor's mail app and say so.
     if (!endpoint) {
       if (note) note.textContent = messages.mailtoHelper;
-      window.location.href = buildMailto(value, messages.to);
+      window.location.href = buildMailto(value, messages.to, messages.subjectPrefix);
       return;
     }
 
