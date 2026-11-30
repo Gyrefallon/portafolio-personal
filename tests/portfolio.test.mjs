@@ -171,6 +171,40 @@ for (const [language, html, expected] of [
   });
 }
 
+test('section navigation fits narrow screens without swipe-only access', () => {
+  for (const page of [es, en]) {
+    const header = page.match(/<header[^>]*>[\s\S]*?<\/header>/)?.[0];
+    const nav = [...(header ?? '').matchAll(/<nav[^>]*>[\s\S]*?<\/nav>/g)]
+      .map(([markup]) => markup)
+      .find((markup) => markup.includes('href="#services"'));
+    assert.ok(nav, 'Missing section navigation');
+    assert.match(nav, /grid-cols-2/);
+    assert.doesNotMatch(nav, /overflow-x-auto/);
+    const links = [...nav.matchAll(/<a href="#([^"]+)"[^>]+class="([^"]+)"/g)];
+    assert.deepEqual(links.map(([, anchor]) => anchor), ['services', 'experience', 'project', 'contact']);
+    for (const [, , classes] of links) assert.match(classes, /\bmin-h-11\b/);
+  }
+});
+
+test('decorative status and technology list do not play continuously', () => {
+  for (const page of [es, en]) {
+    assert.equal(/\banimate-(?:ping|marquee)\b/.test(page), false, 'Found a decorative animation loop');
+    const stack = page.match(/<ul[^>]*data-technology-stack[^>]*>[\s\S]*?<\/ul>/g) ?? [];
+    assert.equal(stack.length, 1);
+    assert.match(stack[0], /\bflex-wrap\b/);
+    assert.doesNotMatch(stack[0], /<ul[^>]*aria-hidden=/);
+  }
+});
+
+test('the decorative profile code can wrap at narrow widths', () => {
+  for (const page of [es, en]) {
+    const code = page.match(/<pre[^>]*>[\s\S]*?<\/pre>/)?.[0];
+    assert.ok(code, 'Missing profile code');
+    assert.match(code, /\bwhitespace-pre-wrap\b/);
+    assert.doesNotMatch(code, /\boverflow-x-auto\b/);
+  }
+});
+
 test('S12: contact card grid uses a shrinkable column on narrow screens', () => {
   for (const [language, page] of [['es', () => es], ['en', () => en]]) {
     const grid = page().match(/<div class="mt-8 grid[^"]*"/)?.[0];
