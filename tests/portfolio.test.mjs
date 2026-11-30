@@ -245,12 +245,30 @@ for (const [locale, page, labels] of [
   });
 }
 
-test('Propuesta abierta uses a text-first opening and grouped editorial sheets', () => {
-  for (const page of [es, en]) {
+test('the opening presents a bilingual workflow code preview beside the offer', () => {
+  for (const [page, label, fallback] of [
+    [es, 'Ejemplo de automatización', 'Derivar al equipo'],
+    [en, 'Example automation', 'Hand off to the team']
+  ]) {
     const opening = page.match(/<section[^>]*data-section="opening"[\s\S]*?<\/section>/)?.[0] ?? '';
-    assert.match(opening, /class="[^"]*\bproposal-opening\b/);
-    assert.match(opening, /\bproposal-kicker\b[\s\S]*<h1[^>]+id="title"/);
-    assert.doesNotMatch(opening, /<figure\b/);
+    assert.match(opening, /<h1[^>]+id="title"[\s\S]*<figure/);
+    const editor = opening.match(/<figure[^>]*>[\s\S]*?<\/figure>/)?.[0] ?? '';
+    assert.match(editor, /<figcaption[^>]*>/);
+    assert.doesNotMatch(editor, /<figure[^>]+aria-hidden/);
+    assert.match(editor, /<pre[^>]*\bwhitespace-pre-wrap\b[^>]*>\s*<code>/);
+    for (const text of [label, 'workflow.ts', 'WhatsApp', 'n8n', 'AI', 'ordersApi', fallback]) {
+      assert.ok(editor.includes(text), `Missing editor content: ${text}`);
+    }
+  }
+});
+
+test('the hero editor has a short transform-only entrance and respects reduced motion', () => {
+  for (const page of [es, en]) assert.match(page, /<figure[^>]+class="[^"]*\bhero-editor\b/);
+  assert.match(css, /@media\s*\(prefers-reduced-motion:no-preference\)\{\.hero-editor\{[^}]*transition:transform\s+\.3s\s+var\(--ease-expo\)[^}]*\}@starting-style\{\.hero-editor\{transform:translateY\(\.5rem\)\}/);
+});
+
+test('Propuesta abierta keeps the editorial sheets below the opening', () => {
+  for (const page of [es, en]) {
     for (const anchor of ['services', 'experience']) {
       const sheet = page.match(new RegExp(`<section[^>]+id="${anchor}"[\\s\\S]*?<\\/section>`))?.[0] ?? '';
       assert.match(sheet, /class="[^"]*\bproposal-sheet\b/);
@@ -271,7 +289,7 @@ test('S12: contact card grid uses a shrinkable column on narrow screens', () => 
 test('S12: compiled CSS neutralises animation under prefers-reduced-motion', () => {
   assert.match(css, /@media\s*\(prefers-reduced-motion:reduce\)\{[\s\S]{0,400}?animation-duration:\.01ms!important/);
   assert.match(css, /@media\s*\(prefers-reduced-motion:reduce\)\{[\s\S]{0,400}?animation-iteration-count:1!important/);
-  assert.match(css, /@media\s*\(prefers-reduced-motion:no-preference\)\{@supports \(animation-timeline:view\(\)\)\{\.reveal\{animation:linear both reveal-up/);
+  assert.match(css, /@media\s*\(prefers-reduced-motion:no-preference\)\{(?:\.hero-editor\{[^}]*\}@starting-style\{\.hero-editor\{[^}]*\}\})?@supports \(animation-timeline:view\(\)\)\{\.reveal\{animation:linear both reveal-up/);
 });
 
 test('S12: focus-visible outline and skip link are preserved', () => {
