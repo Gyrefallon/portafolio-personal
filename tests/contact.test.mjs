@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildMailto, validateContact } from '../src/lib/contact.ts';
+import { initContactForm } from '../src/lib/contact-form.ts';
 import worker from '../worker/src/index.ts';
 
 const ORIGIN = 'https://example.com';
@@ -114,6 +115,166 @@ test('mailto fallback carries the submission without dropping line breaks', () =
   assert.equal(params.get('subject'), 'Contacto desde el portfolio · Ana Pérez');
   assert.match(params.get('body'), /ana@example\.com/);
   assert.match(params.get('body'), /Línea uno\nLínea dos/);
+});
+
+test('mailto encodes spaces as %20 and literal plus signs as %2B', () => {
+  const link = buildMailto({ name: 'Ana Pérez', email: 'ana@example.com', message: 'Línea uno\nLínea dos + IVA' }, 'owner@example.com');
+  assert.equal(link, 'mailto:owner@example.com?subject=Contacto%20desde%20el%20portfolio%20%C2%B7%20Ana%20P%C3%A9rez&body=L%C3%ADnea%20uno%0AL%C3%ADnea%20dos%20%2B%20IVA%0A%0A%E2%80%94%20Ana%20P%C3%A9rez%0Aana%40example.com');
+});
+
+test('mailto uses the supplied Spanish or English subject prefix', () => {
+  for (const prefix of ['Mensaje del portfolio', 'Contact from the portfolio']) {
+    const url = new URL(buildMailto(validPayload, 'owner@example.com', prefix));
+    assert.equal(url.searchParams.get('subject'), `${prefix} · Ana Pérez`);
+  }
+});
+
+test('mailto sanitizes CR and LF in the prefix and name while preserving the message', () => {
+  const value = { name: '\rAna\rPérez\nRuiz\r\n', email: 'ana@example.com', message: 'Primer párrafo\nSegundo párrafo' };
+  const url = new URL(buildMailto(value, 'owner@example.com', '\n Contact\rfrom\r\nthe\nportfolio\r'));
+  assert.equal(url.searchParams.get('subject'), 'Contact from the portfolio · Ana Pérez Ruiz');
+  assert.equal(url.searchParams.get('body'), 'Primer párrafo\nSegundo párrafo\n\n— Ana Pérez Ruiz\nana@example.com');
+  const defaultUrl = new URL(buildMailto(value, 'owner@example.com', ' \r\n '));
+  assert.equal(defaultUrl.searchParams.get('subject'), 'Contacto desde el portfolio · Ana Pérez Ruiz');
+});
+
+const englishFormMessages = {
+  to: 'owner@example.com',
+  subjectPrefix: 'Contact from the portfolio',
+  sending: 'Sending…',
+  success: 'Message sent',
+  failure: 'Could not send the message.',
+  mailtoLabel: 'Email me',
+  mailtoHelper: 'Your email app will open with a draft.',
+  verificationRequired: 'Complete the verification.',
+  errors: { email_invalid: 'Check your email address.' }
+};
+
+function stubGlobal(t, name, value) {
+  const descriptor = Object.getOwnPropertyDescriptor(globalThis, name);
+  Object.defineProperty(globalThis, name, { value, configurable: true });
+  t.after(() => {
+    if (descriptor) Object.defineProperty(globalThis, name, descriptor);
+    else delete globalThis[name];
+  });
+}
+
+function makeContactForm(t, { endpoint = '', turnstileToken } = {}) {
+  const status = { textContent: '', children: [], appendChild(link) { this.children.push(link); } };
+  const note = { textContent: '' };
+  const location = { href: '' };
+  const fields = new Map();
+  let focused = '';
+  for (const name of ['name', 'email', 'message']) {
+    fields.set(`[name="${name}"]`, {
+      ariaInvalid: '',
+      setAttribute(attribute, value) { if (attribute === 'aria-invalid') this.ariaInvalid = value; },
+      focus() { focused = name; }
+    });
+    fields.set(`#contact-${name}-error`, { textContent: '' });
+  }
+  const button = {
+    textContent: endpoint ? 'Send message' : 'Draft email', disabled: false, attributes: new Map(),
+    setAttribute(name, value) { this.attributes.set(name, value); },
+    removeAttribute(name) { this.attributes.delete(name); }
+  };
+  let submit;
+  const form = {
+    dataset: { endpoint },
+    querySelector(selector) {
+      switch (selector) {
+        case '#contact-status': return status;
+        case '#contact-form-note': return note;
+        case 'button[type="submit"]': return button;
+        case '.cf-turnstile': return turnstileToken ? {} : null;
+        case '[name="cf-turnstile-response"]': return turnstileToken ?? null;
+        default: return fields.get(selector) ?? null;
+      }
+    },
+    addEventListener(type, listener) { if (type === 'submit') submit = listener; },
+    reset: t.mock.fn()
+  };
+  stubGlobal(t, 'FormData', class { get(name) { return validPayload[name] ?? null; } });
+  stubGlobal(t, 'window', { location });
+  stubGlobal(t, 'document', { createElement: (tagName) => ({ tagName }) });
+  initContactForm(form, englishFormMessages);
+  return {
+    form, status, note, location, button, fields, get focused() { return focused; },
+    async submit() {
+      const preventDefault = t.mock.fn();
+      await submit({ preventDefault });
+      assert.equal(preventDefault.mock.callCount(), 1);
+    }
+  };
+}
+
+test('contact form drafts a localized email without submitting when endpoint mode is off', async (t) => {
+  const client = makeContactForm(t);
+  const fetch = t.mock.method(globalThis, 'fetch', async () => new Response(null, { status: 502 }));
+  await client.submit();
+  const draft = new URL(client.location.href);
+  assert.equal(draft.protocol, 'mailto:');
+  assert.equal(draft.pathname, englishFormMessages.to);
+  assert.equal(draft.searchParams.get('subject'), 'Contact from the portfolio · Ana Pérez');
+  assert.equal(draft.searchParams.get('body'), `${validPayload.message}\n\n— Ana Pérez\nana@example.com`);
+  assert.equal(client.note.textContent, englishFormMessages.mailtoHelper);
+  assert.equal(client.status.textContent, '');
+  assert.equal(fetch.mock.callCount(), 0);
+  assert.equal(client.form.reset.mock.callCount(), 0);
+});
+
+test('endpoint failure shows a localized mailto fallback without navigating or clearing the form', async (t) => {
+  const endpoint = 'https://example.com/contact';
+  const client = makeContactForm(t, { endpoint, turnstileToken: { value: validPayload.token } });
+  const fetch = t.mock.method(globalThis, 'fetch', async () => new Response(null, { status: 502 }));
+  await client.submit();
+  assert.equal(fetch.mock.callCount(), 1);
+  const [url, options] = fetch.mock.calls[0].arguments;
+  assert.equal(url, endpoint);
+  assert.equal(options.method, 'POST');
+  assert.deepEqual(JSON.parse(options.body), validPayload);
+  assert.equal(client.status.textContent, `${englishFormMessages.failure} `);
+  assert.equal(client.status.children.length, 1);
+  const [link] = client.status.children;
+  assert.equal(link.tagName, 'a');
+  assert.equal(link.textContent, englishFormMessages.mailtoLabel);
+  const draft = new URL(link.href);
+  assert.equal(draft.protocol, 'mailto:');
+  assert.equal(draft.pathname, englishFormMessages.to);
+  assert.equal(draft.searchParams.get('subject'), 'Contact from the portfolio · Ana Pérez');
+  assert.equal(draft.searchParams.get('body'), `${validPayload.message}\n\n— Ana Pérez\nana@example.com`);
+  assert.equal(client.location.href, '');
+  assert.equal(client.form.reset.mock.callCount(), 0);
+  assert.equal(client.button.disabled, false);
+  assert.equal(client.button.attributes.has('aria-busy'), false);
+  assert.equal(client.button.textContent, 'Send message');
+});
+
+test('endpoint validation still blocks missing verification and displays server field errors', async (t) => {
+  const turnstileToken = { value: '' };
+  const client = makeContactForm(t, { endpoint: 'https://example.com/contact', turnstileToken });
+  const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json({ errors: { email: 'email_invalid' } }, { status: 422 }));
+
+  await client.submit();
+  assert.equal(fetch.mock.callCount(), 0);
+  assert.equal(client.status.textContent, englishFormMessages.verificationRequired);
+  assert.equal(client.button.disabled, false);
+  assert.equal(client.button.attributes.has('aria-busy'), false);
+  assert.equal(client.button.textContent, 'Send message');
+
+  turnstileToken.value = validPayload.token;
+  await client.submit();
+  assert.equal(fetch.mock.callCount(), 1);
+  assert.equal(client.fields.get('#contact-email-error').textContent, englishFormMessages.errors.email_invalid);
+  assert.equal(client.fields.get('[name="email"]').ariaInvalid, 'true');
+  assert.equal(client.focused, 'email');
+  assert.equal(client.status.textContent, '');
+  assert.equal(client.status.children.length, 0);
+  assert.equal(client.location.href, '');
+  assert.equal(client.form.reset.mock.callCount(), 0);
+  assert.equal(client.button.disabled, false);
+  assert.equal(client.button.attributes.has('aria-busy'), false);
+  assert.equal(client.button.textContent, 'Send message');
 });
 
 test('worker answers the CORS preflight for the allowed origin', async () => {
