@@ -33,7 +33,7 @@ SITE_URL=https://gyrefallon.github.io SITE_BASE=portafolio-personal npm run buil
 SITE_URL=https://gyrefallon-portfolio.gonzalo-2800.workers.dev SITE_BASE= npm run build
 ```
 
-`npm run build` defaults to the Pages origin and `/portafolio-personal/`. For another `SITE_URL` the default base is `/`; set `SITE_BASE` explicitly for a preview prefix. An explicitly empty `SITE_BASE` means the origin root. These values determine canonical, alternate-language and sitemap URLs. To regenerate the 1200 × 630 social image after editing the SVG, run `rsvg-convert scripts/og-image.svg -o public/og-image.png`.
+`npm run build` defaults to the Pages origin and `/portafolio-personal/`. For another `SITE_URL` the default base is `/`; set `SITE_BASE` explicitly for a preview prefix. An explicitly empty `SITE_BASE` means the origin root. These values resolve internal links and assets. Only the exact Pages origin and `/portafolio-personal/` base are indexable and emit a bilingual sitemap. Cloudflare and other previews emit `noindex, follow`, canonicalize each locale to Pages, and do not advertise a sitemap. The Cloudflare asset header `X-Robots-Tag` reinforces that policy; GitHub Pages does not interpret `_headers`. Non-primary copies remain crawlable so crawlers can see `noindex`. To regenerate the 1200 × 630 social image after editing the SVG, run `rsvg-convert scripts/og-image.svg -o public/og-image.png`.
 
 To deploy to Cloudflare from this machine, use the project-local Wrangler (it keeps its Cloudflare session isolated):
 

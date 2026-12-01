@@ -41,7 +41,8 @@ for (const [target, site, base, vars] of [
 ]) {
   describe(target, () => {
     let temp, dist, pages;
-    const urls = { es: `${site}${base}`, en: `${site}${base}en/` };
+    const indexable = site === pagesSite && base === '/portafolio-personal/';
+    const urls = { es: `${pagesSite}/portafolio-personal/`, en: `${pagesSite}/portafolio-personal/en/` };
     const image = `${site}${base}og-image.png`;
     before(() => {
       temp = mkdtempSync(join(tmpdir(), 'portfolio-seo-'));
@@ -69,7 +70,8 @@ for (const [target, site, base, vars] of [
 
     test('canonical URLs, favicon, navigation and compiled assets respect the base', () => {
       for (const [language, page] of Object.entries(pages)) {
-        const { links } = readHead(page);
+        const { links, meta } = readHead(page);
+        assert.equal(meta.robots, indexable ? undefined : 'noindex, follow');
         assert.deepEqual(links.filter(({ rel }) => rel === 'canonical'), [{ rel: 'canonical', href: urls[language] }]);
         assert.deepEqual(links.filter(({ rel }) => rel === 'icon'), [{ rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }]);
         assert.ok(lstatSync(join(dist, 'favicon.svg')).isFile());
@@ -87,9 +89,15 @@ for (const [target, site, base, vars] of [
       }
     });
 
-    test('robots.txt is a flat file and the sitemap links both localized URLs', () => {
+    test('only the indexable publication advertises and ships a bilingual sitemap', () => {
       const robots = join(dist, 'robots.txt');
       assert.ok(lstatSync(robots).isFile());
+      if (!indexable) {
+        assert.equal(readFileSync(robots, 'utf8'), 'User-agent: *\nAllow: /\n');
+        assert.ok(!readdirSync(dist).some((file) => file.startsWith('sitemap-')));
+        assert.match(readFileSync(join(dist, '_headers'), 'utf8'), /^\/\*\n(?:[^\n]*\n)*  X-Robots-Tag: noindex, follow$/m);
+        return;
+      }
       assert.equal(readFileSync(robots, 'utf8'), `User-agent: *\nAllow: /\n\nSitemap: ${site}${base}sitemap-index.xml\n`);
       const index = readFileSync(join(dist, 'sitemap-index.xml'), 'utf8');
       assert.ok(index.includes(`<loc>${site}${base}sitemap-0.xml</loc>`));

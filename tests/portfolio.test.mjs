@@ -125,7 +125,7 @@ test('assets and internal page links respect the GitHub Pages base', () => {
   }
 });
 
-test('root deployment uses root language and canonical URLs', () => {
+test('root deployment preserves navigation but points its canonical URLs to Pages', () => {
   const build = spawnSync('npm', ['run', 'build'], {
     encoding: 'utf8', env: { ...process.env, SITE_BASE: '', SITE_URL: rootSite, PUBLIC_CONTACT_ENDPOINT: 'https://contact.test/', PUBLIC_TURNSTILE_SITE_KEY: 'test-key' }
   });
@@ -134,8 +134,8 @@ test('root deployment uses root language and canonical URLs', () => {
   const english = readFileSync('dist/en/index.html', 'utf8');
   assert.match(root, /href="\/"[^>]*hreflang="es"/);
   assert.match(root, /href="\/en\/"[^>]*hreflang="en"/);
-  assert.match(root, /rel="canonical" href="https:\/\/gyrefallon-portfolio\.gonzalo-2800\.workers\.dev\/"/);
-  assert.match(english, /rel="canonical" href="https:\/\/gyrefallon-portfolio\.gonzalo-2800\.workers\.dev\/en\/"/);
+  assert.match(root, /rel="canonical" href="https:\/\/gyrefallon\.github\.io\/portafolio-personal\/"/);
+  assert.match(english, /rel="canonical" href="https:\/\/gyrefallon\.github\.io\/portafolio-personal\/en\/"/);
   assert.ok(root.includes('<style>') || /href="\/_astro\/[^"]+\.css"/.test(root), 'Styles must be inline or root-relative');
   for (const [page, label] of [[root, 'Enviar mensaje'], [english, 'Send message']]) {
     const form = page.match(/<form(?=[^>]*data-contact-form)[\s\S]*?<\/form>/)?.[0] ?? '';

@@ -1,6 +1,7 @@
 ---
 import { siteProfile, type Language, type PortfolioContent } from '../content/portfolio';
-import { absoluteUrl, assetUrl, pageUrl } from '../lib/urls';
+import { canonicalPageUrl, isPrimaryPublication } from '../lib/publication.mjs';
+import { absoluteUrl, assetUrl } from '../lib/urls';
 
 interface Props {
   t: PortfolioContent;
@@ -11,10 +12,8 @@ const { t, language } = Astro.props;
 const { name, alternateName, email, location, social } = siteProfile;
 const { title, jobTitle, personDescription, serviceName, imageAlt } = t.seo;
 const { description } = t;
-const urls = {
-  es: absoluteUrl(pageUrl('es'), Astro.site),
-  en: absoluteUrl(pageUrl('en'), Astro.site)
-};
+const urls = { es: canonicalPageUrl('es'), en: canonicalPageUrl('en') };
+const indexable = isPrimaryPublication(Astro.site, import.meta.env.BASE_URL);
 const canonicalUrl = urls[language];
 const image = absoluteUrl(assetUrl('og-image.png'), Astro.site);
 const locales = { es: 'es_ES', en: 'en_US' };
@@ -59,6 +58,7 @@ const jsonLd = JSON.stringify(structuredData).replace(/</g, '\\u003c');
 
 <title>{title}</title>
 <meta name="description" content={description} />
+{!indexable && <meta name="robots" content="noindex, follow" />}
 <link rel="icon" type="image/svg+xml" href={assetUrl('favicon.svg')} />
 <link rel="canonical" href={canonicalUrl} />
 <link rel="alternate" hreflang="es" href={urls.es} />
