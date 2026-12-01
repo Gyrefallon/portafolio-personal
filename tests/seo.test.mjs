@@ -155,7 +155,8 @@ for (const [target, site, base, vars] of [
         const graph = Object.fromEntries(data['@graph'].map((entry) => [entry['@type'], entry]));
         const { Person: person, ProfessionalService: service, WebSite: website } = graph;
         assert.equal(person.name, name);
-        assert.deepEqual(person.alternateName, ['Gonzalo Pena Paez']);
+        assert.deepEqual(person.alternateName, ['Gonzalo Pena Paez', 'Gonzalo Peña Paez']);
+        assert.ok(!person.alternateName.includes(person.name));
         assert.match(person.description, /Barcelona/);
         assert.match(person.description, /Socius/);
         assert.match(person.jobTitle, /backend \.NET/i);

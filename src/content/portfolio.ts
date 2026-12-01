@@ -9,7 +9,7 @@ export const siteProfile = {
     github: 'https://github.com/Gyrefallon'
   },
   location: { es: 'Barcelona, España', en: 'Barcelona, Spain' },
-  alternateName: ['Gonzalo Pena Paez'],
+  alternateName: ['Gonzalo Pena Paez', 'Gonzalo Peña Paez'],
   availability: { es: 'Abierto a empleo y a proyectos freelance', en: 'Open to employment and freelance projects' },
   bookingUrl: '',
   avatarPath: ''
