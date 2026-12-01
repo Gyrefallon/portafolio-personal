@@ -8,8 +8,8 @@ interface Props {
 }
 
 const { t, language } = Astro.props;
-const { name, email, location, social } = siteProfile;
-const { title, jobTitle, serviceName, imageAlt } = t.seo;
+const { name, alternateName, email, location, social } = siteProfile;
+const { title, jobTitle, personDescription, serviceName, imageAlt } = t.seo;
 const { description } = t;
 const urls = {
   es: absoluteUrl(pageUrl('es'), Astro.site),
@@ -28,6 +28,8 @@ const structuredData = {
       '@type': 'Person',
       '@id': personId,
       name,
+      alternateName,
+      description: personDescription,
       jobTitle,
       url: canonicalUrl,
       email: `mailto:${email}`,

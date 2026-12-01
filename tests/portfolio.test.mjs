@@ -52,8 +52,8 @@ for (const [language, html] of [['es', () => es], ['en', () => en]]) {
 }
 
 for (const [language, html, title, projectLink, contactLink] of [
-  ['es', () => es, 'Automatiza tareas. Conecta tus sistemas.', 'Ver casos', 'Hablemos de tu proyecto'],
-  ['en', () => en, 'Automate the busywork. Connect your systems.', 'See examples', 'Let’s talk about your project']
+  ['es', () => es, 'Gonzalo Peña Páez, desarrollador backend .NET en Barcelona', 'Ver casos', 'Hablemos de tu proyecto'],
+  ['en', () => en, 'Gonzalo Peña Páez, backend .NET developer in Barcelona', 'See examples', 'Let’s talk about your project']
 ]) {
   const opening = () => {
     const section = html().match(/<section[^>]*data-section="opening"[\s\S]*?<\/section>/)?.[0];
@@ -72,6 +72,21 @@ for (const [language, html, title, projectLink, contactLink] of [
     assert.ok(anchor.includes(contactLink), 'Contact action must keep its label');
   });
 }
+
+test('the bilingual About section follows the existing animated hero and precedes services', () => {
+  for (const [page, heading, location, availability] of [
+    [es, 'Sobre mí', 'Ahora vivo en Barcelona.', 'Abierto a empleo y a proyectos freelance'],
+    [en, 'About', 'I now live in Barcelona.', 'Open to employment and freelance projects']
+  ]) {
+    assert.match(page, /data-chat-demo/);
+    const about = page.match(/<section[^>]*id="about"[\s\S]*?<\/section>/)?.[0] ?? '';
+    assert.match(about, new RegExp(`<h2[^>]*>${heading}</h2>`));
+    for (const phrase of ['Socius', 'Oracle PL/SQL', location]) assert.ok(about.includes(phrase), phrase);
+    assert.ok(page.includes(availability), availability);
+    assert.ok(page.indexOf('data-chat-demo') < page.indexOf('id="about"'));
+    assert.ok(page.indexOf('id="about"') < page.indexOf('id="services"'));
+  }
+});
 
 test('Spanish sales and contact copy uses neutral forms', () => {
   for (const phrase of [

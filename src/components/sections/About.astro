@@ -1,0 +1,16 @@
+---
+import type { PortfolioContent } from '../../content/portfolio';
+
+interface Props {
+  t: PortfolioContent;
+}
+
+const { t } = Astro.props;
+---
+
+<section id="about" class="container-page pt-8 sm:pt-12" aria-labelledby="about-title">
+  <div class="grid gap-3 rounded-3xl border border-line bg-white px-6 py-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] sm:items-baseline sm:px-8">
+    <h2 id="about-title" class="text-xl font-semibold tracking-tight text-ink">{t.aboutTitle}</h2>
+    <p class="max-w-[65ch] text-base leading-relaxed text-muted">{t.about}</p>
+  </div>
+</section>

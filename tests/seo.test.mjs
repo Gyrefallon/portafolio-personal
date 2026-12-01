@@ -147,6 +147,11 @@ for (const [target, site, base, vars] of [
         const graph = Object.fromEntries(data['@graph'].map((entry) => [entry['@type'], entry]));
         const { Person: person, ProfessionalService: service, WebSite: website } = graph;
         assert.equal(person.name, name);
+        assert.deepEqual(person.alternateName, ['Gonzalo Pena Paez']);
+        assert.match(person.description, /Barcelona/);
+        assert.match(person.description, /Socius/);
+        assert.match(person.jobTitle, /backend \.NET/i);
+        assert.match(readHead(page).title, new RegExp(`^${name} \\| Backend \\.NET.*Barcelona$`));
         assert.ok(person.jobTitle?.trim());
         assert.equal(person.url, urls[language]);
         assert.equal(person.email, 'mailto:gonzalopena.work@protonmail.com');
