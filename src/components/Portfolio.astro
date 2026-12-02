@@ -5,6 +5,7 @@ import '@fontsource-variable/inter';
 import '../styles/global.css';
 import SiteHeader from './sections/SiteHeader.astro';
 import Hero from './sections/Hero.astro';
+import About from './sections/About.astro';
 import MidCta from './sections/MidCta.astro';
 import Services from './sections/Services.astro';
 import Experience from './sections/Experience.astro';
@@ -39,7 +40,8 @@ const t = content[language];
     <SiteHeader t={t} language={language} />
 
     <main id="main" class="flex-1">
-      <Hero t={t} language={language} />
+      <Hero t={t} />
+      <About t={t} />
       <Services t={t} />
       <Project t={t} />
       <MidCta t={t} />

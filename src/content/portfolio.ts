@@ -8,8 +8,9 @@ export const siteProfile = {
     linkedin: 'https://www.linkedin.com/in/gonzalopenapaez/',
     github: 'https://github.com/Gyrefallon'
   },
-  location: { es: '', en: '' },
-  availability: { es: '', en: '' },
+  location: { es: 'Barcelona, España', en: 'Barcelona, Spain' },
+  alternateName: ['Gonzalo Pena Paez', 'Gonzalo Peña Paez'],
+  availability: { es: 'Abierto a empleo y a proyectos freelance', en: 'Open to employment and freelance projects' },
   bookingUrl: '',
   avatarPath: ''
 };
@@ -28,21 +29,24 @@ export interface ProjectCase {
 
 export const content = {
   es: {
-    description: 'Desarrollo freelance de agentes de IA, chatbots para WhatsApp, integraciones con n8n y software a medida para empresas y equipos.',
+    description: 'Desarrollador backend .NET en Barcelona. +3 años en Socius (C#, Azure, Oracle). Automatización con n8n, WhatsApp e IA. Abierto a empleo y freelance.',
     skip: 'Saltar al contenido', navLabel: 'Navegación principal', languages: 'Idioma',
     nav: ['Servicios', 'Proyectos', 'Experiencia', 'Contacto'],
-    side: 'Desarrollo freelance',
-    title: 'Automatiza tareas. Conecta tus sistemas.',
-    lead: 'Reduce el trabajo manual y responde más rápido con agentes de IA, chatbots para WhatsApp, integraciones con n8n y software a medida.',
+    side: 'Backend .NET · Barcelona',
+    title: 'Gonzalo Peña Páez, desarrollador backend .NET en Barcelona',
+    lead: 'Más de tres años de backend con .NET/C#, Azure y Oracle PL/SQL. También construyo automatizaciones e integraciones (n8n, WhatsApp, agentes de IA) y software a medida. Abierto a empleo y a proyectos freelance.',
     action: 'Hablemos de tu proyecto',
     viewCases: 'Ver casos',
-    credibility: ['+3 años en sistemas empresariales', 'Español nativo e inglés C1'],
+    credibility: ['+3 años de backend .NET', 'Barcelona · español nativo e inglés C1'],
     seo: {
-      title: 'Automatización, IA y software freelance',
-      jobTitle: 'Desarrollador de software freelance',
+      title: 'Gonzalo Peña Páez | Backend .NET en Barcelona',
+      personDescription: 'Desarrollador backend .NET en Barcelona, con más de tres años en .NET/C#, Azure y Oracle PL/SQL en Socius (Chile). También realiza proyectos freelance de automatización e integraciones. Español nativo, inglés C1.',
+      jobTitle: 'Desarrollador backend .NET',
       serviceName: 'Automatización y desarrollo de software freelance',
-      imageAlt: 'Gonzalo Peña Páez: agentes de IA, WhatsApp, n8n y software a medida.'
+      imageAlt: 'Gonzalo Peña Páez: desarrollador backend .NET en Barcelona, automatización e integraciones.'
     },
+    aboutTitle: 'Sobre mí',
+    about: 'Soy desarrollador backend, con más de tres años en .NET/C#, Azure y Oracle PL/SQL en Socius, en Chile. Ahora vivo en Barcelona. Español nativo e inglés C1. Estoy abierto a un puesto como backend .NET y también a proyectos freelance de automatización e integraciones (n8n, WhatsApp, agentes de IA y software a medida).',
     demo: {
       label: 'Ejemplo de automatización', title: 'Asistente WhatsApp', subtitle: 'Conectado a tu operación', badge: 'n8n + IA',
       customerLabel: 'Cliente · 10:14', question: 'Hola, ¿en qué estado está el pedido #4821?',
@@ -143,21 +147,24 @@ export const content = {
     email: 'Enviar un correo', linkedin: 'Conectar en LinkedIn', github: 'Ver GitHub', footer: 'Desarrollo freelance'
   },
   en: {
-    description: 'Freelance development of AI agents, WhatsApp chatbots, n8n integrations and custom software for businesses and teams.',
+    description: 'Backend .NET developer in Barcelona. 3+ years at Socius (C#, Azure, Oracle). Also automation with n8n, WhatsApp and AI. Open to jobs and freelance.',
     skip: 'Skip to content', navLabel: 'Main navigation', languages: 'Language',
     nav: ['Services', 'Projects', 'Experience', 'Contact'],
-    side: 'Freelance development',
-    title: 'Automate the busywork. Connect your systems.',
-    lead: 'Reduce manual work and respond faster with AI agents, WhatsApp chatbots, n8n integrations, and custom software.',
+    side: 'Backend .NET · Barcelona',
+    title: 'Gonzalo Peña Páez, backend .NET developer in Barcelona',
+    lead: 'More than three years of backend work with .NET/C#, Azure and Oracle PL/SQL. I also build automation and integrations (n8n, WhatsApp, AI agents) and custom software. Open to employment and freelance projects.',
     action: 'Let’s talk about your project',
     viewCases: 'See examples',
-    credibility: ['3+ years in enterprise backend', 'Native Spanish and C1 English'],
+    credibility: ['3+ years of backend .NET', 'Barcelona · native Spanish and English C1'],
     seo: {
-      title: 'Freelance automation, AI and software',
-      jobTitle: 'Freelance software developer',
+      title: 'Gonzalo Peña Páez | Backend .NET Developer in Barcelona',
+      personDescription: 'Backend .NET developer in Barcelona, with more than three years of .NET/C#, Azure and Oracle PL/SQL at Socius (Chile). Also available for freelance automation and integration projects. Native Spanish, English C1.',
+      jobTitle: 'Backend .NET Developer',
       serviceName: 'Freelance software development and automation',
-      imageAlt: 'Gonzalo Peña Páez: AI agents, WhatsApp, n8n, and custom software.'
+      imageAlt: 'Gonzalo Peña Páez: backend .NET developer in Barcelona, automation and integrations.'
     },
+    aboutTitle: 'About',
+    about: 'I am a backend developer with more than three years of .NET/C#, Azure and Oracle PL/SQL at Socius, in Chile. I now live in Barcelona. Native Spanish and English C1. I am open to a backend .NET role and to freelance automation and integration projects (n8n, WhatsApp, AI agents, and custom software).',
     demo: {
       label: 'Example automation', title: 'WhatsApp Assistant', subtitle: 'Connected to your stack', badge: 'n8n + AI',
       customerLabel: 'Customer · 10:14', question: 'Hi, what’s the status of order #4821?',

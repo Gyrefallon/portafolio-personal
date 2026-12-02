@@ -1,15 +1,13 @@
 ---
-import { siteProfile, type Language, type PortfolioContent } from '../../content/portfolio';
+import type { PortfolioContent } from '../../content/portfolio';
 import Icon from '../ui/Icon.astro';
 
 interface Props {
   t: PortfolioContent;
-  language: Language;
 }
 
-const { t, language } = Astro.props;
+const { t } = Astro.props;
 const { demo } = t;
-const credibility = [...t.credibility, siteProfile.location[language]].filter(Boolean);
 ---
 
 <section data-section="opening" aria-labelledby="title" class="relative isolate overflow-hidden bg-white">
@@ -18,16 +16,16 @@ const credibility = [...t.credibility, siteProfile.location[language]].filter(Bo
     <div class="min-w-0">
       <p class="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-1.5 text-xs font-medium text-muted">
         <span class="size-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
-        {siteProfile.name} · {siteProfile.availability[language] || t.side}
+        {t.side}
       </p>
-      <h1 id="title" class="mt-4 max-w-[14ch] text-display wrap-anywhere">{t.title}</h1>
+      <h1 id="title" class="mt-4 max-w-[19ch] text-display wrap-anywhere">{t.title}</h1>
       <p class="mt-4 max-w-lg leading-relaxed text-muted sm:text-lg">{t.lead}</p>
       <div class="mt-5 flex flex-wrap gap-3">
         <a href="#contact" class="btn btn-accent min-h-11">{t.action}<Icon name="arrowRight" class="size-4 shrink-0" /></a>
         <a href="#projects" class="btn btn-ghost min-h-11">{t.viewCases}</a>
       </div>
       <ul class="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-xs text-muted" role="list">
-        {credibility.map((fact) => <li class="flex items-center gap-2"><span class="size-1 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>{fact}</li>)}
+        {t.credibility.map((fact) => <li class="flex items-center gap-2"><span class="size-1 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>{fact}</li>)}
       </ul>
     </div>
 
