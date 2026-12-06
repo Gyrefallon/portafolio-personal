@@ -52,8 +52,8 @@ for (const [language, html] of [['es', () => es], ['en', () => en]]) {
 }
 
 for (const [language, html, title, projectLink, contactLink] of [
-  ['es', () => es, 'Gonzalo Peña Páez, desarrollador backend .NET en Barcelona', 'Ver casos', 'Hablemos de tu proyecto'],
-  ['en', () => en, 'Gonzalo Peña Páez, backend .NET developer in Barcelona', 'See examples', 'Let’s talk about your project']
+  ['es', () => es, 'Agentes de IA, integraciones y software a medida', 'Ver casos', 'Hablemos de tu proyecto'],
+  ['en', () => en, 'AI agents, integrations and custom software', 'See examples', 'Let’s talk about your project']
 ]) {
   const opening = () => {
     const section = html().match(/<section[^>]*data-section="opening"[\s\S]*?<\/section>/)?.[0];
@@ -268,16 +268,19 @@ for (const [locale, page, labels] of [
   });
 }
 
-test('the hero shows a clearly labeled WhatsApp demo with exactly two actions', () => {
-  for (const [page, title, disclaimer, handoff] of [
-    [es, 'Asistente WhatsApp', 'Ejemplo de automatización', 'se deriva a tu equipo con resumen'],
-    [en, 'WhatsApp Assistant', 'Example automation', 'it hands off to your team with context']
+test('the hero shows a clearly labeled WhatsApp demo, two calls to action and the profile link', () => {
+  for (const [page, title, disclaimer, handoff, profileHref] of [
+    [es, 'Asistente WhatsApp', 'Ejemplo de automatización', 'se deriva a tu equipo con resumen', '/portafolio-personal/sobre-mi/'],
+    [en, 'WhatsApp Assistant', 'Example automation', 'it hands off to your team with context', '/portafolio-personal/en/about/']
   ]) {
     const opening = page.match(/<section[^>]*data-section="opening"[\s\S]*?<\/section>/)?.[0] ?? '';
     const demo = opening.match(/<figure[^>]*>[\s\S]*?<\/figure>/)?.[0] ?? '';
     for (const text of [title, disclaimer, 'n8n', '#4821', handoff]) assert.ok(demo.includes(text), text);
     assert.doesNotMatch(opening, /workflow\.ts|<pre\b/);
-    assert.equal([...opening.matchAll(/<a\b/g)].length, 2);
+    assert.deepEqual(
+      [...opening.matchAll(/<a\b[^>]*href="([^"]*)"/g)].map(([, href]) => href).sort(),
+      ['#contact', '#projects', profileHref].sort()
+    );
   }
 });
 

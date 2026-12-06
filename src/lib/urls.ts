@@ -3,6 +3,10 @@ export function pageUrl(language: 'es' | 'en'): string {
   return assetUrl(language === 'en' ? 'en/' : '');
 }
 
+export function profilePageUrl(language: 'es' | 'en'): string {
+  return assetUrl(language === 'en' ? 'en/about/' : 'sobre-mi/');
+}
+
 export function assetUrl(path: string): string {
   return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 }
