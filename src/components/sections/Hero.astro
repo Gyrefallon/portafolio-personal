@@ -1,12 +1,14 @@
 ---
-import type { PortfolioContent } from '../../content/portfolio';
+import type { PortfolioContent, Language } from '../../content/portfolio';
 import Icon from '../ui/Icon.astro';
+import { profilePageUrl } from '../../lib/urls';
 
 interface Props {
   t: PortfolioContent;
+  language: Language;
 }
 
-const { t } = Astro.props;
+const { t, language } = Astro.props;
 const { demo } = t;
 ---
 
@@ -24,6 +26,7 @@ const { demo } = t;
         <a href="#contact" class="btn btn-accent min-h-11">{t.action}<Icon name="arrowRight" class="size-4 shrink-0" /></a>
         <a href="#projects" class="btn btn-ghost min-h-11">{t.viewCases}</a>
       </div>
+      <a href={profilePageUrl(language)} class="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-accent-strong underline decoration-accent/40 underline-offset-4 hover:decoration-accent">{t.recruiterLink}</a>
       <ul class="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-xs text-muted" role="list">
         {t.credibility.map((fact) => <li class="flex items-center gap-2"><span class="size-1 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>{fact}</li>)}
       </ul>
