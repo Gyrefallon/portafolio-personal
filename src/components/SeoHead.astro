@@ -6,51 +6,53 @@ import { absoluteUrl, assetUrl } from '../lib/urls';
 interface Props {
   t: PortfolioContent;
   language: Language;
+  page?: 'home' | 'profile';
 }
 
-const { t, language } = Astro.props;
+const { t, language, page = 'home' } = Astro.props;
 const { name, alternateName, email, location, social } = siteProfile;
-const { title, jobTitle, personDescription, serviceName, imageAlt } = t.seo;
-const { description } = t;
-const urls = { es: canonicalPageUrl('es'), en: canonicalPageUrl('en') };
+const { jobTitle, personDescription, serviceName, imageAlt } = t.seo;
+const title = page === 'profile' ? t.profilePage.title : t.seo.title;
+const description = page === 'profile' ? t.profilePage.description : t.description;
+const urls = { es: canonicalPageUrl('es', page), en: canonicalPageUrl('en', page) };
 const indexable = isPrimaryPublication(Astro.site, import.meta.env.BASE_URL);
 const canonicalUrl = urls[language];
 const image = absoluteUrl(assetUrl('og-image.png'), Astro.site);
 const locales = { es: 'es_ES', en: 'en_US' };
 const alternateLanguage = language === 'es' ? 'en' : 'es';
-const personId = `${urls.es}#person`;
+// One stable identity for the person across both published pages.
+const personId = `${canonicalPageUrl('es')}#person`;
 const homeLocation = location[language].trim();
+const person = {
+  '@type': 'Person',
+  '@id': personId,
+  name,
+  alternateName,
+  description: personDescription,
+  jobTitle,
+  url: canonicalUrl,
+  email: `mailto:${email}`,
+  sameAs: [social.linkedin, social.github],
+  knowsLanguage: ['es', 'en'],
+  knowsAbout: ['AI Agents', 'WhatsApp Chatbots', 'n8n', 'Backend Development', 'C#', '.NET', 'Oracle PL/SQL', 'Azure'],
+  ...(homeLocation ? { homeLocation: { '@type': 'Place', name: homeLocation } } : {})
+};
+const website = {
+  '@type': 'WebSite',
+  name,
+  url: canonicalUrl,
+  inLanguage: language
+};
+const service = {
+  '@type': 'ProfessionalService',
+  name: serviceName,
+  url: canonicalUrl,
+  provider: { '@id': personId },
+  serviceType: t.services.map(([entry]) => entry)
+};
 const structuredData = {
   '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Person',
-      '@id': personId,
-      name,
-      alternateName,
-      description: personDescription,
-      jobTitle,
-      url: canonicalUrl,
-      email: `mailto:${email}`,
-      sameAs: [social.linkedin, social.github],
-      knowsLanguage: ['es', 'en'],
-      knowsAbout: ['AI Agents', 'WhatsApp Chatbots', 'n8n', 'Backend Development', 'C#', '.NET', 'Oracle PL/SQL', 'Azure'],
-      ...(homeLocation ? { homeLocation: { '@type': 'Place', name: homeLocation } } : {})
-    },
-    {
-      '@type': 'ProfessionalService',
-      name: serviceName,
-      url: canonicalUrl,
-      provider: { '@id': personId },
-      serviceType: t.services.map(([service]) => service)
-    },
-    {
-      '@type': 'WebSite',
-      name,
-      url: canonicalUrl,
-      inLanguage: language
-    }
-  ]
+  '@graph': page === 'profile' ? [person, website] : [person, service, website]
 };
 // Treat content as JSON, never HTML, even if a field later contains a closing script tag.
 const jsonLd = JSON.stringify(structuredData).replace(/</g, '\\u003c');
