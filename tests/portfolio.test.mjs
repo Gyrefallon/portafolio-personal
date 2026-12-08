@@ -51,9 +51,9 @@ for (const [language, html] of [['es', () => es], ['en', () => en]]) {
   });
 }
 
-for (const [language, html, title, projectLink, contactLink] of [
-  ['es', () => es, 'Agentes de IA, integraciones y software a medida', 'Ver casos', 'Hablemos de tu proyecto'],
-  ['en', () => en, 'AI agents, integrations and custom software', 'See examples', 'Let’s talk about your project']
+for (const [language, html, title, projectLink, contactLink, lead] of [
+  ['es', () => es, 'Agentes de IA, integraciones y software a medida', 'Ver casos', 'Hablemos de tu proyecto', 'Para equipos de soporte y negocios que responden siempre las mismas consultas o copian datos de una herramienta a otra. Automatizo ese trabajo para que respondan antes y con menos errores.'],
+  ['en', () => en, 'AI agents, integrations and custom software', 'See examples', 'Let’s talk about your project', 'For support teams and businesses that keep answering the same questions or copying data between tools. I automate that work so your team replies sooner with fewer mistakes.']
 ]) {
   const opening = () => {
     const section = html().match(/<section[^>]*data-section="opening"[\s\S]*?<\/section>/)?.[0];
@@ -61,6 +61,9 @@ for (const [language, html, title, projectLink, contactLink] of [
     return section;
   };
   test(`${language}: opening names the offer`, () => assert.ok(opening().includes(title)));
+  test(`${language}: opening names the audience and what changes for them`, () => {
+    assert.ok(opening().includes(lead), 'Hero lead must state the audience and the outcome');
+  });
   test(`${language}: opening links directly to the project`, () => {
     const anchor = opening().match(/<a[^>]*href="#projects"[\s\S]*?<\/a>/)?.[0];
     assert.ok(anchor, 'Missing project link');
@@ -247,6 +250,17 @@ for (const [locale, page, labels] of [
     const services = page().match(/<section[^>]+id="services"[\s\S]*?<\/section>/)?.[0] ?? '';
     assert.equal([...services.matchAll(/<h3[^>]*>/g)].length, 4);
     for (const label of labels.slice(0, 4)) assert.ok(services.includes(`>${label}</h3>`), label);
+  });
+
+  test(`${locale}: the services section leads with one offer instead of equal cards`, () => {
+    const services = page().match(/<section[^>]+id="services"[\s\S]*?<\/section>/)?.[0] ?? '';
+    const featured = services.match(/<article[^>]*data-service="featured"[\s\S]*?<\/article>/)?.[0] ?? '';
+    assert.ok(featured.includes(`>${labels[0]}</h3>`), 'The featured offer must be the AI agent service');
+    const compact = services.match(/<ul[^>]*data-service-list[\s\S]*?<\/ul>/)?.[0] ?? '';
+    const rows = [...compact.matchAll(/<li[^>]*data-service="compact"[\s\S]*?<\/li>/g)].map(([row]) => row);
+    assert.equal(rows.length, 3, 'The remaining offers must be a compact list');
+    rows.forEach((row, index) => assert.ok(row.includes(`>${labels[index + 1]}</h3>`), labels[index + 1]));
+    assert.ok(services.indexOf('data-service="featured"') < services.indexOf('data-service="compact"'), 'The featured offer must come first');
   });
 
   test(`${locale}: the hero links to projects and services has an accessible CRM example`, () => {

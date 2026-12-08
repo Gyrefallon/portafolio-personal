@@ -25,20 +25,12 @@ const expected = {
     es: {
       title: 'Gonzalo Peña Páez | IA, integraciones y software a medida',
       description: 'Agentes de IA, chatbots para WhatsApp, integraciones con n8n y software a medida en Barcelona. Cuéntame qué necesita tu negocio.',
-      h1: 'Agentes de IA, integraciones y software a medida',
-      lead: 'Reduce el trabajo manual y responde más rápido. Desarrollador con más de tres años de backend en entornos empresariales, ahora en Barcelona.',
-      side: 'Gonzalo Peña Páez · Barcelona',
-      credibility: ['+3 años en sistemas empresariales', 'Español nativo e inglés C1'],
       recruiter: '¿Eres reclutador? Ver mi perfil →',
       personDescription: 'Desarrollador backend .NET en Barcelona, con más de tres años en .NET/C#, Azure y Oracle PL/SQL en Socius (Chile). También realiza proyectos freelance de IA, automatización e integraciones. Español nativo, inglés C1.'
     },
     en: {
       title: 'Gonzalo Peña Páez | AI, integrations and custom software',
       description: 'AI agents, WhatsApp chatbots, n8n integrations and custom software in Barcelona. Tell me what your business needs.',
-      h1: 'AI agents, integrations and custom software',
-      lead: 'Cut manual work and respond faster. Developer with more than three years of backend work in enterprise environments, now in Barcelona.',
-      side: 'Gonzalo Peña Páez · Barcelona',
-      credibility: ['3+ years in enterprise systems', 'Native Spanish and English C1'],
       recruiter: 'Recruiter? See my profile →',
       personDescription: 'Backend .NET developer in Barcelona, with more than three years of .NET/C#, Azure and Oracle PL/SQL at Socius (Chile). Also takes freelance AI, automation and integration projects. Native Spanish, English C1.'
     }
