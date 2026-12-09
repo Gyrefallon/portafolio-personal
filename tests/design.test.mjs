@@ -71,3 +71,47 @@ test('S4: one offer leads the services and the other three stay ruled rows', () 
     assert.doesNotMatch(services, /rounded-(?!xs)|shadow-/, 'the offers are ruled rows, not cards');
   }
 });
+
+const rem = 16;
+const token = (name) => style.match(new RegExp(`--text-${name}:\\s*([^;}]+)`))?.[1].trim();
+const atViewport = (value, vw) => {
+  const clamped = value.match(/clamp\(([\d.]+)rem,\s*([\d.]+)vw,\s*([\d.]+)rem\)/);
+  return clamped ? Math.min(Math.max(+clamped[1] * rem, (+clamped[2] * vw) / 100), +clamped[3] * rem) : parseFloat(value) * rem;
+};
+
+test('S2: every type role stays at least 1.25x apart across the clamp range', () => {
+  const body = rem;
+  const h3 = atViewport(token('h3'), 0);
+  assert.ok(h3 / body >= 1.25, `h3 over body is ${(h3 / body).toFixed(2)}x`);
+  for (const vw of [320, 640, 855, 897, 1024, 1280, 1440, 1920, 2560]) {
+    const display = atViewport(token('display'), vw);
+    const h2 = atViewport(token('h2'), vw);
+    assert.ok(display / h2 >= 1.25, `display over h2 is ${(display / h2).toFixed(2)}x at ${vw}px`);
+    assert.ok(h2 / h3 >= 1.25, `h2 over h3 is ${(h2 / h3).toFixed(2)}x at ${vw}px`);
+  }
+});
+
+test('S6: the hero keeps four steps, two checks, two spinners and the pause control', () => {
+  const count = (page, needle) => page.split(needle).length - 1;
+  const visible = (page) => page.replace(/<script[\s\S]*?<\/script>/g, '');
+  for (const page of [es, en]) {
+    const markup = visible(page);
+    assert.equal(count(markup, 'data-chat-step'), 4);
+    assert.equal(count(markup, 'data-chat-progress'), 2);
+    assert.equal(count(markup, 'data-chat-check'), 2);
+    assert.equal(count(markup, 'data-chat-toggle'), 1);
+    const toggle = markup.match(/<button[^>]*data-chat-toggle[^>]*>/)?.[0] ?? '';
+    assert.match(toggle, /\shidden\b/);
+    assert.match(toggle, /data-pause-label="[^"]+"/);
+    assert.match(toggle, /data-play-label="[^"]+"/);
+  }
+});
+
+test('S5: a date range carries no dash, only a and to', () => {
+  const dates = [...readFileSync('src/content/portfolio.ts', 'utf8').matchAll(/date: '([^']+)'/g)].map(([, date]) => date);
+  assert.equal(dates.length, 6);
+  for (const date of dates) {
+    assert.doesNotMatch(date, /[–—]/, `date range needs no dash: ${date}`);
+    assert.match(date, /\s(?:a|to)\s/, `date range reads a or to: ${date}`);
+  }
+});

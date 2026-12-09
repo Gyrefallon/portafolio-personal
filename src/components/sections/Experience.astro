@@ -48,7 +48,7 @@ const roleTags = [
           <h3 class="text-h3 font-semibold text-ink">{t.toolsTitle}</h3>
           {t.toolGroups.map((group, index) => (
             <div class="mt-4">
-              <h4 class="text-sm font-semibold text-ink">{group.title}</h4>
+              <h4 class="text-base font-semibold text-ink">{group.title}</h4>
               <ul class="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 font-mono text-caption leading-relaxed text-muted" role="list">
                 {group.items.map((item) => (
                   <li class:list={['border-l pl-3 first:border-l-0 first:pl-0', index === 0 ? 'border-accent/30 text-accent-strong' : 'border-line text-ink/70']}>{item}</li>
