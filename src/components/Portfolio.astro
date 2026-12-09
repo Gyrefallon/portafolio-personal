@@ -1,7 +1,11 @@
 ---
 import { content, type Language } from '../content/portfolio';
 import SeoHead from './SeoHead.astro';
-import '@fontsource-variable/inter';
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-500.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
 import '../styles/global.css';
 import SiteHeader from './sections/SiteHeader.astro';
 import Hero from './sections/Hero.astro';
@@ -31,7 +35,7 @@ const t = content[language];
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <SeoHead t={t} language={language} />
   </head>
-  <body class="flex min-h-dvh flex-col bg-accent-soft">
+  <body class="flex min-h-dvh flex-col bg-white">
     <a
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
       href="#main"

@@ -3,7 +3,11 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { content, siteProfile, type Language } from '../content/portfolio';
 import SeoHead from './SeoHead.astro';
-import '@fontsource-variable/inter';
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-500.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
 import '../styles/global.css';
 import SiteHeader from './sections/SiteHeader.astro';
 import Experience from './sections/Experience.astro';
@@ -30,7 +34,7 @@ const hasCv = existsSync(join(process.cwd(), 'public', 'cv-gonzalo-pena-paez.pdf
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <SeoHead t={t} language={language} page="profile" />
   </head>
-  <body class="flex min-h-dvh flex-col bg-accent-soft">
+  <body class="flex min-h-dvh flex-col bg-white">
     <a
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
       href="#main"
@@ -39,17 +43,13 @@ const hasCv = existsSync(join(process.cwd(), 'public', 'cv-gonzalo-pena-paez.pdf
     <SiteHeader t={t} language={language} page="profile" />
 
     <main id="main" class="flex-1">
-      <section data-section="profile-opening" aria-labelledby="title" class="relative isolate overflow-hidden bg-white">
-        <div class="hero-glow pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
-        <div class="container-page py-9 sm:py-14 lg:py-20">
+      <section data-section="profile-opening" aria-labelledby="title">
+        <div class="container-page py-10 sm:py-14 lg:py-20">
           <div class="max-w-3xl">
-            <p class="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-1.5 text-xs font-medium text-muted">
-              <span class="size-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
-              {siteProfile.availability[language]}
-            </p>
-            <h1 id="title" class="mt-4 text-display wrap-anywhere">{p.h1}</h1>
-            <p class="mt-4 max-w-2xl leading-relaxed text-muted sm:text-lg">{p.intro}</p>
-            <div class="mt-5 flex flex-wrap gap-3">
+            <p class="text-caption text-muted">{siteProfile.availability[language]}</p>
+            <h1 id="title" class="mt-2 text-display wrap-anywhere">{p.h1}</h1>
+            <p class="mt-5 max-w-2xl text-lead text-muted">{p.intro}</p>
+            <div class="mt-7 flex flex-wrap gap-3">
               {hasCv && (
                 <a href={assetUrl('cv-gonzalo-pena-paez.pdf')} class="btn btn-accent min-h-11" download>
                   {p.cv}<Icon name="arrowDown" class="size-4 shrink-0" />
@@ -65,31 +65,31 @@ const hasCv = existsSync(join(process.cwd(), 'public', 'cv-gonzalo-pena-paez.pdf
                 <Icon name="mail" class="size-4 shrink-0" />{t.email}
               </a>
             </div>
-            <a href={`${pageUrl(language)}#services`} class="mt-5 inline-flex min-h-11 items-center text-sm font-medium text-accent-strong underline decoration-accent/40 underline-offset-4 hover:decoration-accent">{p.servicesLink}</a>
+            <a href={`${pageUrl(language)}#services`} class="link">{p.servicesLink}</a>
           </div>
         </div>
       </section>
 
-      <Experience t={t} index="01" tools={false} />
+      <Experience t={t} tools={false} />
 
       <section id="tools" class="container-page proposal-sheet scroll-mt-6" aria-labelledby="tools-title">
         <div class="proposal-paper">
-          <h2 id="tools-title" class="font-mono text-eyebrow uppercase text-accent-strong">{p.toolsTitle}</h2>
-          <div class="mt-6 grid gap-8 md:grid-cols-2">
+          <h2 id="tools-title" class="text-h2 text-ink">{p.toolsTitle}</h2>
+          <div class="mt-8 grid gap-8 md:grid-cols-2">
             <div data-tools="professional">
-              <h3 class="text-lg font-semibold text-ink">{p.professionalTools}</h3>
-              <ul class="mt-4 flex flex-wrap gap-2" role="list">
+              <h3 class="text-h3 font-semibold text-ink">{p.professionalTools}</h3>
+              <ul class="mt-3 flex flex-wrap gap-x-3 gap-y-1 font-mono text-caption leading-relaxed text-ink/70" role="list">
                 {p.professional.map((tool) => (
-                  <li class="rounded-full border border-line bg-white px-2.5 py-1 text-xs font-medium text-ink/80">{tool}</li>
+                  <li class="border-l border-line pl-3 first:border-l-0 first:pl-0">{tool}</li>
                 ))}
               </ul>
             </div>
             <div data-tools="personal">
-              <h3 class="text-lg font-semibold text-ink">{p.personalTools}</h3>
-              <p class="mt-2 max-w-md text-sm leading-relaxed text-muted">{p.personalToolsNote}</p>
-              <ul class="mt-4 flex flex-wrap gap-2" role="list">
+              <h3 class="text-h3 font-semibold text-ink">{p.personalTools}</h3>
+              <p class="mt-2 max-w-md text-caption leading-relaxed text-muted">{p.personalToolsNote}</p>
+              <ul class="mt-3 flex flex-wrap gap-x-3 gap-y-1 font-mono text-caption leading-relaxed text-accent-strong" role="list">
                 {p.personal.map((tool) => (
-                  <li class="rounded-full border border-accent/20 bg-accent-soft/70 px-2.5 py-1 text-xs font-medium text-accent-strong">{tool}</li>
+                  <li class="border-l border-accent/30 pl-3 first:border-l-0 first:pl-0">{tool}</li>
                 ))}
               </ul>
             </div>

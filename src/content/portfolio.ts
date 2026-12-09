@@ -32,12 +32,11 @@ export const content = {
     description: 'Agentes de IA, chatbots para WhatsApp, integraciones con n8n y software a medida en Barcelona. Cuéntame qué necesita tu negocio.',
     skip: 'Saltar al contenido', navLabel: 'Navegación principal', languages: 'Idioma',
     nav: ['Servicios', 'Proyectos', 'Experiencia', 'Contacto'],
-    side: 'Gonzalo Peña Páez · Barcelona',
     title: 'Agentes de IA, integraciones y software a medida',
     lead: 'Para equipos de soporte y negocios que responden siempre las mismas consultas o copian datos de una herramienta a otra. Automatizo ese trabajo para que respondan antes y con menos errores.',
     action: 'Hablemos de tu proyecto',
     viewCases: 'Ver casos',
-    recruiterLink: '¿Eres reclutador? Ver mi perfil →',
+    recruiterLink: '¿Eres reclutador? Ver mi perfil',
     credibility: ['+3 años en sistemas empresariales', 'Español nativo e inglés C1'],
     seo: {
       title: 'Gonzalo Peña Páez | IA, integraciones y software a medida',
@@ -59,19 +58,18 @@ export const content = {
       professional: ['C#', '.NET 6 / .NET Framework', 'VB.NET', 'ASP.NET', 'APIs REST', 'Oracle PL/SQL', 'MySQL', 'Azure Data Factory', 'Databricks', 'Jenkins CI/CD', 'TypeScript', 'Angular 13', 'Git', 'Jira'],
       personal: ['n8n', 'Agentes de IA (LLMs)', 'RAG', 'WhatsApp Business API', 'Webhooks', 'Integraciones API', 'SQL Server', 'Blazor', 'PostgreSQL', 'Kubernetes'],
       cv: 'Descargar CV (PDF)',
-      servicesLink: '¿Buscas un proyecto? Ver servicios →'
+      servicesLink: '¿Buscas un proyecto? Ver servicios'
     },
     aboutTitle: 'Sobre mí',
     about: 'Soy desarrollador backend, con más de tres años en .NET/C#, Azure y Oracle PL/SQL en Socius, en Chile. Ahora vivo en Barcelona. Español nativo e inglés C1. Estoy abierto a un puesto como backend .NET y también a proyectos freelance de automatización e integraciones (n8n, WhatsApp, agentes de IA y software a medida).',
     demo: {
       label: 'Ejemplo de automatización', title: 'Asistente WhatsApp', subtitle: 'Conectado a tu operación', badge: 'n8n + IA',
-      customerLabel: 'Cliente · 10:14', question: 'Hola, ¿en qué estado está el pedido #4821?',
-      steps: ['n8n · Consulta API de ventas', 'Agente IA · Valida estado'], botLabel: 'Bot · 10:14 (2 s)',
+      customerLabel: 'Cliente, 10:14', question: 'Hola, ¿en qué estado está el pedido #4821?',
+      steps: ['n8n, consulta a la API de ventas', 'Agente IA, valida el estado'], botLabel: 'Bot, 10:14 (2 s)',
       answer: '¡Hola! Tu pedido #4821 salió hoy y llega mañana antes de las 14:00. ¿Te ayudo con algo más?',
       handoff: 'Si falta un dato o surge una excepción, se deriva a tu equipo con resumen.',
       pause: 'Pausar animación', play: 'Reproducir animación'
     },
-    flowLabel: 'Ejemplo de automatización',
     flowTitle: 'Otro flujo habitual: de consulta web a CRM y borrador listo',
     flow: [
       ['Llega una consulta', 'Un cliente escribe desde tu web o por correo pidiendo soporte o cotización.'],
@@ -84,7 +82,6 @@ export const content = {
       text: 'Cuéntame cómo funciona hoy y te propongo el primer paso más simple para automatizarlo.',
       action: 'Cuéntame tu caso'
     },
-    processLabel: 'Proceso',
     servicesTitle: '¿Qué necesitas resolver?',
     servicesIntro: 'Podemos empezar por un proceso puntual o combinar varias piezas si el problema lo requiere.',
     services: [
@@ -104,9 +101,9 @@ export const content = {
     experienceTitle: 'Experiencia aplicada.',
     experienceIntro: 'Más de tres años de experiencia backend en equipos que trabajan con sistemas empresariales.',
     roles: [
-      { title: 'Socius / Sonda · AFP Capital', date: 'Abr 2024 — Sep 2026', text: 'Trabajo backend en un equipo de cuatro personas para sistemas empresariales del sector de pensiones. Participación en requerimientos, pruebas y entregas; desarrollo con VB.NET, C# y paquetes y procedimientos Oracle.' },
-      { title: 'Socius / Santander Cloud', date: 'Jul 2023 — Mar 2024', text: 'Modernización en Azure con Data Factory y Databricks, desarrollo de APIs REST en .NET 6 y trabajo con Jenkins.' },
-      { title: 'Socius / Actiobiz', date: 'May — Jul 2023', text: 'Desarrollo de un sistema de gestión interno con Angular 13, TypeScript, .NET Core, C# y MySQL.' }
+      { title: 'Socius / Sonda, AFP Capital', date: 'Abr 2024 a Sep 2026', text: 'Trabajo backend en un equipo de cuatro personas para sistemas empresariales del sector de pensiones. Participación en requerimientos, pruebas y entregas; desarrollo con VB.NET, C# y paquetes y procedimientos Oracle.' },
+      { title: 'Socius / Santander Cloud', date: 'Jul 2023 a Mar 2024', text: 'Modernización en Azure con Data Factory y Databricks, desarrollo de APIs REST en .NET 6 y trabajo con Jenkins.' },
+      { title: 'Socius / Actiobiz', date: 'May a Jul 2023', text: 'Desarrollo de un sistema de gestión interno con Angular 13, TypeScript, .NET Core, C# y MySQL.' }
     ],
     toolsTitle: 'Herramientas',
     educationTitle: 'Formación',
@@ -117,11 +114,11 @@ export const content = {
     education: 'Ingeniería en Informática, INACAP (título obtenido en 2026). Formación previa en aplicaciones web y telecomunicaciones y redes. Español nativo e inglés C1.',
     projectsTitle: 'Trabajo aplicado y arquitectura.',
     projects: [
-      { icon: 'lock', label: 'Proyecto de cliente · Confidencial', title: 'Plataforma de fidelización y referidos',
+      { icon: 'lock', label: 'Proyecto de cliente, confidencial', title: 'Plataforma de fidelización y referidos',
         description: 'Sistema a medida con portal de fidelización, puntos y campañas, conectado a la plataforma de ventas del negocio.',
         highlights: ['Portal de fidelización y referidos.', 'Puntos y campañas para clientes.', 'Integración con una plataforma de ventas.'],
         note: 'Nombre del cliente y detalles comerciales bajo confidencialidad.', stack: ['Software a medida', 'Fidelización', 'Integración de ventas'] },
-      { icon: 'workflow', label: 'Arquitectura de referencia · Automatización e IA', title: 'Asistente operativo de WhatsApp con n8n y agente de IA',
+      { icon: 'workflow', label: 'Arquitectura de referencia, automatización e IA', title: 'Asistente operativo de WhatsApp con n8n y agente de IA',
         description: 'Conecta mensajería, documentación interna y APIs para automatizar consultas frecuentes sin perder supervisión humana.',
         highlights: ['Recibe consultas por WhatsApp y clasifica la intención con n8n.', 'Consulta fuentes autorizadas y APIs de CRM o pedidos para redactar respuestas.', 'Deriva excepciones a una persona con un resumen del contexto.'],
         note: 'Arquitectura demostrativa adaptable a tu CRM, ERP o sistema de soporte actual.', stack: ['WhatsApp API', 'n8n', 'Agente de IA', 'RAG', 'APIs REST'] }
@@ -166,12 +163,11 @@ export const content = {
     description: 'AI agents, WhatsApp chatbots, n8n integrations and custom software in Barcelona. Tell me what your business needs.',
     skip: 'Skip to content', navLabel: 'Main navigation', languages: 'Language',
     nav: ['Services', 'Projects', 'Experience', 'Contact'],
-    side: 'Gonzalo Peña Páez · Barcelona',
     title: 'AI agents, integrations and custom software',
     lead: 'For support teams and businesses that keep answering the same questions or copying data between tools. I automate that work so your team replies sooner with fewer mistakes.',
     action: 'Let’s talk about your project',
     viewCases: 'See examples',
-    recruiterLink: 'Recruiter? See my profile →',
+    recruiterLink: 'Recruiter? See my profile',
     credibility: ['3+ years in enterprise systems', 'Native Spanish and English C1'],
     seo: {
       title: 'Gonzalo Peña Páez | AI, integrations and custom software',
@@ -193,19 +189,18 @@ export const content = {
       professional: ['C#', '.NET 6 / .NET Framework', 'VB.NET', 'ASP.NET', 'REST APIs', 'Oracle PL/SQL', 'MySQL', 'Azure Data Factory', 'Databricks', 'Jenkins CI/CD', 'TypeScript', 'Angular 13', 'Git', 'Jira'],
       personal: ['n8n', 'AI agents (LLMs)', 'RAG', 'WhatsApp Business API', 'Webhooks', 'API integrations', 'SQL Server', 'Blazor', 'PostgreSQL', 'Kubernetes'],
       cv: 'Download CV (PDF)',
-      servicesLink: 'Looking for a project? See services →'
+      servicesLink: 'Looking for a project? See services'
     },
     aboutTitle: 'About',
     about: 'I am a backend developer with more than three years of .NET/C#, Azure and Oracle PL/SQL at Socius, in Chile. I now live in Barcelona. Native Spanish and English C1. I am open to a backend .NET role and to freelance automation and integration projects (n8n, WhatsApp, AI agents, and custom software).',
     demo: {
       label: 'Example automation', title: 'WhatsApp Assistant', subtitle: 'Connected to your stack', badge: 'n8n + AI',
-      customerLabel: 'Customer · 10:14', question: 'Hi, what’s the status of order #4821?',
-      steps: ['n8n · Sales API lookup', 'AI agent · Checks status'], botLabel: 'Bot · 10:14 (2 s)',
+      customerLabel: 'Customer, 10:14', question: 'Hi, what’s the status of order #4821?',
+      steps: ['n8n, sales API lookup', 'AI agent, checks the status'], botLabel: 'Bot, 10:14 (2 s)',
       answer: 'Hi! Order #4821 shipped today and arrives tomorrow before 2:00 PM. Anything else I can help with?',
       handoff: 'If details are missing or an exception occurs, it hands off to your team with context.',
       pause: 'Pause animation', play: 'Play animation'
     },
-    flowLabel: 'Example automation',
     flowTitle: 'Another common flow: from web inquiry to CRM and ready draft',
     flow: [
       ['An inquiry comes in', 'A customer asks for support or a quote through your website or by email.'],
@@ -218,7 +213,6 @@ export const content = {
       text: 'Tell me how it works today and I’ll propose the simplest first step to automate it.',
       action: 'Tell me your case'
     },
-    processLabel: 'Process',
     servicesTitle: 'What do you need to solve?',
     servicesIntro: 'We can start with one process or combine several services if the problem calls for it.',
     services: [
@@ -238,9 +232,9 @@ export const content = {
     experienceTitle: 'Experience in practice.',
     experienceIntro: 'More than three years of backend experience on teams working with enterprise systems.',
     roles: [
-      { title: 'Socius / Sonda · AFP Capital', date: 'Apr 2024 — Sep 2026', text: 'Backend work on a four-person team supporting enterprise systems in the pensions sector. Contributed to requirements, testing and releases, developing with VB.NET, C# and Oracle packages and procedures.' },
-      { title: 'Socius / Santander Cloud', date: 'Jul 2023 — Mar 2024', text: 'Azure modernization with Data Factory and Databricks, REST API development in .NET 6 and work with Jenkins.' },
-      { title: 'Socius / Actiobiz', date: 'May — Jul 2023', text: 'Development of an internal management system using Angular 13, TypeScript, .NET Core, C# and MySQL.' }
+      { title: 'Socius / Sonda, AFP Capital', date: 'Apr 2024 to Sep 2026', text: 'Backend work on a four-person team supporting enterprise systems in the pensions sector. Contributed to requirements, testing and releases, developing with VB.NET, C# and Oracle packages and procedures.' },
+      { title: 'Socius / Santander Cloud', date: 'Jul 2023 to Mar 2024', text: 'Azure modernization with Data Factory and Databricks, REST API development in .NET 6 and work with Jenkins.' },
+      { title: 'Socius / Actiobiz', date: 'May to Jul 2023', text: 'Development of an internal management system using Angular 13, TypeScript, .NET Core, C# and MySQL.' }
     ],
     toolsTitle: 'Tools',
     educationTitle: 'Education',
@@ -251,11 +245,11 @@ export const content = {
     education: 'Informatics Engineering, INACAP (degree awarded in 2026). Previous training in web applications and telecommunications and networks. Native Spanish and C1 English.',
     projectsTitle: 'Applied work and architecture.',
     projects: [
-      { icon: 'lock', label: 'Client project · Confidential', title: 'Loyalty and referral platform',
+      { icon: 'lock', label: 'Client project, confidential', title: 'Loyalty and referral platform',
         description: 'A custom loyalty and referral portal with points and campaigns, connected to the business’s sales platform.',
         highlights: ['Loyalty and referral portal.', 'Points and campaigns for customers.', 'Integration with a sales platform.'],
         note: 'The client’s identity and commercial details remain confidential.', stack: ['Custom software', 'Loyalty', 'Sales integration'] },
-      { icon: 'workflow', label: 'Reference architecture · Automation & AI', title: 'WhatsApp operations assistant with n8n and an AI agent',
+      { icon: 'workflow', label: 'Reference architecture, automation and AI', title: 'WhatsApp operations assistant with n8n and an AI agent',
         description: 'Connects messaging, internal documentation, and business APIs to automate common inquiries while keeping people in control.',
         highlights: ['Receive WhatsApp inquiries and classify their intent with n8n.', 'Use authorized sources and order or CRM APIs to draft replies.', 'Hand exceptions over to a person with a summary of the context.'],
         note: 'An example architecture adaptable to your CRM, ERP, or support system.', stack: ['WhatsApp API', 'n8n', 'AI agent', 'RAG', 'REST APIs'] }

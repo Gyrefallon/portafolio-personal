@@ -1,0 +1,73 @@
+// Design-system rules: the tells Impeccable's slop catalog and Hallmark's
+// ceiling forbid. Every assertion reads the built site, so a rule that stops
+// holding fails here instead of quietly returning as a card, a grid texture or
+// a tracked-capital label.
+import { test, before } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+
+const base = '/portafolio-personal/';
+let es, en, style;
+
+before(() => {
+  const build = spawnSync('npm', ['run', 'build'], {
+    encoding: 'utf8', env: {
+      ...process.env,
+      SITE_BASE: base,
+      SITE_URL: 'https://gyrefallon.github.io',
+      PUBLIC_CONTACT_ENDPOINT: 'https://contact.test/',
+      PUBLIC_TURNSTILE_SITE_KEY: ''
+    }
+  });
+  assert.equal(build.status, 0, `Build failed:\n${build.stdout}\n${build.stderr}`);
+  es = readFileSync('dist/index.html', 'utf8');
+  en = readFileSync('dist/en/index.html', 'utf8');
+  style = readdirSync('dist/_astro')
+    .filter((file) => file.endsWith('.css'))
+    .map((file) => readFileSync(`dist/_astro/${file}`, 'utf8'))
+    .join('\n');
+});
+
+test('S2: the type system drops the overused face and keeps a real size hierarchy', () => {
+  assert.doesNotMatch(style, /font-family:\s*['"]?Inter(?: Variable)?[;,'"]/, 'Inter is on the overused list');
+  assert.doesNotMatch(style, /font-family:\s*['"]?(?:Roboto|Fraunces|Geist|Plus Jakarta Sans|Space Grotesk)['"]?[;,]/i);
+  assert.match(style, /font-family:\s*['"]?IBM Plex Sans['"]?[;,]/);
+  assert.match(style, /font-family:\s*['"]?IBM Plex Mono['"]?[;,]/);
+  assert.match(style, /--text-display:\s*clamp\(/, 'display role must stay a clamped step');
+  assert.match(style, /--text-h2:\s*clamp\(/);
+  assert.match(style, /--text-h3:\s*1\.3125rem/, 'h3 sits 1.31x above the 16px body');
+  assert.doesNotMatch(style, /--text-eyebrow/, 'no tracked-capital label token');
+});
+
+test('S3: no decorative grid, halo, sheet radius or wide shadow survives', () => {
+  assert.doesNotMatch(style, /bg-dot-grid|hero-glow/);
+  assert.doesNotMatch(style, /radial-gradient\(52% 52%/);
+  assert.doesNotMatch(style, /--shadow-card|--shadow-float/);
+  assert.doesNotMatch(style, /transition:all|transition-property:all/, 'nothing may animate every property');
+  for (const page of [es, en]) {
+    assert.doesNotMatch(page, /\brounded-4xl\b|\brounded-3xl\b|\bshadow-card\b|\bshadow-float\b|\bbg-dot-grid/, 'no card sheet, wide shadow or grid texture in the markup');
+  }
+});
+
+test('S2, S5: no eyebrow, no middot meta string, no glued arrow, no status dot', () => {
+  const visible = (page) => page.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '');
+  for (const [raw, page] of [[es, visible(es)], [en, visible(en)]]) {
+    assert.doesNotMatch(page, /\btext-eyebrow\b|uppercase tracking/);
+    assert.doesNotMatch(page, /·/);
+    assert.doesNotMatch(page, />[^<]*→/);
+    assert.doesNotMatch(page, /size-2[^"]*rounded-full/);
+    assert.ok(raw.length > page.length, 'scripts were stripped, not the page');
+  }
+});
+
+test('S4: one offer leads the services and the other three stay ruled rows', () => {
+  for (const [page, lead] of [[es, 'Agentes de IA'], [en, 'AI agents']]) {
+    const services = page.match(/<section[^>]+id="services"[\s\S]*?<\/section>/)?.[0] ?? '';
+    const rows = [...services.matchAll(/<li data-service="compact"/g)];
+    assert.equal(rows.length, 3, 'three compact rows follow the featured offer');
+    const firstHeading = services.match(/<h3[^>]*>([^<]+)<\/h3>/)?.[1];
+    assert.equal(firstHeading, lead, 'the featured offer comes first');
+    assert.doesNotMatch(services, /rounded-(?!xs)|shadow-/, 'the offers are ruled rows, not cards');
+  }
+});

@@ -1,5 +1,5 @@
 const replayDelay = 60_000;
-const entrances = [220, 1_080, 1_770, 2_550];
+const entrances = [160, 620, 980, 1_380];
 const motionQuery = '(prefers-reduced-motion: reduce)';
 
 export function initHeroConversation(root: HTMLElement): void {

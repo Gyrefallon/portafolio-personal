@@ -1,22 +1,16 @@
 ---
 interface Props {
-  index: string;
-  label: string;
   title: string;
   intro?: string;
   titleId: string;
   tone?: 'light' | 'dark';
 }
 
-const { index, label, title, intro, titleId, tone = 'light' } = Astro.props;
+const { title, intro, titleId, tone = 'light' } = Astro.props;
 const dark = tone === 'dark';
 ---
 
-<div class="max-w-2xl">
-  <p class:list={['mb-4 flex items-center gap-3 font-mono text-eyebrow uppercase', dark ? 'text-mint' : 'text-accent-strong']}>
-    <span class:list={[dark ? 'text-white/60' : 'text-muted']} aria-hidden="true">({index})</span>
-    {label}
-  </p>
+<div class="grid gap-x-10 gap-y-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:items-baseline">
   <h2 id={titleId} class:list={['text-h2', dark ? 'text-white' : 'text-ink']}>{title}</h2>
-  {intro && <p class:list={['mt-4 text-base leading-relaxed', dark ? 'text-white/75' : 'text-muted']}>{intro}</p>}
+  {intro && <p class:list={['max-w-[52ch] text-lead', dark ? 'text-white/75' : 'text-muted']}>{intro}</p>}
 </div>
