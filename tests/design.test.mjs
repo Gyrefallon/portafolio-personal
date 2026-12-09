@@ -32,8 +32,11 @@ before(() => {
 test('S2: the type system drops the overused face and keeps a real size hierarchy', () => {
   assert.doesNotMatch(style, /font-family:\s*['"]?Inter(?: Variable)?[;,'"]/, 'Inter is on the overused list');
   assert.doesNotMatch(style, /font-family:\s*['"]?(?:Roboto|Fraunces|Geist|Plus Jakarta Sans|Space Grotesk)['"]?[;,]/i);
+  assert.match(style, /--font-sans:\s*[^;]*IBM Plex Sans/);
+  assert.match(style, /--font-mono:\s*[^;]*IBM Plex Mono/);
   assert.match(style, /font-family:\s*['"]?IBM Plex Sans['"]?[;,]/);
   assert.match(style, /font-family:\s*['"]?IBM Plex Mono['"]?[;,]/);
+  assert.match(style, /\.field-control:focus\{[^}]*border-color:var\(--color-accent\)/, 'the field control keeps a focus border');
   assert.match(style, /--text-display:\s*clamp\(/, 'display role must stay a clamped step');
   assert.match(style, /--text-h2:\s*clamp\(/);
   assert.match(style, /--text-h3:\s*1\.3125rem/, 'h3 sits 1.31x above the 16px body');

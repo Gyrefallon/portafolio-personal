@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./fonts.css";
 
 /* Design tokens: the only source of colour, type, radius and motion values.
    Type roles step by at least 1.25x. Labels are body copy a step down and in
@@ -168,7 +169,7 @@
   }
 
   .field-control {
-    @apply w-full rounded-xs border border-line bg-white px-3.5 py-2.5 text-base text-ink transition-colors placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-accent/25 aria-[invalid=true]:border-alert aria-[invalid=true]:ring-alert/10;
+    @apply w-full rounded-xs border border-line bg-white px-3.5 py-2.5 text-base text-ink transition-colors placeholder:text-muted/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25 aria-[invalid=true]:border-alert aria-[invalid=true]:ring-alert/10;
   }
 
   .field-hint {
