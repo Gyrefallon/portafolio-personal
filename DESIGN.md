@@ -12,7 +12,7 @@ The page is a printed technical proposal: white paper, hairline rules, one dark 
 
 - Paper white page, canvas `#f5f8f6` retired to the faintest tint, ink `#0b1512` for text and the single dark panel, accent teal `#0e7a6a` with `#0a5f52` for pressed states. Mint `#8fe3cd` appears only inside the dark panel.
 - Body 16px/1.6 `muted #56655f` above WCAG AA; lead paragraphs step to 17–19px; captions 14px. No text renders below 14px.
-- Heading roles: `text-h3` 21px, `text-h2` clamp(29.6–40.8px), `text-display` clamp(40.8–65.6px). Every adjacent step is at least 1.25×. Tracking stops at −0.021em, never crushed.
+- Heading roles: `text-h3` 21px, `text-h2` clamp(29.6–40.8px), `text-display` clamp(37.6–56px). Every adjacent step is at least 1.25×. Tracking stops at −0.021em, never crushed.
 - **No eyebrow and no label in tracked capitals.** A section heading goes straight to its title: heading left, intro right on the same baseline grid. Labels are body copy a step down, sentence case.
 
 ## Composition
