@@ -29,7 +29,7 @@ const languageUrl = (locale: Language) => page === 'profile' ? profilePageUrl(lo
       <nav aria-label={t.languages} class="flex items-center gap-4">
         {(['es', 'en'] as const).map((locale) => (
           <a href={languageUrl(locale)} hreflang={locale} lang={locale} aria-current={language === locale ? 'page' : undefined}
-            class:list={['grid min-h-11 place-items-center text-caption font-semibold transition-colors', language === locale ? 'text-ink underline decoration-accent decoration-2 underline-offset-8' : 'text-muted hover:text-ink']}
+            class:list={['grid min-h-11 min-w-11 place-items-center text-caption font-semibold transition-colors', language === locale ? 'text-ink underline decoration-accent decoration-2 underline-offset-8' : 'text-muted hover:text-ink']}
           >{locale}</a>
         ))}
       </nav>

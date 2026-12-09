@@ -16,7 +16,6 @@ export const siteProfile = {
 };
 
 export interface ProjectCase {
-  icon: string;
   label: string;
   title: string;
   description: string;
@@ -114,11 +113,11 @@ export const content = {
     education: 'Ingeniería en Informática, INACAP (título obtenido en 2026). Formación previa en aplicaciones web y telecomunicaciones y redes. Español nativo e inglés C1.',
     projectsTitle: 'Trabajo aplicado y arquitectura.',
     projects: [
-      { icon: 'lock', label: 'Proyecto de cliente, confidencial', title: 'Plataforma de fidelización y referidos',
+      { label: 'Proyecto de cliente, confidencial', title: 'Plataforma de fidelización y referidos',
         description: 'Sistema a medida con portal de fidelización, puntos y campañas, conectado a la plataforma de ventas del negocio.',
         highlights: ['Portal de fidelización y referidos.', 'Puntos y campañas para clientes.', 'Integración con una plataforma de ventas.'],
         note: 'Nombre del cliente y detalles comerciales bajo confidencialidad.', stack: ['Software a medida', 'Fidelización', 'Integración de ventas'] },
-      { icon: 'workflow', label: 'Arquitectura de referencia, automatización e IA', title: 'Asistente operativo de WhatsApp con n8n y agente de IA',
+      { label: 'Arquitectura de referencia, automatización e IA', title: 'Asistente operativo de WhatsApp con n8n y agente de IA',
         description: 'Conecta mensajería, documentación interna y APIs para automatizar consultas frecuentes sin perder supervisión humana.',
         highlights: ['Recibe consultas por WhatsApp y clasifica la intención con n8n.', 'Consulta fuentes autorizadas y APIs de CRM o pedidos para redactar respuestas.', 'Deriva excepciones a una persona con un resumen del contexto.'],
         note: 'Arquitectura demostrativa adaptable a tu CRM, ERP o sistema de soporte actual.', stack: ['WhatsApp API', 'n8n', 'Agente de IA', 'RAG', 'APIs REST'] }
@@ -245,11 +244,11 @@ export const content = {
     education: 'Informatics Engineering, INACAP (degree awarded in 2026). Previous training in web applications and telecommunications and networks. Native Spanish and C1 English.',
     projectsTitle: 'Applied work and architecture.',
     projects: [
-      { icon: 'lock', label: 'Client project, confidential', title: 'Loyalty and referral platform',
+      { label: 'Client project, confidential', title: 'Loyalty and referral platform',
         description: 'A custom loyalty and referral portal with points and campaigns, connected to the business’s sales platform.',
         highlights: ['Loyalty and referral portal.', 'Points and campaigns for customers.', 'Integration with a sales platform.'],
         note: 'The client’s identity and commercial details remain confidential.', stack: ['Custom software', 'Loyalty', 'Sales integration'] },
-      { icon: 'workflow', label: 'Reference architecture, automation and AI', title: 'WhatsApp operations assistant with n8n and an AI agent',
+      { label: 'Reference architecture, automation and AI', title: 'WhatsApp operations assistant with n8n and an AI agent',
         description: 'Connects messaging, internal documentation, and business APIs to automate common inquiries while keeping people in control.',
         highlights: ['Receive WhatsApp inquiries and classify their intent with n8n.', 'Use authorized sources and order or CRM APIs to draft replies.', 'Hand exceptions over to a person with a summary of the context.'],
         note: 'An example architecture adaptable to your CRM, ERP, or support system.', stack: ['WhatsApp API', 'n8n', 'AI agent', 'RAG', 'REST APIs'] }

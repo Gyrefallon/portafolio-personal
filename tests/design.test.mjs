@@ -111,7 +111,17 @@ test('S5: a date range carries no dash, only a and to', () => {
   const dates = [...readFileSync('src/content/portfolio.ts', 'utf8').matchAll(/date: '([^']+)'/g)].map(([, date]) => date);
   assert.equal(dates.length, 6);
   for (const date of dates) {
-    assert.doesNotMatch(date, /[–—]/, `date range needs no dash: ${date}`);
+    assert.doesNotMatch(date, /[–—-]/, `date range needs no dash: ${date}`);
     assert.match(date, /\s(?:a|to)\s/, `date range reads a or to: ${date}`);
+  }
+});
+
+test('S5: no dash survives anywhere in the rendered copy', () => {
+  for (const page of [es, en]) {
+    const text = page
+      .replace(/<script[\s\S]*?<\/script>/g, '')
+      .replace(/<style[\s\S]*?<\/style>/g, '')
+      .replace(/<[^>]+>/g, ' ');
+    assert.doesNotMatch(text, /[–—]/, 'an en or em dash reached the copy');
   }
 });
