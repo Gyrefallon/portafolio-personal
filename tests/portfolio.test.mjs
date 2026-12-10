@@ -202,8 +202,9 @@ for (const [language, html, expected] of [
       assert.match(markup, new RegExp(`id="contact-${field}-error"`));
     }
     assert.match(markup, /id="contact-status"[^>]*role="status"[^>]*aria-live="polite"/);
-    assert.match(markup, /aria-hidden="true"[\s\S]*name="company"/);
-    assert.match(markup, /name="company"[^>]*tabindex="-1"[^>]*autocomplete="off"/);
+    assert.match(markup, /aria-hidden="true"[\s\S]*name="b7f3a2"/);
+    assert.match(markup, /name="b7f3a2"[^>]*tabindex="-1"[^>]*autocomplete="off"/);
+    assert.doesNotMatch(markup, /name="company"/, 'honeypot must not use the autofill-prone company name');
     assert.match(markup, new RegExp(`<button[^>]*type="submit"[^>]*>${expected.submit}</button>`));
   });
 
