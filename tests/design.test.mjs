@@ -128,3 +128,36 @@ test('S5: no dash survives anywhere in the rendered copy', () => {
     assert.doesNotMatch(text, /[–—]/, 'an en or em dash reached the copy');
   }
 });
+
+test('S2: exactly the five loaded faces are declared and no page renders an unloaded weight', () => {
+  const faces = [...style.matchAll(/@font-face\{font-family:([^;]+);[^}]*font-weight:(\d+)/g)]
+    .map(([, family, weight]) => `${family.trim()} ${weight}`)
+    .sort();
+  assert.deepEqual(faces, ['IBM Plex Sans 400', 'IBM Plex Sans 500', 'IBM Plex Sans 600', 'IBM Plex Mono 400', 'IBM Plex Mono 500'].sort());
+  const loaded = [400, 500, 600];
+  const weightOf = { 'font-medium': 500, 'font-semibold': 600, 'font-bold': 700 };
+  for (const page of [es, en]) {
+    for (const [tag] of page.matchAll(/<[a-z][^>]*class="[^"]*\bfont-mono\b[^"]*"[^>]*>/g)) {
+      const classes = tag.match(/class="([^"]*)"/)[1].split(/\s+/);
+      const weight = classes.map((name) => weightOf[name]).find(Boolean) ?? 400;
+      assert.ok(loaded.includes(weight), `mono ${weight} is not loaded: ${tag.slice(0, 80)}`);
+    }
+  }
+});
+
+test('S2: the faces live once in fonts.css and no entry page imports fontsource', () => {
+  for (const file of ['src/components/Portfolio.astro', 'src/components/Profile.astro']) {
+    assert.doesNotMatch(readFileSync(file, 'utf8'), /@fontsource/, `${file} must not import a face directly`);
+  }
+  const fonts = readFileSync('src/styles/fonts.css', 'utf8');
+  assert.equal(fonts.match(/@fontsource\/ibm-plex-sans\/latin-\d00\.css/g).length, 3);
+  assert.equal(fonts.match(/@fontsource\/ibm-plex-mono\/latin-\d00\.css/g).length, 2);
+  assert.equal(readFileSync('src/styles/global.css', 'utf8').match(/fonts\.css/g).length, 1);
+  assert.doesNotMatch(style, /text-transform:|font-variant:\s*small-caps/);
+});
+
+test('S3: the field control keeps its focus border and ring', () => {
+  const focus = style.match(/\.field-control:focus\{[^}]*\}/)?.[0] ?? '';
+  assert.match(focus, /border-color:var\(--color-accent\)/);
+  assert.match(focus, /--tw-ring-shadow/);
+});
