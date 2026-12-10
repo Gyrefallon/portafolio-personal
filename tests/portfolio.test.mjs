@@ -108,8 +108,8 @@ test('Spanish sales and contact copy uses neutral forms', () => {
 
 test('the real project and reference architecture are clearly distinguished', () => {
   for (const [page, phrases] of [
-    [es, ['Proyecto de cliente · Confidencial', 'Plataforma de fidelización y referidos', 'puntos', 'campañas', 'plataforma de ventas', 'Arquitectura de referencia · Automatización e IA']],
-    [en, ['Client project · Confidential', 'Loyalty and referral platform', 'points', 'campaigns', 'sales platform', 'Reference architecture · Automation &amp; AI']]
+    [es, ['Proyecto de cliente, confidencial', 'Plataforma de fidelización y referidos', 'puntos', 'campañas', 'plataforma de ventas', 'Arquitectura de referencia, automatización e IA']],
+    [en, ['Client project, confidential', 'Loyalty and referral platform', 'points', 'campaigns', 'sales platform', 'Reference architecture, automation and AI']]
   ]) {
     const project = page.match(/<section[^>]+id="projects"[\s\S]*?<\/section>/)?.[0] ?? '';
     assert.match(project, /proposal-paper-dark/);
@@ -224,7 +224,7 @@ test('section navigation fits narrow screens without swipe-only access', () => {
       .map(([markup]) => markup)
       .find((markup) => markup.includes('href="#services"'));
     assert.ok(nav, 'Missing section navigation');
-    assert.match(nav, /grid-cols-4/);
+    assert.match(nav, /flex-wrap/);
     assert.doesNotMatch(nav, /overflow-x-auto/);
     const links = [...nav.matchAll(/<a href="#([^"]+)"[^>]+class="([^"]+)"/g)];
     assert.deepEqual(links.map(([, anchor]) => anchor), ['services', 'projects', 'experience', 'contact']);
@@ -232,10 +232,10 @@ test('section navigation fits narrow screens without swipe-only access', () => {
   }
 });
 
-test('the sales sections are ordered and numbered without a duplicate stack strip', () => {
+test('the sales sections are ordered and carry no numbered label above a heading', () => {
   for (const page of [es, en]) {
     assert.doesNotMatch(page, /data-technology-stack|animate-(?:ping|marquee)/);
-    assert.deepEqual([...page.matchAll(/\((0[1-5])\)/g)].map((m) => m[1]), ['01', '02', '03', '04', '05']);
+    assert.deepEqual([...page.matchAll(/\((0[1-5])\)/g)].map((m) => m[1]), []);
     const offsets = ['services', 'projects', 'experience', 'process', 'contact'].map((id) => page.indexOf(`id="${id}"`));
     assert.ok(offsets.every((offset, index) => offset > (offsets[index - 1] ?? 0)));
     assert.match(page, /<aside[^>]*>[\s\S]*?href="#contact"/);

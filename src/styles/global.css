@@ -1,15 +1,19 @@
 @import "tailwindcss";
+@import "./fonts.css";
 
 /* Design tokens: the only source of colour, type, radius and motion values.
-   Components compose utilities from these tokens instead of loose hex values. */
+   Type roles step by at least 1.25x. Labels are body copy a step down and in
+   sentence case: no eyebrow above a heading, nothing in tracked capitals.
+   One radius (0.125rem) for controls; sections are separated by rules, not by
+   cards, so there is no sheet radius and no shadow anywhere. */
 @theme {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, "Cascadia Mono", Menlo, Consolas, monospace;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --color-ink: #0b1512;
   --color-ink-soft: #16241f;
   --color-muted: #56655f;
-  --color-line: #e3e9e5;
+  --color-line: #dfe6e2;
   --color-canvas: #f5f8f6;
   --color-accent: #0e7a6a;
   --color-accent-strong: #0a5f52;
@@ -17,27 +21,33 @@
   --color-mint: #8fe3cd;
   --color-alert: #b42318;
 
-  --text-display: clamp(2.55rem, 6.2vw, 5.1rem);
-  --text-display--line-height: 0.99;
-  --text-display--letter-spacing: -0.045em;
+  /* Opening statement: 16px body -> 56px display step is 3.5x. */
+  --text-display: clamp(2.35rem, 4.4vw, 3.5rem);
+  --text-display--line-height: 1.03;
+  --text-display--letter-spacing: -0.021em;
   --text-display--font-weight: 600;
 
-  --text-h2: clamp(1.95rem, 3.6vw, 3.1rem);
-  --text-h2--line-height: 1.06;
-  --text-h2--letter-spacing: -0.035em;
+  /* Section heads: 40.8 / 21 = 1.94, 21 / 16 = 1.31 at the smallest step. */
+  --text-h2: clamp(1.85rem, 3.3vw, 2.55rem);
+  --text-h2--line-height: 1.09;
+  --text-h2--letter-spacing: -0.014em;
   --text-h2--font-weight: 600;
 
-  --text-eyebrow: 0.6875rem;
-  --text-eyebrow--line-height: 1;
-  --text-eyebrow--letter-spacing: 0.18em;
-  --text-eyebrow--font-weight: 600;
+  --text-h3: 1.3125rem;
+  --text-h3--line-height: 1.3;
+  --text-h3--letter-spacing: -0.006em;
 
-  --radius-4xl: 2rem;
-  --shadow-card: 0 1px 2px rgb(11 21 18 / 0.04), 0 18px 40px -24px rgb(11 21 18 / 0.25);
-  --shadow-float: 0 30px 60px -28px rgb(11 21 18 / 0.45);
+  --text-lead: clamp(1.0625rem, 1.4vw, 1.1875rem);
+  --text-lead--line-height: 1.6;
+
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.55;
+
+  --radius-xs: 0.125rem;
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
   @keyframes reveal-up {
-    from { opacity: 0; transform: translateY(1.25rem); }
+    from { opacity: 0; transform: translateY(0.75rem); }
     to { opacity: 1; transform: none; }
   }
 }
@@ -46,10 +56,12 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
   }
 
   body {
     @apply bg-white font-sans text-ink antialiased;
+    overflow-x: clip;
   }
 
   ::selection {
@@ -82,55 +94,70 @@
 
 @layer components {
   .container-page {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-10;
   }
 
   .section {
-    @apply py-20 sm:py-24 lg:py-28;
+    @apply py-14 sm:py-16 lg:py-24;
   }
 
-  .proposal-row {
-    @apply grid min-w-0 gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-10 lg:gap-14;
-  }
-
+  /* A section is a ruled sheet: padding above the rule, never a floating card. */
   .proposal-sheet {
-    @apply mb-8 sm:mb-12;
+    @apply py-10 sm:py-12 lg:py-14;
   }
 
   .proposal-paper {
-    @apply rounded-4xl bg-canvas p-6 sm:p-10 lg:p-14;
+    @apply border-t border-line pt-8 sm:pt-10;
   }
 
   .proposal-paper-dark {
-    @apply rounded-4xl border border-white/[0.08] bg-ink p-6 text-white shadow-float sm:p-10 lg:p-14;
+    @apply bg-ink px-6 py-9 text-white sm:px-10 sm:py-12 lg:px-14;
   }
 
   .proposal-row {
-    @apply border-t border-accent/25 py-5 wrap-anywhere sm:py-6;
+    @apply grid min-w-0 gap-3 border-t border-line py-5 wrap-anywhere sm:py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] md:gap-10 lg:gap-14;
   }
 
   .proposal-contact {
-    @apply pt-8 sm:pt-12;
+    @apply bg-accent-soft;
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full text-sm font-semibold tracking-tight transition duration-300 ease-expo;
+    @apply inline-flex items-center justify-center gap-2 rounded-xs font-sans text-sm font-semibold transition-colors duration-200 ease-expo;
   }
 
   .btn-primary {
-    @apply bg-ink px-6 py-3.5 text-white shadow-card hover:-translate-y-0.5 hover:bg-ink-soft hover:shadow-float disabled:translate-y-0 disabled:cursor-progress disabled:opacity-60;
+    @apply bg-ink px-5 py-3 text-white hover:bg-ink-soft disabled:cursor-progress disabled:opacity-60;
   }
 
   .btn-accent {
-    @apply bg-accent px-6 py-3.5 text-white shadow-card hover:bg-accent-strong hover:shadow-float motion-safe:hover:-translate-y-0.5 disabled:translate-y-0 disabled:cursor-progress disabled:opacity-60;
+    @apply bg-accent px-5 py-3 text-white hover:bg-accent-strong disabled:cursor-progress disabled:opacity-60;
   }
 
   .btn-ghost {
-    @apply border border-ink/15 bg-white px-6 py-3.5 text-ink hover:border-ink/30 hover:bg-canvas;
+    @apply border border-ink/20 bg-white px-5 py-3 text-ink hover:border-ink/50 hover:bg-canvas;
   }
 
   .btn-sm {
-    @apply px-4 py-2 text-xs;
+    @apply px-3.5 py-2 text-sm;
+  }
+
+  /* Eight states: every control answers a press and a disabled state without
+     moving. */
+  .btn:active:not(:disabled) {
+    background-color: var(--color-ink-soft);
+  }
+
+  .btn-accent:active:not(:disabled) {
+    background-color: var(--color-accent-strong);
+  }
+
+  .btn-ghost:active:not(:disabled) {
+    background-color: var(--color-canvas);
+  }
+
+  .btn:disabled {
+    @apply cursor-progress opacity-60;
   }
 
   .field {
@@ -142,38 +169,28 @@
   }
 
   .field-control {
-    @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink transition placeholder:text-muted/70 focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/25 aria-[invalid=true]:border-alert aria-[invalid=true]:ring-alert/10;
+    @apply w-full rounded-xs border border-line bg-white px-3.5 py-2.5 text-base text-ink transition-colors placeholder:text-muted/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25 aria-[invalid=true]:border-alert aria-[invalid=true]:ring-alert/10;
   }
 
   .field-hint {
-    @apply text-xs leading-relaxed text-muted;
+    @apply text-caption leading-relaxed text-muted;
   }
 
   .field-error {
-    @apply text-xs font-medium leading-relaxed text-alert;
+    @apply text-caption font-medium leading-relaxed text-alert;
   }
 
   .field-error:empty {
     @apply hidden;
   }
 
+  /* Inline link: ruled underline, no arrow glyph glued to the label. */
+  .link {
+    @apply inline-flex min-h-11 items-center text-sm font-medium text-accent-strong underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent;
+  }
 }
 
-@utility bg-dot-grid-light {
-  background-image: radial-gradient(circle at 1px 1px, rgb(11 21 18 / 0.16) 1px, transparent 0);
-  background-size: 24px 24px;
-}
-
-@utility bg-dot-grid-dark {
-  background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.14) 1px, transparent 0);
-  background-size: 24px 24px;
-}
-
-@utility hero-glow {
-  background: radial-gradient(52% 52% at 68% 32%, var(--color-accent-soft) 0%, transparent 72%);
-}
-
-/* Keep the conversation readable from the first frame; only its frame moves. */
+/* The conversation is static text; only its frame settles into place. */
 @media (prefers-reduced-motion: no-preference) {
   .hero-editor {
     transform: translateY(0);

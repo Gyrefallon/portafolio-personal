@@ -1,0 +1,9 @@
+/* The only place the site declares its faces. Both entry pages get them
+   through global.css, so adding or dropping a weight cannot leave the home and
+   profile pages loading different type roles. Latin subset only: the copy is
+   Spanish and English. */
+@import "@fontsource/ibm-plex-sans/latin-400.css";
+@import "@fontsource/ibm-plex-sans/latin-500.css";
+@import "@fontsource/ibm-plex-sans/latin-600.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";

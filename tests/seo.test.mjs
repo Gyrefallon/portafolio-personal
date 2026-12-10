@@ -25,13 +25,13 @@ const expected = {
     es: {
       title: 'Gonzalo Peña Páez | IA, integraciones y software a medida',
       description: 'Agentes de IA, chatbots para WhatsApp, integraciones con n8n y software a medida en Barcelona. Cuéntame qué necesita tu negocio.',
-      recruiter: '¿Eres reclutador? Ver mi perfil →',
+      recruiter: '¿Eres reclutador? Ver mi perfil',
       personDescription: 'Desarrollador backend .NET en Barcelona, con más de tres años en .NET/C#, Azure y Oracle PL/SQL en Socius (Chile). También realiza proyectos freelance de IA, automatización e integraciones. Español nativo, inglés C1.'
     },
     en: {
       title: 'Gonzalo Peña Páez | AI, integrations and custom software',
       description: 'AI agents, WhatsApp chatbots, n8n integrations and custom software in Barcelona. Tell me what your business needs.',
-      recruiter: 'Recruiter? See my profile →',
+      recruiter: 'Recruiter? See my profile',
       personDescription: 'Backend .NET developer in Barcelona, with more than three years of .NET/C#, Azure and Oracle PL/SQL at Socius (Chile). Also takes freelance AI, automation and integration projects. Native Spanish, English C1.'
     }
   },
@@ -41,14 +41,14 @@ const expected = {
       description: 'Desarrollador backend .NET en Barcelona. +3 años en Socius (C#, Azure, Oracle PL/SQL). Español nativo, inglés C1. Abierto a empleo.',
       h1: 'Gonzalo Peña Páez, desarrollador backend .NET',
       intro: 'Soy desarrollador backend, con más de tres años en .NET/C#, Azure y Oracle PL/SQL en Socius, en Chile. Ahora vivo en Barcelona. Español nativo e inglés C1. Busco un puesto como backend .NET.',
-      servicesLink: '¿Buscas un proyecto? Ver servicios →'
+      servicesLink: '¿Buscas un proyecto? Ver servicios'
     },
     en: {
       title: 'Gonzalo Peña Páez | Backend .NET Developer in Barcelona',
       description: 'Backend .NET developer in Barcelona. 3+ years at Socius (C#, Azure, Oracle PL/SQL). Native Spanish, English C1. Open to roles.',
       h1: 'Gonzalo Peña Páez, backend .NET developer',
       intro: 'I am a backend developer with more than three years of .NET/C#, Azure and Oracle PL/SQL at Socius, in Chile. I now live in Barcelona. Native Spanish and English C1. I am looking for a backend .NET role.',
-      servicesLink: 'Looking for a project? See services →'
+      servicesLink: 'Looking for a project? See services'
     }
   }
 };
