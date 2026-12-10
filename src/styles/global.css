@@ -84,10 +84,19 @@
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+
+    /* Drop the movement, keep the feedback: entrances and the scroll-driven
+       reveal stop outright, while colour and border transitions keep their
+       timing so a state change still reads. */
+    .reveal,
+    .hero-editor {
+      animation: none !important;
+      transition: none !important;
+    }
+
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
     }
   }
 }
@@ -169,7 +178,7 @@
   }
 
   .field-control {
-    @apply w-full rounded-xs border border-line bg-white px-3.5 py-2.5 text-base text-ink transition-colors placeholder:text-muted/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25 aria-[invalid=true]:border-alert aria-[invalid=true]:ring-alert/10;
+    @apply w-full rounded-xs border border-line bg-white px-3.5 py-2.5 text-base text-ink transition-colors placeholder:text-muted/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent aria-[invalid=true]:border-alert aria-[invalid=true]:ring-alert/25;
   }
 
   .field-hint {

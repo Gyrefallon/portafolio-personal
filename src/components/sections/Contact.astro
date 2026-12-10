@@ -49,34 +49,34 @@ const clientMessages = {
     <div class="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
       <div class="min-w-0">
 
-      <div class="border-t border-line pt-5">
-        <div class="flex items-start gap-4">
-          {avatar ? <img src={avatar} alt={t.profile.photoAlt} width="56" height="56" loading="lazy" class="size-14 shrink-0 rounded-xs border border-accent/25 object-cover" /> :
-            <span aria-hidden="true" class="grid size-14 shrink-0 place-items-center rounded-xs bg-ink font-mono text-caption font-medium text-mint">{initials}</span>}
-          <div class="min-w-0">
-            <p class="font-semibold text-ink">{name}</p>
-            <p class="text-caption text-muted">{t.seo.jobTitle}</p>
-            {siteProfile.location[language] && <p class="text-caption text-muted">{siteProfile.location[language]}</p>}
-            {siteProfile.availability[language] && <p class="text-caption text-muted">{siteProfile.availability[language]}</p>}
+        <div class="border-t border-line pt-5">
+          <div class="flex items-start gap-4">
+            {avatar ? <img src={avatar} alt={t.profile.photoAlt} width="56" height="56" loading="lazy" class="size-14 shrink-0 rounded-xs border border-accent/25 object-cover" /> :
+              <span aria-hidden="true" class="grid size-14 shrink-0 place-items-center rounded-xs bg-ink font-mono text-caption font-medium text-mint">{initials}</span>}
+            <div class="min-w-0">
+              <p class="font-semibold text-ink">{name}</p>
+              <p class="text-caption text-muted">{t.seo.jobTitle}</p>
+              {siteProfile.location[language] && <p class="text-caption text-muted">{siteProfile.location[language]}</p>}
+              {siteProfile.availability[language] && <p class="text-caption text-muted">{siteProfile.availability[language]}</p>}
+            </div>
           </div>
-        </div>
-        <div class="mt-4 border-t border-line pt-3" data-email-profile data-copy-messages={JSON.stringify({ copied: t.profile.copied, copyFailed: t.profile.copyFailed })}>
-          <div class="flex flex-wrap items-center justify-between gap-x-2">
-            <a href={`mailto:${email}`} class="flex min-h-11 min-w-0 items-center gap-2 text-sm font-semibold text-accent-strong underline-offset-4 hover:underline">
-              <Icon name="mail" class="size-4 shrink-0" /><span class="wrap-anywhere">{email}</span>
-            </a>
-            <button type="button" hidden data-copy-email={email} class="min-h-11 rounded-xs border border-line px-3 text-caption font-semibold text-accent-strong hover:bg-canvas">{t.profile.copy}</button>
+          <div class="mt-4 border-t border-line pt-3" data-email-profile data-copy-messages={JSON.stringify({ copied: t.profile.copied, copyFailed: t.profile.copyFailed })}>
+            <div class="flex flex-wrap items-center justify-between gap-x-2">
+              <a href={`mailto:${email}`} class="flex min-h-11 min-w-0 items-center gap-2 text-sm font-semibold text-accent-strong underline-offset-4 hover:underline">
+                <Icon name="mail" class="size-4 shrink-0" /><span class="wrap-anywhere">{email}</span>
+              </a>
+              <button type="button" hidden data-copy-email={email} class="min-h-11 rounded-xs border border-line px-3 text-caption font-semibold text-accent-strong hover:bg-canvas">{t.profile.copy}</button>
+            </div>
+            <p data-copy-status aria-live="polite" class="min-h-5 text-caption leading-relaxed text-muted"></p>
           </div>
-          <p data-copy-status aria-live="polite" class="min-h-5 text-caption leading-relaxed text-muted"></p>
+          <ul role="list" class="flex flex-wrap gap-2 border-t border-line pt-3">
+            {Object.entries(social).map(([network, href]) => <li><a class="btn btn-ghost min-h-11" href={href} target="_blank" rel="noopener noreferrer"><Icon name={network} class="size-4" />{network === 'linkedin' ? 'LinkedIn' : 'GitHub'}</a></li>)}
+          </ul>
+          {booking && <div class="mt-4 border-l-2 border-accent pl-4">
+            <a href={booking} target="_blank" rel="noopener noreferrer" class="btn btn-primary min-h-11"><Icon name="calendar" class="size-4" />{t.profile.booking}</a>
+            <p class="mt-2 text-caption text-muted">{t.profile.bookingNote}</p>
+          </div>}
         </div>
-        <ul role="list" class="flex flex-wrap gap-2 border-t border-line pt-3">
-          {Object.entries(social).map(([network, href]) => <li><a class="btn btn-ghost min-h-11" href={href} target="_blank" rel="noopener noreferrer"><Icon name={network} class="size-4" />{network === 'linkedin' ? 'LinkedIn' : 'GitHub'}</a></li>)}
-        </ul>
-        {booking && <div class="mt-4 border-l-2 border-accent pl-4">
-          <a href={booking} target="_blank" rel="noopener noreferrer" class="btn btn-primary min-h-11"><Icon name="calendar" class="size-4" />{t.profile.booking}</a>
-          <p class="mt-2 text-caption text-muted">{t.profile.bookingNote}</p>
-        </div>}
-      </div>
     </div>
 
     <form
@@ -112,7 +112,7 @@ const clientMessages = {
             aria-describedby="contact-name-hint contact-name-error"
           />
           <span class="field-hint" id="contact-name-hint">{t.form.nameHint}</span>
-          <span class="field-error" id="contact-name-error"></span>
+          <span class="field-error" id="contact-name-error" role="alert"></span>
         </div>
 
         <div class="field">
@@ -130,7 +130,7 @@ const clientMessages = {
             aria-describedby="contact-email-hint contact-email-error"
           />
           <span class="field-hint" id="contact-email-hint">{t.form.emailHint}</span>
-          <span class="field-error" id="contact-email-error"></span>
+          <span class="field-error" id="contact-email-error" role="alert"></span>
         </div>
 
         <div class="field">
@@ -145,7 +145,7 @@ const clientMessages = {
             aria-describedby="contact-message-hint contact-message-error"
           ></textarea>
           <span class="field-hint" id="contact-message-hint">{t.form.messageHint}</span>
-          <span class="field-error" id="contact-message-error"></span>
+          <span class="field-error" id="contact-message-error" role="alert"></span>
         </div>
       </div>
 
