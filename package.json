@@ -6,7 +6,7 @@
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
     "test": "node --test --test-concurrency=1 tests/*.test.mjs",
-    "deploy:cloudflare": "env -u CLOUDFLARE_API_TOKEN -u CLOUDFLARE_API_KEY -u CLOUDFLARE_EMAIL -u CLOUDFLARE_ACCOUNT_ID SITE_URL=https://gyrefallon-portfolio.gonzalo-2800.workers.dev SITE_BASE=/ npm run build && ./.wrangler-tools/wrangler deploy"
+    "deploy:cloudflare": "env -u CLOUDFLARE_API_TOKEN -u CLOUDFLARE_API_KEY -u CLOUDFLARE_EMAIL -u CLOUDFLARE_ACCOUNT_ID sh -c 'SITE_URL=https://gyrefallon-portfolio.gonzalo-2800.workers.dev SITE_BASE=/ npm run build && ./.wrangler-tools/wrangler deploy'"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

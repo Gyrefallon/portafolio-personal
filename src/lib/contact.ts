@@ -35,6 +35,11 @@ export type ContactResult = { ok: true; value: ContactValue } | { ok: false; err
 // Codes the browser maps to localized messages, in focus order.
 export const CONTACT_FIELDS = ['name', 'email', 'message'] as const;
 
+// Deliberately non-semantic: a name like `company` can be filled by browser
+// autofill (organization), which would silently swallow a legitimate message
+// as a honeypot hit. Shared by the form, the Worker and the tests.
+export const HONEYPOT_FIELD = 'b7f3a2';
+
 // Deliberately simple: one @, no whitespace, a dotted domain with a real suffix.
 // Whitespace is checked separately because `$` can match before a trailing newline.
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

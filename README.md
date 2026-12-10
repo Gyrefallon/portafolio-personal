@@ -24,7 +24,7 @@ The tests check both rendered language pages. The SEO tests build in temporary d
 
 ## Deployment
 
-`.github/workflows/deploy.yml` runs the tests and publishes to GitHub Pages. Cloudflare applies the security headers in `public/_headers`; GitHub Pages ignores that file.
+`.github/workflows/deploy.yml` runs the tests and publishes to GitHub Pages. Cloudflare applies the security headers in `public/_headers`; GitHub Pages ignores that file. At build time a small Astro hook (`contactCspHeaders` in `astro.config.mjs`, logic in `src/lib/contact-csp.mjs`) replaces the `__CONTACT_ORIGIN__` placeholder in the CSP `connect-src`: it becomes the origin of `PUBLIC_CONTACT_ENDPOINT` only when both `PUBLIC_CONTACT_ENDPOINT` and `PUBLIC_TURNSTILE_SITE_KEY` are set (the same gate the form uses), and is removed otherwise. The placeholder and any hardcoded Worker origin must never ship.
 
 Build for either target without deploying:
 
@@ -41,7 +41,7 @@ To deploy to Cloudflare from this machine, use the project-local Wrangler (it ke
 npm run deploy:cloudflare
 ```
 
-That script builds with `SITE_URL=https://gyrefallon-portfolio.gonzalo-2800.workers.dev` and `SITE_BASE=/`, then deploys `dist/` with `wrangler deploy` using `wrangler.jsonc` as an assets-only Worker. The project-local Wrangler lives in `.wrangler-tools/` (pinned to 4.160.1) and is ignored by Git, so this is a local command. It isolates the Cloudflare session under `.wrangler-home/` and strips ambient `CLOUDFLARE_*` values before both the build and the deploy. For automatic deploys, connect the repository to the project from the Cloudflare dashboard (Git integration / Workers Builds), use `npm run build` as the build command, `npx wrangler deploy` as the deploy command (the build platform provides Wrangler), and set the same environment variables in the project. The pinned local launcher remains the recommended manual path.
+That script builds with `SITE_URL=https://gyrefallon-portfolio.gonzalo-2800.workers.dev` and `SITE_BASE=/`, then deploys `dist/` with `wrangler deploy` using `wrangler.jsonc` as an assets-only Worker. The project-local Wrangler lives in `.wrangler-tools/` (pinned to 4.160.1) and is ignored by Git, so this is a local command. It isolates the Cloudflare session under `.wrangler-home/` and strips ambient `CLOUDFLARE_*` values (`env -u … sh -c '…'`) from the environment of both the build and the `wrangler deploy`, so an ambient token or account can never leak into either step. On a fresh clone `./.wrangler-tools/wrangler` does not exist yet; install the pinned Wrangler there first (or use the dashboard Git integration below). For automatic deploys, connect the repository to the project from the Cloudflare dashboard (Git integration / Workers Builds), use `npm run build` as the build command, `npx wrangler deploy` as the deploy command (the build platform provides Wrangler), and set the same environment variables in the project. The pinned local launcher remains the recommended manual path.
 
 Set the optional `PUBLIC_CONTACT_ENDPOINT` and `PUBLIC_TURNSTILE_SITE_KEY` at build time (GitHub Actions repository variables or Cloudflare project environment variables). Without both, the published form uses the `mailto:` fallback and renders no Turnstile widget.
 
@@ -50,8 +50,8 @@ Set the optional `PUBLIC_CONTACT_ENDPOINT` and `PUBLIC_TURNSTILE_SITE_KEY` at bu
 The form never delivers mail by itself and the static site holds no secrets.
 
 - `src/lib/contact.ts` is shared validation (name 2–80, email ≤ 254, message 20–2000) with error codes, used by the browser form, the Worker and the tests. `buildMailto()` builds the fallback link.
-- `src/lib/contact-form.ts` wires the form: validates with the shared module, shows localized errors, focuses the first invalid field, and posts JSON `{name, email, message, token, company}` to the configured endpoint.
-- `worker/src/index.ts` (Cloudflare Worker, deployed separately from the static site) enforces the order CORS preflight → method → origin → configuration → 415/413/400 → honeypot → field validation → Turnstile `siteverify` → Resend send, and returns 502 if Resend rejects. It never echoes the secret or the token. The honeypot field `company` answers success while sending nothing.
+- `src/lib/contact-form.ts` wires the form: validates with the shared module, shows localized errors, focuses the first invalid field, and posts JSON `{name, email, message, token}` plus the shared `HONEYPOT_FIELD` to the configured endpoint.
+- `worker/src/index.ts` (Cloudflare Worker, deployed separately from the static site) enforces the order CORS preflight → method → origin → configuration → 415/413/400 → honeypot → field validation → Turnstile `siteverify` → Resend send, and returns 502 if Resend rejects. It never echoes the secret or the token. The honeypot field is the shared `HONEYPOT_FIELD` (`b7f3a2`), deliberately non-semantic so browser autofill cannot trip it (a legacy filled `company` field is ignored and the message is delivered normally); a filled honeypot answers success while sending nothing.
 - `worker/wrangler.example.toml` documents the deployable configuration; the real `worker/wrangler.toml` stays local and ignored by Git. There is no Email binding: delivery uses the Resend HTTP API with a Bearer key, so no custom domain is required.
 
 ### Build-time variables (public, safe to expose)

@@ -96,6 +96,7 @@ for (const [target, site, base, vars] of [
   ['default Pages', pagesSite, '/portafolio-personal/', {}],
   ['explicit Pages', pagesSite, '/portafolio-personal/', { SITE_URL: pagesSite, SITE_BASE: 'portafolio-personal' }],
   ['Cloudflare root', cloudflareSite, '/', { SITE_URL: cloudflareSite, SITE_BASE: '' }],
+  ['Cloudflare root with contact endpoint', cloudflareSite, '/', { SITE_URL: cloudflareSite, SITE_BASE: '', PUBLIC_CONTACT_ENDPOINT: 'https://contact.test/hook', PUBLIC_TURNSTILE_SITE_KEY: 'test-site-key' }],
   ['custom preview', 'https://preview.test', '/portfolio-preview/', { SITE_URL: 'https://preview.test', SITE_BASE: '/portfolio-preview/' }]
 ]) {
   describe(target, () => {
@@ -183,7 +184,16 @@ for (const [target, site, base, vars] of [
       if (!indexable) {
         assert.equal(readFileSync(robots, 'utf8'), 'User-agent: *\nAllow: /\n');
         assert.ok(!readdirSync(dist).some((file) => file.startsWith('sitemap-')));
-        assert.match(readFileSync(join(dist, '_headers'), 'utf8'), /^\/\*\n(?:[^\n]*\n)*  X-Robots-Tag: noindex, follow$/m);
+        const headers = readFileSync(join(dist, '_headers'), 'utf8');
+        assert.match(headers, /^\/\*\n(?:[^\n]*\n)*  X-Robots-Tag: noindex, follow$/m);
+        assert.ok(!headers.includes('__CONTACT_ORIGIN__'), 'CSP placeholder must never ship');
+        assert.ok(!headers.includes('portfolio-contact.gonzalo-2800.workers.dev'), 'CSP must not hardcode a Worker origin');
+        const connectSrc = headers.match(/connect-src ([^;]+);/)?.[1] ?? '';
+        if (vars.PUBLIC_CONTACT_ENDPOINT) {
+          assert.ok(connectSrc.includes(new URL(vars.PUBLIC_CONTACT_ENDPOINT).origin), `CSP connect-src must allow the configured endpoint origin: ${connectSrc}`);
+        } else {
+          assert.deepEqual(connectSrc.split(/\s+/).filter(Boolean).sort(), ["'self'", 'https://challenges.cloudflare.com'].sort(), 'CSP must not allow a contact origin without endpoint+key');
+        }
         return;
       }
       assert.equal(readFileSync(robots, 'utf8'), `User-agent: *\nAllow: /\n\nSitemap: ${site}${base}sitemap-index.xml\n`);

@@ -2,6 +2,7 @@
 import { statSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 import { assetUrl } from '../../lib/urls';
+import { HONEYPOT_FIELD } from '../../lib/contact';
 import { siteProfile, type Language, type PortfolioContent } from '../../content/portfolio';
 import SectionHeading from '../ui/SectionHeading.astro';
 import Icon from '../ui/Icon.astro';
@@ -150,8 +151,8 @@ const clientMessages = {
       </div>
 
       <div class="absolute -left-[9999px] h-px w-px overflow-hidden whitespace-nowrap" aria-hidden="true">
-        <label for="contact-company">{t.form.companyLabel}</label>
-        <input id="contact-company" name="company" type="text" tabindex="-1" autocomplete="off" />
+        <label for={`contact-${HONEYPOT_FIELD}`}>{t.form.companyLabel}</label>
+        <input id={`contact-${HONEYPOT_FIELD}`} name={HONEYPOT_FIELD} type="text" tabindex="-1" autocomplete="off" />
       </div>
 
       {endpoint && (

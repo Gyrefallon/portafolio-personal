@@ -1,6 +1,8 @@
+import { readFileSync, writeFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import { applyContactOrigin } from './src/lib/contact-csp.mjs';
 import { isPrimaryPublication, pagesBase, pagesOrigin } from './src/lib/publication.mjs';
 
 const site = process.env.SITE_URL || pagesOrigin;
@@ -18,13 +20,27 @@ const localePairs = {
   'en/about/': { es: 'sobre-mi/', en: 'en/about/' }
 };
 
+// Rewrite the copied _headers so the CSP connect-src allows the configured
+// contact endpoint origin (or none) instead of shipping the placeholder.
+function contactCspHeaders() {
+  return {
+    name: 'contact-csp-headers',
+    hooks: {
+      'astro:build:done': ({ dir }) => {
+        const file = new URL('_headers', dir);
+        writeFileSync(file, applyContactOrigin(readFileSync(file, 'utf8')));
+      }
+    }
+  };
+}
+
 export default defineConfig({
   output: 'static',
   site,
   base,
   trailingSlash: 'always',
   compressHTML: true,
-  integrations: isPrimaryPublication(site, base) ? [sitemap({
+  integrations: [contactCspHeaders(), ...(isPrimaryPublication(site, base) ? [sitemap({
     i18n: { defaultLocale: 'es', locales: { es: 'es', en: 'en' } },
     serialize(item) {
       const { pathname } = new URL(item.url);
@@ -38,7 +54,7 @@ export default defineConfig({
         ]
       };
     }
-  })] : [],
+  })] : [])],
   vite: {
     plugins: [tailwindcss()]
   }
