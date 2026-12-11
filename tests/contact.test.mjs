@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildMailto, validateContact } from '../src/lib/contact.ts';
+import { HONEYPOT_FIELD, buildMailto, validateContact } from '../src/lib/contact.ts';
 import { initContactForm } from '../src/lib/contact-form.ts';
 import worker from '../worker/src/index.ts';
 
@@ -32,7 +32,7 @@ const validPayload = {
   email: 'ana@example.com',
   message: 'Necesito integrar un sistema de facturación con nuestra plataforma.',
   token: 'turnstile-token',
-  company: ''
+  [HONEYPOT_FIELD]: ''
 };
 
 async function withFetch({ turnstile = { success: true, hostname: 'example.com', action: 'contact' }, resend = { id: 'mail_1' }, resendStatus = 200 } = {}, run) {
@@ -316,10 +316,18 @@ test('worker reports field errors without sending mail', async () => {
 
 test('worker silently accepts a filled honeypot without sending mail', async () => {
   await withFetch({}, async (calls) => {
-    const response = await worker.fetch(jsonRequest({ ...validPayload, company: 'spam-bot' }), makeEnv());
+    const response = await worker.fetch(jsonRequest({ ...validPayload, [HONEYPOT_FIELD]: 'spam-bot' }), makeEnv());
     assert.equal(response.status, 200);
     assert.equal(resendCalls(calls).length, 0);
     assert.equal(calls.length, 0);
+  });
+});
+
+test('worker ignores a filled legacy company field instead of swallowing the message', async () => {
+  await withFetch({}, async (calls) => {
+    const response = await worker.fetch(jsonRequest({ ...validPayload, company: 'Acme SL' }), makeEnv());
+    assert.equal(response.status, 200);
+    assert.equal(resendCalls(calls).length, 1);
   });
 });
 

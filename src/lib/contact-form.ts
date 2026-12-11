@@ -3,6 +3,7 @@
 
 import {
   CONTACT_FIELDS,
+  HONEYPOT_FIELD,
   buildMailto,
   validateContact,
   type ContactErrorCode,
@@ -84,7 +85,7 @@ export function initContactForm(form: HTMLFormElement, messages: ContactFormMess
       name: typeof data.get('name') === 'string' ? data.get('name') as string : '',
       email: typeof data.get('email') === 'string' ? data.get('email') as string : '',
       message: typeof data.get('message') === 'string' ? data.get('message') as string : '',
-      company: typeof data.get('company') === 'string' ? data.get('company') as string : ''
+      [HONEYPOT_FIELD]: typeof data.get(HONEYPOT_FIELD) === 'string' ? data.get(HONEYPOT_FIELD) as string : ''
     };
 
     const result = validateContact(raw);
@@ -118,7 +119,7 @@ export function initContactForm(form: HTMLFormElement, messages: ContactFormMess
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ name: value.name, email: value.email, message: value.message, token, company: raw.company })
+        body: JSON.stringify({ name: value.name, email: value.email, message: value.message, token, [HONEYPOT_FIELD]: raw[HONEYPOT_FIELD] })
       });
 
       if (response.ok) {

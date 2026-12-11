@@ -2,7 +2,7 @@
 // Source only: nothing here is deployed. Secrets come from Worker variables.
 // Delivery uses Resend (no custom domain required); no Email binding is used.
 
-import { validateContact } from '../../src/lib/contact.ts';
+import { HONEYPOT_FIELD, validateContact } from '../../src/lib/contact.ts';
 
 const SITEVERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 const RESEND_URL = 'https://api.resend.com/emails';
@@ -140,7 +140,7 @@ export default {
       : {};
 
     // Honeypot: answer like a success so the bot does not learn, but send nothing.
-    if (typeof payload.company === 'string' && payload.company.trim() !== '') {
+    if (typeof payload[HONEYPOT_FIELD] === 'string' && (payload[HONEYPOT_FIELD] as string).trim() !== '') {
       return json(200, { ok: true }, cors);
     }
 
