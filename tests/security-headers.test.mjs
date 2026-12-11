@@ -20,6 +20,15 @@ test('contactConnectOrigin rejects invalid and non-http(s) endpoints', () => {
   }
 });
 
+test('contactConnectOrigin normalizes realistic endpoints and rejects CSP-delimiter hosts', () => {
+  const K = { PUBLIC_TURNSTILE_SITE_KEY: 'k' };
+  assert.equal(contactConnectOrigin({ PUBLIC_CONTACT_ENDPOINT: 'HTTPS://CONTACT.Test/Hook?x=1', ...K }), 'https://contact.test');
+  assert.equal(contactConnectOrigin({ PUBLIC_CONTACT_ENDPOINT: '  http://contact.test:8080/hook ', ...K }), 'http://contact.test:8080');
+  for (const bad of ['https://contact.test;evil.com/hook', "https://a'b.com/hook", 'https://a b.com/hook', 'https://a,b.com/hook', 'https://a`b.com/hook']) {
+    assert.equal(contactConnectOrigin({ PUBLIC_CONTACT_ENDPOINT: bad, ...K }), '', bad);
+  }
+});
+
 test('applyContactOrigin injects the endpoint origin and never leaves the placeholder', () => {
   const withOrigin = applyContactOrigin(TEMPLATE, { PUBLIC_CONTACT_ENDPOINT: ENDPOINT, PUBLIC_TURNSTILE_SITE_KEY: KEY });
   assert.equal(withOrigin, "connect-src 'self' https://challenges.cloudflare.com https://contact.example.com;");
