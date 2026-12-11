@@ -11,7 +11,12 @@ export function contactConnectOrigin(env = process.env) {
   if (!endpoint || !siteKey) return '';
   try {
     const url = new URL(endpoint);
-    return url.protocol === 'https:' || url.protocol === 'http:' ? url.origin : '';
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') return '';
+    // WHATWG URL tolerates CSP delimiters (`;`, quotes, backtick, comma) in
+    // hostnames; the origin is spliced into a CSP directive, so only accept
+    // plain DNS labels / IPs / localhost and fail closed on anything else.
+    if (!/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$/.test(url.hostname)) return '';
+    return url.origin;
   } catch {
     return '';
   }
