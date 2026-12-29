@@ -1,3 +1,5 @@
+import type { ServiceKey } from '../lib/urls';
+
 export type Language = 'es' | 'en';
 
 export const siteProfile = {
@@ -8,7 +10,7 @@ export const siteProfile = {
     linkedin: 'https://www.linkedin.com/in/gonzalopenapaez/',
     github: 'https://github.com/Gyrefallon'
   },
-  location: { es: 'Barcelona, España', en: 'Barcelona, Spain' },
+  location: { es: '', en: '' },
   alternateName: ['Gonzalo Pena Paez', 'Gonzalo Peña Paez'],
   availability: { es: 'Abierto a empleo y a proyectos freelance', en: 'Open to employment and freelance projects' },
   bookingUrl: '',
@@ -22,14 +24,25 @@ export interface ProjectCase {
   highlights: string[];
   note: string;
   stack: string[];
+  caseStudy?: 'loyalty-platform';
   href?: string;
   hrefLabel?: string;
 }
 
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export type ServiceSummary = [title: string, description: string, example: string, key: ServiceKey];
+
 export const content = {
   es: {
-    description: 'Agentes de IA, chatbots para WhatsApp, integraciones con n8n y software a medida en Barcelona. Cuéntame qué necesita tu negocio.',
+    description: 'Agentes de IA, chatbots para WhatsApp, integraciones con n8n y software a medida en remoto. Automatiza tareas y responde más rápido.',
     skip: 'Saltar al contenido', navLabel: 'Navegación principal', languages: 'Idioma',
+    homeLabel: 'Inicio',
+    breadcrumbsLabel: 'Ruta de navegación',
+    footerNavLabel: 'Enlaces del sitio',
     nav: ['Servicios', 'Proyectos', 'Experiencia', 'Contacto'],
     title: 'Agentes de IA, integraciones y software a medida',
     lead: 'Para equipos de soporte y negocios que responden siempre las mismas consultas o copian datos de una herramienta a otra. Automatizo ese trabajo para que respondan antes y con menos errores.',
@@ -38,17 +51,19 @@ export const content = {
     recruiterLink: '¿Eres reclutador? Ver mi perfil',
     credibility: ['+3 años en sistemas empresariales', 'Español nativo e inglés C1'],
     seo: {
-      title: 'Gonzalo Peña Páez | IA, integraciones y software a medida',
-      personDescription: 'Desarrollador backend .NET en Barcelona, con más de tres años en .NET/C#, Azure y Oracle PL/SQL en Socius (Chile). También realiza proyectos freelance de IA, automatización e integraciones. Español nativo, inglés C1.',
+      title: 'Automatización con IA, WhatsApp y n8n | Gonzalo Peña Páez',
+      personDescription: 'Desarrollador backend .NET con más de tres años en .NET/C#, Azure y Oracle PL/SQL en Socius. También realiza proyectos freelance internacionales de IA, automatización e integraciones. Español nativo, inglés C1.',
+      homeJobTitle: 'Desarrollador de software freelance y backend .NET',
       jobTitle: 'Desarrollador backend .NET',
-      serviceName: 'Automatización y desarrollo de software freelance',
-      imageAlt: 'Gonzalo Peña Páez: desarrollador backend .NET en Barcelona, automatización e integraciones.'
+      serviceName: 'Automatización con IA y desarrollo de software a medida',
+      homeImageAlt: 'Gonzalo Peña Páez: agentes de IA, chatbots para WhatsApp, integraciones con n8n y software a medida.',
+      imageAlt: 'Gonzalo Peña Páez: desarrollador backend .NET, automatización con IA e integraciones.'
     },
     profilePage: {
-      title: 'Gonzalo Peña Páez | Desarrollador backend .NET en Barcelona',
-      description: 'Desarrollador backend .NET en Barcelona. +3 años en Socius (C#, Azure, Oracle PL/SQL). Español nativo, inglés C1. Abierto a empleo.',
+      title: 'Gonzalo Peña Páez | Desarrollador backend .NET',
+      description: 'Desarrollador backend .NET con +3 años en Socius (C#, Azure, Oracle PL/SQL). Español nativo, inglés C1. Disponible para roles remotos e internacionales.',
       h1: 'Gonzalo Peña Páez, desarrollador backend .NET',
-      intro: 'Soy desarrollador backend, con más de tres años en .NET/C#, Azure y Oracle PL/SQL en Socius, en Chile. Ahora vivo en Barcelona. Español nativo e inglés C1. Busco un puesto como backend .NET.',
+      intro: 'Soy desarrollador backend, con más de tres años en .NET/C#, Azure y Oracle PL/SQL en Socius. Español nativo e inglés C1. Busco un puesto como backend .NET en equipos internacionales o en remoto.',
       nav: { self: 'Perfil', services: 'Servicios' },
       toolsTitle: 'Herramientas',
       professionalTools: 'Experiencia profesional',
@@ -60,7 +75,7 @@ export const content = {
       servicesLink: '¿Buscas un proyecto? Ver servicios'
     },
     aboutTitle: 'Sobre mí',
-    about: 'Soy desarrollador backend, con más de tres años en .NET/C#, Azure y Oracle PL/SQL en Socius, en Chile. Ahora vivo en Barcelona. Español nativo e inglés C1. Estoy abierto a un puesto como backend .NET y también a proyectos freelance de automatización e integraciones (n8n, WhatsApp, agentes de IA y software a medida).',
+    about: 'Soy desarrollador backend con más de tres años en .NET/C#, Azure y Oracle PL/SQL en Socius. Español nativo e inglés C1. Aplico esa experiencia en sistemas empresariales para diseñar agentes de IA, chatbots de WhatsApp, integraciones con n8n y software a medida para equipos y negocios en cualquier ubicación.',
     demo: {
       label: 'Ejemplo de automatización', title: 'Asistente WhatsApp', subtitle: 'Conectado a tu operación', badge: 'n8n + IA',
       customerLabel: 'Cliente, 10:14', question: 'Hola, ¿en qué estado está el pedido #4821?',
@@ -76,6 +91,7 @@ export const content = {
       ['Tu equipo recibe el borrador', 'El responsable recibe el aviso con contexto para revisar y responder sin copiar datos a mano.']
     ],
     askService: 'Consultar este servicio',
+    viewService: 'Ver detalle del servicio',
     midCta: {
       title: '¿Tienes un proceso manual que te quita horas cada semana?',
       text: 'Cuéntame cómo funciona hoy y te propongo el primer paso más simple para automatizarlo.',
@@ -84,11 +100,11 @@ export const content = {
     servicesTitle: '¿Qué necesitas resolver?',
     servicesIntro: 'Podemos empezar por un proceso puntual o combinar varias piezas si el problema lo requiere.',
     services: [
-      ['Agentes de IA', 'Asistentes que consultan fuentes autorizadas, preparan respuestas y pasan los casos dudosos a una persona.', 'Preparar borradores para el equipo de soporte usando tu documentación.'],
-      ['Chatbots para WhatsApp', 'Bots para responder preguntas, ordenar consultas y derivar a una persona cuando hace falta.', 'Responder por el estado de un pedido o tomar los datos para una reserva.'],
-      ['Integraciones con n8n', 'Flujos para conectar tus aplicaciones y dejar de copiar datos de una herramienta a otra.', 'Registrar una consulta en tu CRM y avisar al equipo que la tiene que atender.'],
-      ['Software a medida', 'Aplicaciones internas, portales y APIs para procesos que tus herramientas actuales no cubren.', 'Un portal donde tus clientes puedan consultar sus solicitudes.']
-    ],
+      ['Agentes de IA', 'Asistentes que consultan fuentes autorizadas, preparan respuestas y pasan los casos dudosos a una persona.', 'Preparar borradores para el equipo de soporte usando tu documentación.', 'ai-agents'],
+      ['Chatbots para WhatsApp', 'Bots para responder preguntas, ordenar consultas y derivar a una persona cuando hace falta.', 'Responder por el estado de un pedido o tomar los datos para una reserva.', 'whatsapp-chatbots'],
+      ['Integraciones con n8n', 'Flujos para conectar tus aplicaciones y dejar de copiar datos de una herramienta a otra.', 'Registrar una consulta en tu CRM y avisar al equipo que la tiene que atender.', 'n8n-automation'],
+      ['Software a medida', 'Aplicaciones internas, portales y APIs para procesos que tus herramientas actuales no cubren.', 'Un portal donde tus clientes puedan consultar sus solicitudes.', 'custom-software']
+    ] satisfies ServiceSummary[],
     exampleLabel: 'Por ejemplo',
     processTitle: 'Cómo trabajamos',
     processIntro: 'No necesitas una especificación técnica. Basta con explicar el problema y dar un ejemplo de cómo lo resuelves hoy.',
@@ -97,6 +113,30 @@ export const content = {
       ['Acordamos el alcance', 'Te propongo qué resolver primero, qué queda afuera y cómo vamos a validar la entrega.'],
       ['Construyo y te entrego', 'Probamos con ejemplos de tu operación y te explico cómo usar y mantener lo que entrego.']
     ],
+    faqTitle: 'Preguntas frecuentes',
+    faqIntro: 'Dudas habituales antes de empezar una automatización o desarrollo a medida.',
+    faqs: [
+      {
+        question: '¿Necesito una especificación técnica antes de escribirte?',
+        answer: 'No. Basta con describir el proceso que te quita tiempo, las herramientas que utilizas hoy y dos o tres ejemplos reales. A partir de eso definimos juntos el primer alcance.'
+      },
+      {
+        question: '¿Cómo se controla que un agente de IA o chatbot no invente respuestas?',
+        answer: 'El flujo se acota a documentación autorizada y a consultas directas sobre tus APIs o bases de datos. Si falta información o aparece una excepción, el caso se deriva a una persona de tu equipo con el resumen del contexto.'
+      },
+      {
+        question: '¿Quién queda como dueño de los flujos de n8n, las cuentas y el código?',
+        answer: 'Tú. Todo se configura bajo las cuentas y la infraestructura de tu empresa para que no dependas de un tercero, con documentación clara sobre cómo operarlo y mantenerlo.'
+      },
+      {
+        question: '¿Podemos empezar por un solo proceso antes de abordar algo más grande?',
+        answer: 'Sí. Lo más efectivo suele ser elegir un flujo repetitivo y acotado, validarlo con casos reales de tu operación y ampliar después solo si aporta valor medible.'
+      },
+      {
+        question: '¿Trabajas en remoto con empresas y equipos de otros países?',
+        answer: 'Sí. Trabajo en remoto con empresas y equipos internacionales, tanto en español como en inglés, adaptando las reuniones y entregas a tu zona horaria.'
+      }
+    ] satisfies FaqItem[],
     experienceTitle: 'Experiencia aplicada.',
     experienceIntro: 'Más de tres años de experiencia backend en equipos que trabajan con sistemas empresariales.',
     roles: [
@@ -116,7 +156,10 @@ export const content = {
       { label: 'Proyecto de cliente, confidencial', title: 'Plataforma de fidelización y referidos',
         description: 'Sistema a medida con portal de fidelización, puntos y campañas, conectado a la plataforma de ventas del negocio.',
         highlights: ['Portal de fidelización y referidos.', 'Puntos y campañas para clientes.', 'Integración con una plataforma de ventas.'],
-        note: 'Nombre del cliente y detalles comerciales bajo confidencialidad.', stack: ['Software a medida', 'Fidelización', 'Integración de ventas'] },
+        note: 'Nombre del cliente y detalles comerciales bajo confidencialidad.',
+        caseStudy: 'loyalty-platform',
+        hrefLabel: 'Ver caso de estudio',
+        stack: ['Software a medida', 'Fidelización', 'Integración de ventas'] },
       { label: 'Arquitectura de referencia, automatización e IA', title: 'Asistente operativo de WhatsApp con n8n y agente de IA',
         description: 'Conecta mensajería, documentación interna y APIs para automatizar consultas frecuentes sin perder supervisión humana.',
         highlights: ['Recibe consultas por WhatsApp y clasifica la intención con n8n.', 'Consulta fuentes autorizadas y APIs de CRM o pedidos para redactar respuestas.', 'Deriva excepciones a una persona con un resumen del contexto.'],
@@ -124,7 +167,7 @@ export const content = {
     ] satisfies ProjectCase[],
     contactTitle: 'Cuéntame qué quieres resolver.',
     contactText: 'Cuéntame cómo lo resuelves hoy y qué te gustaría mejorar. Si lo prefieres, puedes escribirme por correo o por LinkedIn.',
-    profile: { photoAlt: 'Gonzalo Peña Páez', booking: 'Llamada de 15 min', bookingNote: 'Revisamos tu caso sin compromiso', copy: 'Copiar', copied: 'Copiado', copyFailed: 'No se pudo copiar. Selecciona el correo para copiarlo manualmente.' },
+    profile: { photoAlt: 'Gonzalo Peña Páez', availability: 'Disponible para proyectos freelance', booking: 'Llamada de 15 min', bookingNote: 'Revisamos tu caso sin compromiso', copy: 'Copiar', copied: 'Copiado', copyFailed: 'No se pudo copiar. Selecciona el correo para copiarlo manualmente.' },
     form: {
       title: 'Escríbeme',
       nameLabel: 'Nombre',
@@ -156,11 +199,14 @@ export const content = {
         message_long: 'El mensaje no puede superar los 2000 caracteres.'
       }
     },
-    email: 'Enviar un correo', linkedin: 'Conectar en LinkedIn', github: 'Ver GitHub', footer: 'Desarrollo freelance'
+    email: 'Enviar un correo', linkedin: 'Conectar en LinkedIn', github: 'Ver GitHub', footer: 'Automatización, IA y software a medida en remoto'
   },
   en: {
-    description: 'AI agents, WhatsApp chatbots, n8n integrations and custom software in Barcelona. Tell me what your business needs.',
+    description: 'Remote freelance AI agents, WhatsApp chatbots, n8n integrations and custom software. Cut manual work and respond faster to customers.',
     skip: 'Skip to content', navLabel: 'Main navigation', languages: 'Language',
+    homeLabel: 'Home',
+    breadcrumbsLabel: 'Breadcrumb',
+    footerNavLabel: 'Site links',
     nav: ['Services', 'Projects', 'Experience', 'Contact'],
     title: 'AI agents, integrations and custom software',
     lead: 'For support teams and businesses that keep answering the same questions or copying data between tools. I automate that work so your team replies sooner with fewer mistakes.',
@@ -169,17 +215,19 @@ export const content = {
     recruiterLink: 'Recruiter? See my profile',
     credibility: ['3+ years in enterprise systems', 'Native Spanish and English C1'],
     seo: {
-      title: 'Gonzalo Peña Páez | AI, integrations and custom software',
-      personDescription: 'Backend .NET developer in Barcelona, with more than three years of .NET/C#, Azure and Oracle PL/SQL at Socius (Chile). Also takes freelance AI, automation and integration projects. Native Spanish, English C1.',
+      title: 'AI Agents, WhatsApp and n8n Automation | Gonzalo Peña Páez',
+      personDescription: 'Backend .NET developer with more than three years of .NET/C#, Azure and Oracle PL/SQL at Socius. Also takes international freelance AI, automation and integration projects. Native Spanish, English C1.',
+      homeJobTitle: 'Freelance software and backend .NET developer',
       jobTitle: 'Backend .NET Developer',
-      serviceName: 'Freelance software development and automation',
-      imageAlt: 'Gonzalo Peña Páez: backend .NET developer in Barcelona, automation and integrations.'
+      serviceName: 'AI automation and custom software development',
+      homeImageAlt: 'Gonzalo Peña Páez: AI agents, WhatsApp chatbots, n8n integrations and custom software.',
+      imageAlt: 'Gonzalo Peña Páez: backend .NET developer, AI automation and integrations.'
     },
     profilePage: {
-      title: 'Gonzalo Peña Páez | Backend .NET Developer in Barcelona',
-      description: 'Backend .NET developer in Barcelona. 3+ years at Socius (C#, Azure, Oracle PL/SQL). Native Spanish, English C1. Open to roles.',
+      title: 'Gonzalo Peña Páez | Backend .NET Developer',
+      description: 'Backend .NET developer with 3+ years at Socius (C#, Azure, Oracle PL/SQL). Native Spanish, English C1. Open to remote and international roles.',
       h1: 'Gonzalo Peña Páez, backend .NET developer',
-      intro: 'I am a backend developer with more than three years of .NET/C#, Azure and Oracle PL/SQL at Socius, in Chile. I now live in Barcelona. Native Spanish and English C1. I am looking for a backend .NET role.',
+      intro: 'I am a backend developer with more than three years of .NET/C#, Azure and Oracle PL/SQL at Socius. Native Spanish and English C1. I am looking for a remote or international backend .NET role.',
       nav: { self: 'Profile', services: 'Services' },
       toolsTitle: 'Tools',
       professionalTools: 'Professional experience',
@@ -191,7 +239,7 @@ export const content = {
       servicesLink: 'Looking for a project? See services'
     },
     aboutTitle: 'About',
-    about: 'I am a backend developer with more than three years of .NET/C#, Azure and Oracle PL/SQL at Socius, in Chile. I now live in Barcelona. Native Spanish and English C1. I am open to a backend .NET role and to freelance automation and integration projects (n8n, WhatsApp, AI agents, and custom software).',
+    about: 'I am a backend developer with more than three years of .NET/C#, Azure and Oracle PL/SQL at Socius. Native Spanish and English C1. I apply that enterprise systems background to build AI agents, WhatsApp chatbots, n8n integrations, and custom software for remote teams and businesses worldwide.',
     demo: {
       label: 'Example automation', title: 'WhatsApp Assistant', subtitle: 'Connected to your stack', badge: 'n8n + AI',
       customerLabel: 'Customer, 10:14', question: 'Hi, what’s the status of order #4821?',
@@ -207,6 +255,7 @@ export const content = {
       ['Your team receives the draft', 'The person handling it gets the context they need to review and respond without copying data manually.']
     ],
     askService: 'Ask about this',
+    viewService: 'View service details',
     midCta: {
       title: 'Have a manual workflow costing your team hours every week?',
       text: 'Tell me how it works today and I’ll propose the simplest first step to automate it.',
@@ -215,11 +264,11 @@ export const content = {
     servicesTitle: 'What do you need to solve?',
     servicesIntro: 'We can start with one process or combine several services if the problem calls for it.',
     services: [
-      ['AI agents', 'Assistants that use approved sources, draft answers and hand uncertain cases over to a person.', 'Draft replies for your support team based on your documentation.'],
-      ['WhatsApp chatbots', 'Bots that answer questions, sort requests and bring in a person when needed.', 'Share order status or collect the details for a booking.'],
-      ['n8n integrations', 'Workflows that connect your apps so your team does not have to copy data between tools.', 'Log an inquiry in your CRM and notify the team responsible for it.'],
-      ['Custom software', 'Internal applications, portals and APIs for processes existing tools do not cover.', 'Give customers a portal where they can check their requests.']
-    ],
+      ['AI agents', 'Assistants that use approved sources, draft answers and hand uncertain cases over to a person.', 'Draft replies for your support team based on your documentation.', 'ai-agents'],
+      ['WhatsApp chatbots', 'Bots that answer questions, sort requests and bring in a person when needed.', 'Share order status or collect the details for a booking.', 'whatsapp-chatbots'],
+      ['n8n integrations', 'Workflows that connect your apps so your team does not have to copy data between tools.', 'Log an inquiry in your CRM and notify the team responsible for it.', 'n8n-automation'],
+      ['Custom software', 'Internal applications, portals and APIs for processes existing tools do not cover.', 'Give customers a portal where they can check their requests.', 'custom-software']
+    ] satisfies ServiceSummary[],
     exampleLabel: 'For example',
     processTitle: 'How we work together',
     processIntro: 'You do not need a technical brief. Start with a concrete problem and an example of how you handle it today.',
@@ -228,6 +277,30 @@ export const content = {
       ['Agree on the scope', 'I propose what to solve first, what is out of scope and how we will test the delivery.'],
       ['Build and hand over', 'We test with examples from your business, and I explain how to use and maintain what I deliver.']
     ],
+    faqTitle: 'Frequently asked questions',
+    faqIntro: 'Common questions before starting an automation or custom software project.',
+    faqs: [
+      {
+        question: 'Do I need a technical specification before reaching out?',
+        answer: 'No. Describing the process that slows your team down, the tools you currently use, and two or three concrete examples is enough to define a focused first step.'
+      },
+      {
+        question: 'How do you prevent an AI agent or chatbot from making up answers?',
+        answer: 'Workflows are restricted to approved documentation and direct lookups against your APIs or databases. Whenever data is missing or an exception happens, the case is handed off to a person on your team with a summary.'
+      },
+      {
+        question: 'Who owns the n8n workflows, accounts, and source code?',
+        answer: 'You do. Everything is configured inside your own accounts and infrastructure so your team stays in control, with clear handover notes on how to run and maintain it.'
+      },
+      {
+        question: 'Can we start with one small workflow before committing to a larger build?',
+        answer: 'Yes. Starting with one repetitive, well-defined process lets us validate the delivery with real examples from your operation before expanding.'
+      },
+      {
+        question: 'Do you work remotely with international teams and businesses?',
+        answer: 'Yes. I work remotely with international teams and businesses in both English and Spanish, coordinating walkthroughs and handovers around your time zone.'
+      }
+    ] satisfies FaqItem[],
     experienceTitle: 'Experience in practice.',
     experienceIntro: 'More than three years of backend experience on teams working with enterprise systems.',
     roles: [
@@ -247,7 +320,10 @@ export const content = {
       { label: 'Client project, confidential', title: 'Loyalty and referral platform',
         description: 'A custom loyalty and referral portal with points and campaigns, connected to the business’s sales platform.',
         highlights: ['Loyalty and referral portal.', 'Points and campaigns for customers.', 'Integration with a sales platform.'],
-        note: 'The client’s identity and commercial details remain confidential.', stack: ['Custom software', 'Loyalty', 'Sales integration'] },
+        note: 'The client’s identity and commercial details remain confidential.',
+        caseStudy: 'loyalty-platform',
+        hrefLabel: 'Read case study',
+        stack: ['Custom software', 'Loyalty', 'Sales integration'] },
       { label: 'Reference architecture, automation and AI', title: 'WhatsApp operations assistant with n8n and an AI agent',
         description: 'Connects messaging, internal documentation, and business APIs to automate common inquiries while keeping people in control.',
         highlights: ['Receive WhatsApp inquiries and classify their intent with n8n.', 'Use authorized sources and order or CRM APIs to draft replies.', 'Hand exceptions over to a person with a summary of the context.'],
@@ -255,7 +331,7 @@ export const content = {
     ] satisfies ProjectCase[],
     contactTitle: 'Tell me what you want to solve.',
     contactText: 'Tell me how you handle it today and what you want to improve. If you prefer, reach out by email or on LinkedIn.',
-    profile: { photoAlt: 'Gonzalo Peña Páez', booking: '15-min intro call', bookingNote: 'Quick walkthrough of your process', copy: 'Copy', copied: 'Copied', copyFailed: 'Could not copy. Select the address to copy it manually.' },
+    profile: { photoAlt: 'Gonzalo Peña Páez', availability: 'Available for freelance projects', booking: '15-min intro call', bookingNote: 'Quick walkthrough of your process', copy: 'Copy', copied: 'Copied', copyFailed: 'Could not copy. Select the address to copy it manually.' },
     form: {
       title: 'Write to me',
       nameLabel: 'Name',
@@ -287,7 +363,7 @@ export const content = {
         message_long: 'Your message cannot exceed 2000 characters.'
       }
     },
-    email: 'Send an email', linkedin: 'Connect on LinkedIn', github: 'View GitHub', footer: 'Freelance development'
+    email: 'Send an email', linkedin: 'Connect on LinkedIn', github: 'View GitHub', footer: 'Remote AI automation and custom software'
   }
 } satisfies Record<Language, unknown>;
 

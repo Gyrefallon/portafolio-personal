@@ -3,22 +3,13 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { applyContactOrigin } from './src/lib/contact-csp.mjs';
-import { isPrimaryPublication, pagesBase, pagesOrigin } from './src/lib/publication.mjs';
+import { isPrimaryPublication, localePairs, pagesBase, pagesOrigin } from './src/lib/publication.mjs';
 
 const site = process.env.SITE_URL || pagesOrigin;
 // An explicit empty SITE_BASE keeps root deployments at '/', not the Pages base.
 const directory = (process.env.SITE_BASE ?? (new URL(site).origin === pagesOrigin ? pagesBase : ''))
   .replace(/^\/+|\/+$/g, '');
 const base = directory ? `/${directory}/` : '/';
-
-// Locale pairs published under the Pages base. The recruiter profile uses a
-// different slug per language, so the sitemap cannot infer its alternates.
-const localePairs = {
-  '': { es: '', en: 'en/' },
-  'en/': { es: '', en: 'en/' },
-  'sobre-mi/': { es: 'sobre-mi/', en: 'en/about/' },
-  'en/about/': { es: 'sobre-mi/', en: 'en/about/' }
-};
 
 // Rewrite the copied _headers so the CSP connect-src allows the configured
 // contact endpoint origin (or none) instead of shipping the placeholder.

@@ -56,9 +56,9 @@ const clientMessages = {
               <span aria-hidden="true" class="grid size-14 shrink-0 place-items-center rounded-xs bg-ink font-mono text-caption font-medium text-mint">{initials}</span>}
             <div class="min-w-0">
               <p class="font-semibold text-ink">{name}</p>
-              <p class="text-caption text-muted">{t.seo.jobTitle}</p>
+              <p class="text-caption text-muted">{t.seo.homeJobTitle}</p>
               {siteProfile.location[language] && <p class="text-caption text-muted">{siteProfile.location[language]}</p>}
-              {siteProfile.availability[language] && <p class="text-caption text-muted">{siteProfile.availability[language]}</p>}
+              {t.profile.availability && <p class="text-caption text-muted">{t.profile.availability}</p>}
             </div>
           </div>
           <div class="mt-4 border-t border-line pt-3" data-email-profile data-copy-messages={JSON.stringify({ copied: t.profile.copied, copyFailed: t.profile.copyFailed })}>

@@ -1,0 +1,34 @@
+---
+import type { FaqItem } from '../../content/portfolio';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  id?: string;
+  title: string;
+  intro?: string;
+  items: FaqItem[];
+}
+
+const { id = 'faq', title, intro, items } = Astro.props;
+const titleId = `${id}-title`;
+---
+
+<section id={id} class="container-page proposal-sheet scroll-mt-6" aria-labelledby={titleId}>
+  <div class="proposal-paper">
+    <SectionHeading title={title} intro={intro} titleId={titleId} />
+    <div class="mt-8 max-w-3xl">
+      {items.map(({ question, answer }) => (
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <Icon name="chevronDown" class="faq-chevron" />
+            <span>{question}</span>
+          </summary>
+          <div class="pb-5 pl-7">
+            <p class="max-w-[62ch] text-base leading-relaxed text-muted">{answer}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

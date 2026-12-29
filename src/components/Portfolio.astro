@@ -11,6 +11,7 @@ import Experience from './sections/Experience.astro';
 import Project from './sections/Project.astro';
 import Contact from './sections/Contact.astro';
 import Process from './sections/Process.astro';
+import Faq from './sections/Faq.astro';
 import Footer from './sections/Footer.astro';
 
 interface Props {
@@ -41,15 +42,16 @@ const t = content[language];
     <main id="main" class="flex-1">
       <Hero t={t} language={language} />
       <About t={t} />
-      <Services t={t} />
-      <Project t={t} />
+      <Services t={t} language={language} />
+      <Project t={t} language={language} />
       <MidCta t={t} />
       <Experience t={t} />
       <Process t={t} />
+      <Faq id="faq" title={t.faqTitle} intro={t.faqIntro} items={t.faqs} />
       <Contact t={t} language={language} />
     </main>
 
-    <Footer t={t} />
+    <Footer t={t} language={language} />
 
     <script>
       import { initContactForm } from '../lib/contact-form';

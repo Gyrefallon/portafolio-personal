@@ -1,59 +1,200 @@
 ---
-import { siteProfile, type Language, type PortfolioContent } from '../content/portfolio';
+import { siteProfile, type FaqItem, type Language, type PortfolioContent } from '../content/portfolio';
 import { canonicalPageUrl, isPrimaryPublication } from '../lib/publication.mjs';
-import { absoluteUrl, assetUrl } from '../lib/urls';
+import { absoluteUrl, assetUrl, servicePageKey, type PageKey } from '../lib/urls';
+
+interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+interface ServiceSchemaInput {
+  name: string;
+  serviceType: string;
+  description: string;
+}
 
 interface Props {
   t: PortfolioContent;
   language: Language;
-  page?: 'home' | 'profile';
+  page?: PageKey;
+  title?: string;
+  description?: string;
+  imageAlt?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  faqs?: FaqItem[];
+  serviceSchema?: ServiceSchemaInput;
 }
 
-const { t, language, page = 'home' } = Astro.props;
+const {
+  t,
+  language,
+  page = 'home',
+  title: titleOverride,
+  description: descriptionOverride,
+  imageAlt: imageAltOverride,
+  breadcrumbs,
+  faqs,
+  serviceSchema
+} = Astro.props;
+
 const { name, alternateName, email, location, social } = siteProfile;
-const { jobTitle, personDescription, serviceName, imageAlt } = t.seo;
-const title = page === 'profile' ? t.profilePage.title : t.seo.title;
-const description = page === 'profile' ? t.profilePage.description : t.description;
+const { jobTitle, homeJobTitle, personDescription, serviceName, imageAlt: profileImageAlt, homeImageAlt } = t.seo;
+
+const isProfile = page === 'profile';
+const isHome = page === 'home';
+const isService = page.startsWith('service:');
+const isCaseStudy = page.startsWith('case:');
+
+const title = titleOverride ?? (isProfile ? t.profilePage.title : t.seo.title);
+const description = descriptionOverride ?? (isProfile ? t.profilePage.description : t.description);
+const imageAlt = imageAltOverride ?? (isProfile ? profileImageAlt : homeImageAlt);
+
 const urls = { es: canonicalPageUrl('es', page), en: canonicalPageUrl('en', page) };
+const homeUrls = { es: canonicalPageUrl('es', 'home'), en: canonicalPageUrl('en', 'home') };
 const indexable = isPrimaryPublication(Astro.site, import.meta.env.BASE_URL);
 const canonicalUrl = urls[language];
-const image = absoluteUrl(assetUrl('og-image.png'), Astro.site);
+
+const ogImagePath = language === 'en' ? 'og-image-en.png' : 'og-image.png';
+const image = absoluteUrl(assetUrl(ogImagePath), Astro.site);
 const locales = { es: 'es_ES', en: 'en_US' };
 const alternateLanguage = language === 'es' ? 'en' : 'es';
-// One stable identity for the person across both published pages.
-const personId = `${canonicalPageUrl('es')}#person`;
+
+// Stable entity IDs shared across every published page.
+const personId = `${homeUrls.es}#person`;
+const websiteId = `${homeUrls.es}#website`;
 const homeLocation = location[language].trim();
+const areaServed = { '@type': 'Place', name: 'Worldwide' };
+
 const person = {
   '@type': 'Person',
   '@id': personId,
   name,
   alternateName,
   description: personDescription,
-  jobTitle,
-  url: canonicalUrl,
+  jobTitle: isProfile ? jobTitle : homeJobTitle,
+  url: isProfile ? urls[language] : homeUrls[language],
   email: `mailto:${email}`,
   sameAs: [social.linkedin, social.github],
   knowsLanguage: ['es', 'en'],
   knowsAbout: ['AI Agents', 'WhatsApp Chatbots', 'n8n', 'Backend Development', 'C#', '.NET', 'Oracle PL/SQL', 'Azure'],
   ...(homeLocation ? { homeLocation: { '@type': 'Place', name: homeLocation } } : {})
 };
+
 const website = {
   '@type': 'WebSite',
+  '@id': websiteId,
   name,
-  url: canonicalUrl,
+  url: homeUrls[language],
   inLanguage: language
 };
-const service = {
-  '@type': 'ProfessionalService',
-  name: serviceName,
-  url: canonicalUrl,
-  provider: { '@id': personId },
-  serviceType: t.services.map(([entry]) => entry)
-};
+
+const graph: Record<string, unknown>[] = [person, website];
+
+if (isHome) {
+  graph.push({
+    '@type': 'ProfessionalService',
+    name: serviceName,
+    description,
+    url: canonicalUrl,
+    email: `mailto:${email}`,
+    provider: { '@id': personId },
+    areaServed,
+    availableLanguage: ['es', 'en'],
+    serviceType: t.services.map(([entry]) => entry),
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: serviceName,
+      itemListElement: t.services.map(([entryName, entryDescription, , serviceKey]) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: entryName,
+          description: entryDescription,
+          url: canonicalPageUrl(language, servicePageKey(serviceKey))
+        }
+      }))
+    }
+  });
+}
+
+if (isProfile) {
+  graph.push({
+    '@type': 'ProfilePage',
+    url: canonicalUrl,
+    name: title,
+    description,
+    inLanguage: language,
+    isPartOf: { '@id': websiteId },
+    mainEntity: { '@id': personId }
+  });
+}
+
+if (isService && serviceSchema) {
+  graph.push({
+    '@type': 'WebPage',
+    url: canonicalUrl,
+    name: title,
+    description,
+    inLanguage: language,
+    isPartOf: { '@id': websiteId }
+  });
+  graph.push({
+    '@type': 'Service',
+    name: serviceSchema.name,
+    serviceType: serviceSchema.serviceType,
+    description: serviceSchema.description,
+    url: canonicalUrl,
+    provider: { '@id': personId },
+    areaServed,
+    availableLanguage: ['es', 'en']
+  });
+}
+
+if (isCaseStudy) {
+  graph.push({
+    '@type': 'WebPage',
+    url: canonicalUrl,
+    name: title,
+    description,
+    inLanguage: language,
+    isPartOf: { '@id': websiteId },
+    author: { '@id': personId }
+  });
+}
+
+if (breadcrumbs?.length) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: item.url
+    }))
+  });
+}
+
+const faqItems = faqs ?? (isHome ? t.faqs : undefined);
+if (faqItems?.length) {
+  graph.push({
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map(({ question, answer }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: answer
+      }
+    }))
+  });
+}
+
 const structuredData = {
   '@context': 'https://schema.org',
-  '@graph': page === 'profile' ? [person, website] : [person, service, website]
+  '@graph': graph
 };
+
 // Treat content as JSON, never HTML, even if a field later contains a closing script tag.
 const jsonLd = JSON.stringify(structuredData).replace(/</g, '\\u003c');
 ---

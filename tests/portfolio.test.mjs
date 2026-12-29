@@ -76,16 +76,18 @@ for (const [language, html, title, projectLink, contactLink, lead] of [
   });
 }
 
-test('the bilingual About section follows the existing animated hero and precedes services', () => {
-  for (const [page, heading, location, availability] of [
-    [es, 'Sobre mí', 'Ahora vivo en Barcelona.', 'Abierto a empleo y a proyectos freelance'],
-    [en, 'About', 'I now live in Barcelona.', 'Open to employment and freelance projects']
+test('the bilingual About section follows the existing animated hero, precedes services, and keeps job-seeking on the profile page', () => {
+  for (const [page, heading, scopePhrase, freelanceAvailability, jobSeekingPhrase] of [
+    [es, 'Sobre mí', 'en cualquier ubicación.', 'Disponible para proyectos freelance', 'Abierto a empleo'],
+    [en, 'About', 'businesses worldwide.', 'Available for freelance projects', 'Open to employment']
   ]) {
     assert.match(page, /data-chat-demo/);
     const about = page.match(/<section[^>]*id="about"[\s\S]*?<\/section>/)?.[0] ?? '';
     assert.match(about, new RegExp(`<h2[^>]*>${heading}</h2>`));
-    for (const phrase of ['Socius', 'Oracle PL/SQL', location]) assert.ok(about.includes(phrase), phrase);
-    assert.ok(page.includes(availability), availability);
+    for (const phrase of ['Socius', 'Oracle PL/SQL', scopePhrase]) assert.ok(about.includes(phrase), phrase);
+    assert.ok(page.includes(freelanceAvailability), freelanceAvailability);
+    assert.ok(!page.includes(jobSeekingPhrase), `Home page should not mix job-seeking copy: ${jobSeekingPhrase}`);
+    assert.doesNotMatch(page, /barcelona/i, 'Site copy must remain international without Barcelona references');
     assert.ok(page.indexOf('data-chat-demo') < page.indexOf('id="about"'));
     assert.ok(page.indexOf('id="about"') < page.indexOf('id="services"'));
   }
@@ -237,9 +239,45 @@ test('the sales sections are ordered and carry no numbered label above a heading
   for (const page of [es, en]) {
     assert.doesNotMatch(page, /data-technology-stack|animate-(?:ping|marquee)/);
     assert.deepEqual([...page.matchAll(/\((0[1-5])\)/g)].map((m) => m[1]), []);
-    const offsets = ['services', 'projects', 'experience', 'process', 'contact'].map((id) => page.indexOf(`id="${id}"`));
+    const offsets = ['services', 'projects', 'experience', 'process', 'faq', 'contact'].map((id) => page.indexOf(`id="${id}"`));
     assert.ok(offsets.every((offset, index) => offset > (offsets[index - 1] ?? 0)));
     assert.match(page, /<aside[^>]*>[\s\S]*?href="#contact"/);
+  }
+});
+
+test('the home page includes an accessible native FAQ accordion and links to every service and case study', () => {
+  for (const [page, serviceLinks, caseHref] of [
+    [
+      es,
+      [
+        '/portafolio-personal/servicios/agentes-ia/',
+        '/portafolio-personal/servicios/chatbots-whatsapp/',
+        '/portafolio-personal/servicios/automatizacion-n8n/',
+        '/portafolio-personal/servicios/software-a-medida/'
+      ],
+      '/portafolio-personal/proyectos/plataforma-fidelizacion/'
+    ],
+    [
+      en,
+      [
+        '/portafolio-personal/en/services/ai-agents/',
+        '/portafolio-personal/en/services/whatsapp-chatbots/',
+        '/portafolio-personal/en/services/n8n-automation/',
+        '/portafolio-personal/en/services/custom-software/'
+      ],
+      '/portafolio-personal/en/projects/loyalty-platform/'
+    ]
+  ]) {
+    const faq = page.match(/<section[^>]+id="faq"[\s\S]*?<\/section>/)?.[0] ?? '';
+    assert.equal([...faq.matchAll(/<details\b/g)].length, 5);
+    assert.equal([...faq.matchAll(/<summary\b/g)].length, 5);
+    for (const [summary] of faq.matchAll(/<summary\b[^>]*>[\s\S]*?<\/summary>/gi)) {
+      assert.doesNotMatch(summary, /<h[1-6]\b/i);
+    }
+    const services = page.match(/<section[^>]+id="services"[\s\S]*?<\/section>/)?.[0] ?? '';
+    for (const href of serviceLinks) assert.ok(services.includes(`href="${href}"`), `Missing service page link: ${href}`);
+    const projects = page.match(/<section[^>]+id="projects"[\s\S]*?<\/section>/)?.[0] ?? '';
+    assert.ok(projects.includes(`href="${caseHref}"`), `Missing case study link: ${caseHref}`);
   }
 });
 
