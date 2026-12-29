@@ -197,6 +197,57 @@
   .link {
     @apply inline-flex min-h-11 items-center text-sm font-medium text-accent-strong underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent;
   }
+
+  .breadcrumb > ol {
+    @apply flex flex-wrap items-center gap-x-2 gap-y-1 text-caption text-muted;
+    list-style: none;
+  }
+
+  .breadcrumb > ol > li {
+    @apply inline-flex items-center gap-2;
+  }
+
+  /* Empty alt text keeps the decorative divider out of the accessibility tree. */
+  .breadcrumb > ol > li + li::before {
+    content: "/" / "";
+    color: var(--color-muted);
+  }
+
+  .faq-item {
+    @apply border-t border-line;
+  }
+
+  .faq-item:last-child {
+    @apply border-b border-line;
+  }
+
+  .faq-summary {
+    @apply flex min-h-11 cursor-pointer items-center gap-3 py-4 text-base font-semibold text-ink transition-colors duration-200 ease-expo hover:text-accent-strong;
+    list-style: none;
+  }
+
+  .faq-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-chevron {
+    @apply size-4 shrink-0 text-accent-strong;
+    rotate: -90deg;
+  }
+
+  .faq-item[open] > .faq-summary > .faq-chevron {
+    rotate: 0deg;
+  }
+
+  .faq-item::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+
+  .faq-item:not([open])::details-content {
+    block-size: 0;
+  }
 }
 
 /* The conversation is static text; only its frame settles into place. */
@@ -221,5 +272,22 @@
       animation-timeline: view();
       animation-range: entry 0% entry 35%;
     }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-chevron {
+    transition: rotate 200ms var(--ease-expo);
+  }
+
+  .faq-item::details-content {
+    transition: block-size 240ms var(--ease-expo), content-visibility 240ms var(--ease-expo), display 240ms var(--ease-expo);
+    transition-behavior: allow-discrete;
+  }
+}
+
+@media (forced-colors: active) {
+  .breadcrumb a[aria-current="page"] {
+    text-decoration: underline;
   }
 }

@@ -1,0 +1,33 @@
+---
+export interface BreadcrumbLink {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  label: string;
+  items: BreadcrumbLink[];
+}
+
+const { label, items } = Astro.props;
+---
+
+<nav aria-label={label} class="breadcrumb mb-6">
+  <ol>
+    {items.map((item, index) => {
+      const current = index === items.length - 1;
+      return (
+        <li>
+          <a
+            href={item.href}
+            aria-current={current ? 'page' : undefined}
+            class:list={[
+              'inline-flex min-h-11 items-center underline-offset-4 transition-colors',
+              current ? 'font-semibold text-ink hover:underline' : 'text-muted hover:text-ink hover:underline'
+            ]}
+          >{item.label}</a>
+        </li>
+      );
+    })}
+  </ol>
+</nav>

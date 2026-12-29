@@ -1,0 +1,145 @@
+---
+import { content, siteProfile, type Language } from '../content/portfolio';
+import { loyaltyCaseStudy, servicePages, servicePageUi } from '../content/services';
+import { canonicalPageUrl } from '../lib/publication.mjs';
+import { caseStudyUrl, pageUrl, servicePageUrl } from '../lib/urls';
+import SeoHead from './SeoHead.astro';
+import '../styles/global.css';
+import SiteHeader from './sections/SiteHeader.astro';
+import Footer from './sections/Footer.astro';
+import Breadcrumbs from './ui/Breadcrumbs.astro';
+import Icon from './ui/Icon.astro';
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+const t = content[language];
+const study = loyaltyCaseStudy[language];
+const ui = servicePageUi[language];
+const pageKey = 'case:loyalty-platform' as const;
+const homeHref = pageUrl(language, 'home');
+const selfHref = caseStudyUrl(language);
+
+const breadcrumbLinks = [
+  { label: t.homeLabel, href: homeHref },
+  { label: t.nav[1], href: `${homeHref}#projects` },
+  { label: study.breadcrumbLabel, href: selfHref }
+];
+
+const canonicalBreadcrumbs = [
+  { name: t.homeLabel, url: canonicalPageUrl(language, 'home') },
+  { name: t.nav[1], url: `${canonicalPageUrl(language, 'home')}#projects` },
+  { name: study.breadcrumbLabel, url: canonicalPageUrl(language, pageKey) }
+];
+---
+
+<!doctype html>
+<html lang={language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#dff1ec" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <SeoHead
+      t={t}
+      language={language}
+      page={pageKey}
+      title={study.seo.title}
+      description={study.seo.description}
+      breadcrumbs={canonicalBreadcrumbs}
+    />
+  </head>
+  <body class="flex min-h-dvh flex-col bg-white">
+    <a
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xs focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
+      href="#main"
+    >{t.skip}</a>
+
+    <SiteHeader t={t} language={language} page={pageKey} />
+
+    <main id="main" class="flex-1">
+      <section data-section="case-opening" aria-labelledby="title" class="container-page py-10 sm:py-14 lg:py-20">
+        <div class="max-w-3xl">
+          <Breadcrumbs label={t.breadcrumbsLabel} items={breadcrumbLinks} />
+          <p class="text-caption text-accent-strong">{study.label}</p>
+          <h1 id="title" class="mt-2 text-display wrap-anywhere">{study.h1}</h1>
+          <p class="mt-5 max-w-2xl text-lead text-muted">{study.lead}</p>
+          <p class="mt-4 max-w-2xl border-l-2 border-accent pl-4 text-caption leading-relaxed text-muted">{study.confidentialityNote}</p>
+        </div>
+      </section>
+
+      <section aria-label={study.h1} class="container-page proposal-sheet">
+        <div class="proposal-paper">
+          {study.sections.map((section, index) => (
+            <div class:list={['proposal-row', index === 0 && 'border-t-0 pt-0']}>
+              <h2 class="text-h2 text-ink">{section.title}</h2>
+              <div class="min-w-0 space-y-4">
+                {section.paragraphs.map((paragraph) => (
+                  <p class="max-w-[60ch] text-base leading-relaxed text-muted">{paragraph}</p>
+                ))}
+                {section.bullets && (
+                  <ul class="space-y-2 border-t border-line pt-4" role="list">
+                    {section.bullets.map((bullet) => (
+                      <li class="text-base leading-relaxed text-ink">{bullet}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </div>
+          ))}
+
+          <div class="proposal-row">
+            <h2 class="text-h3 font-semibold text-ink">{study.stackTitle}</h2>
+            <ul class="flex flex-wrap gap-x-3 gap-y-1 font-mono text-caption leading-relaxed text-accent-strong" role="list">
+              {study.stack.map((item) => (
+                <li class="border-l border-accent/30 pl-3 first:border-l-0 first:pl-0">{item}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="related-services-title" class="container-page proposal-sheet">
+        <div class="proposal-paper">
+          <h2 id="related-services-title" class="text-h2 text-ink">{study.relatedServicesTitle}</h2>
+          <ul class="mt-8" role="list">
+            {study.relatedServices.map((key) => {
+              const service = servicePages[language][key];
+              return (
+                <li class="proposal-row">
+                  <h3 class="text-h3 font-semibold text-ink">{service.breadcrumbLabel}</h3>
+                  <div class="min-w-0">
+                    <p class="max-w-[58ch] text-base leading-relaxed text-muted">{service.lead}</p>
+                    <a href={servicePageUrl(language, key)} class="link mt-1">{t.viewService}</a>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          <a href={`${homeHref}#services`} class="link mt-4">{ui.allServicesLink}</a>
+        </div>
+      </section>
+
+      <section aria-labelledby="case-cta-title" class="proposal-contact section">
+        <div class="container-page">
+          <div class="grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+            <div class="min-w-0">
+              <h2 id="case-cta-title" class="text-h2 text-ink">{study.ctaTitle}</h2>
+              <p class="mt-3 max-w-[56ch] text-lead text-muted">{study.ctaText}</p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <a href={`${homeHref}#contact`} class="btn btn-accent min-h-11">{study.ctaAction}</a>
+              <a href={`mailto:${siteProfile.email}`} class="btn btn-ghost min-h-11">
+                <Icon name="mail" class="size-4 shrink-0" />{t.email}
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <Footer t={t} language={language} />
+  </body>
+</html>

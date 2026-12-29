@@ -1,16 +1,33 @@
 ---
-import { siteProfile, type PortfolioContent } from '../../content/portfolio';
+import { siteProfile, type Language, type PortfolioContent } from '../../content/portfolio';
+import { caseStudyUrl, profilePageUrl, servicePageUrl } from '../../lib/urls';
+import { loyaltyCaseStudy } from '../../content/services';
 
 interface Props {
   t: PortfolioContent;
+  language: Language;
 }
 
-const { t } = Astro.props;
+const { t, language } = Astro.props;
+const footerLinks = [
+  ...t.services.map(([label, , , key]) => ({ label, href: servicePageUrl(language, key) })),
+  { label: loyaltyCaseStudy[language].breadcrumbLabel, href: caseStudyUrl(language) },
+  { label: t.profilePage.nav.self, href: profilePageUrl(language) }
+];
 ---
 
 <footer class="container-page">
-  <div class="flex flex-col gap-1 border-t border-accent/30 py-6 text-caption text-muted sm:flex-row sm:items-center sm:justify-between">
-    <p class="font-semibold text-ink">{siteProfile.name}</p>
-    <p>{t.footer}</p>
+  <div class="border-t border-accent/30 py-6 text-caption text-muted">
+    <nav aria-label={t.footerNavLabel} class="flex flex-wrap gap-x-6 gap-y-1 pb-4">
+      {footerLinks.map((item) => (
+        <a href={item.href} class="inline-flex min-h-11 items-center text-caption text-muted underline-offset-4 transition-colors hover:text-ink hover:underline">
+          {item.label}
+        </a>
+      ))}
+    </nav>
+    <div class="flex flex-col gap-1 border-t border-line pt-4 sm:flex-row sm:items-center sm:justify-between">
+      <p class="font-semibold text-ink">{siteProfile.name}</p>
+      <p>{t.footer}</p>
+    </div>
   </div>
 </footer>

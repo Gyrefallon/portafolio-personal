@@ -1,9 +1,14 @@
 ---
-import type { PortfolioContent } from '../../content/portfolio';
+import type { Language, PortfolioContent } from '../../content/portfolio';
+import { servicePageUrl } from '../../lib/urls';
 import SectionHeading from '../ui/SectionHeading.astro';
 
-interface Props { t: PortfolioContent }
-const { t } = Astro.props;
+interface Props {
+  t: PortfolioContent;
+  language: Language;
+}
+
+const { t, language } = Astro.props;
 const [lead, ...rest] = t.services;
 ---
 
@@ -11,19 +16,24 @@ const [lead, ...rest] = t.services;
   <div class="proposal-paper">
     <SectionHeading title={t.servicesTitle} intro={t.servicesIntro} titleId="services-title" />
 
-    <article data-service="featured" class="mt-10 border-t-2 border-ink pt-6 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] md:gap-10 lg:gap-14">
-      <h3 class="text-h3 font-semibold text-ink">{lead?.[0]}</h3>
-      <div class="mt-2 min-w-0 md:mt-0">
-        <p class="max-w-[58ch] text-lead leading-relaxed text-ink">{lead?.[1]}</p>
-        <p class="mt-4 max-w-[58ch] text-caption leading-relaxed text-muted">
-          <span class="font-semibold text-ink">{t.exampleLabel}</span> {lead?.[2]}
-        </p>
-        <a class="link mt-2" href="#contact">{t.askService}</a>
-      </div>
-    </article>
+    {lead && (
+      <article data-service="featured" class="mt-10 border-t-2 border-ink pt-6 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] md:gap-10 lg:gap-14">
+        <h3 class="text-h3 font-semibold text-ink">{lead[0]}</h3>
+        <div class="mt-2 min-w-0 md:mt-0">
+          <p class="max-w-[58ch] text-lead leading-relaxed text-ink">{lead[1]}</p>
+          <p class="mt-4 max-w-[58ch] text-caption leading-relaxed text-muted">
+            <span class="font-semibold text-ink">{t.exampleLabel}</span> {lead[2]}
+          </p>
+          <div class="mt-2 flex flex-wrap gap-x-6 gap-y-1">
+            <a class="link" href={servicePageUrl(language, lead[3])}>{t.viewService}</a>
+            <a class="link" href="#contact">{t.askService}</a>
+          </div>
+        </div>
+      </article>
+    )}
 
     <ul data-service-list class="mt-8" role="list">
-      {rest.map(([title, description, example]) => (
+      {rest.map(([title, description, example, serviceKey]) => (
         <li data-service="compact" class="proposal-row">
           <h3 class="text-h3 font-semibold text-ink">{title}</h3>
           <div class="min-w-0">
@@ -31,7 +41,10 @@ const [lead, ...rest] = t.services;
             <p class="mt-2 max-w-[58ch] text-caption leading-relaxed text-muted">
               <span class="font-semibold text-ink">{t.exampleLabel}</span> {example}
             </p>
-            <a class="link" href="#contact">{t.askService}</a>
+            <div class="flex flex-wrap gap-x-6 gap-y-1">
+              <a class="link" href={servicePageUrl(language, serviceKey)}>{t.viewService}</a>
+              <a class="link" href="#contact">{t.askService}</a>
+            </div>
           </div>
         </li>
       ))}

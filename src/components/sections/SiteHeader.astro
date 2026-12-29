@@ -1,23 +1,32 @@
 ---
-import { pageUrl, profilePageUrl } from '../../lib/urls';
+import { pageUrl, profilePageUrl, type PageKey } from '../../lib/urls';
 import { siteProfile, type Language, type PortfolioContent } from '../../content/portfolio';
+import { servicePageUi } from '../../content/services';
 
 interface Props {
   t: PortfolioContent;
   language: Language;
-  page?: 'home' | 'profile';
+  page?: PageKey;
 }
 
 const { t, language, page = 'home' } = Astro.props;
-const home = pageUrl(language);
+const home = pageUrl(language, 'home');
+const ui = servicePageUi[language];
 const links = page === 'profile'
   ? [
       { label: t.profilePage.nav.self, href: profilePageUrl(language) },
       { label: t.nav[2], href: '#experience' },
       { label: t.profilePage.nav.services, href: `${home}#services` }
     ]
-  : ['services', 'projects', 'experience', 'contact'].map((link, index) => ({ label: t.nav[index], href: `#${link}` }));
-const languageUrl = (locale: Language) => page === 'profile' ? profilePageUrl(locale) : pageUrl(locale);
+  : page === 'home'
+    ? ['services', 'projects', 'experience', 'contact'].map((link, index) => ({ label: t.nav[index], href: `#${link}` }))
+    : [
+        { label: ui.navServices, href: `${home}#services` },
+        { label: ui.navProjects, href: `${home}#projects` },
+        { label: ui.navProfile, href: profilePageUrl(language) },
+        { label: ui.navContact, href: `${home}#contact` }
+      ];
+const languageUrl = (locale: Language) => pageUrl(locale, page);
 ---
 
 <header class="bg-white">
