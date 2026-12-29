@@ -29,30 +29,30 @@ const expected = {
   home: {
     es: {
       title: 'Automatización con IA, WhatsApp y n8n | Gonzalo Peña Páez',
-      description: 'Agentes de IA, chatbots para WhatsApp, integraciones con n8n y software a medida en Barcelona. Automatiza tareas y responde más rápido.',
+      description: 'Agentes de IA, chatbots para WhatsApp, integraciones con n8n y software a medida en remoto. Automatiza tareas y responde más rápido.',
       recruiter: '¿Eres reclutador? Ver mi perfil',
-      personDescription: 'Desarrollador backend .NET en Barcelona, con más de tres años en .NET/C#, Azure y Oracle PL/SQL en Socius (Chile). También realiza proyectos freelance de IA, automatización e integraciones. Español nativo, inglés C1.'
+      personDescription: 'Desarrollador backend .NET con más de tres años en .NET/C#, Azure y Oracle PL/SQL en Socius. También realiza proyectos freelance internacionales de IA, automatización e integraciones. Español nativo, inglés C1.'
     },
     en: {
       title: 'AI Agents, WhatsApp and n8n Automation | Gonzalo Peña Páez',
-      description: 'AI agents, WhatsApp chatbots, n8n integrations and custom software in Barcelona. Cut manual work and respond faster to customers.',
+      description: 'Remote freelance AI agents, WhatsApp chatbots, n8n integrations and custom software. Cut manual work and respond faster to customers.',
       recruiter: 'Recruiter? See my profile',
-      personDescription: 'Backend .NET developer in Barcelona, with more than three years of .NET/C#, Azure and Oracle PL/SQL at Socius (Chile). Also takes freelance AI, automation and integration projects. Native Spanish, English C1.'
+      personDescription: 'Backend .NET developer with more than three years of .NET/C#, Azure and Oracle PL/SQL at Socius. Also takes international freelance AI, automation and integration projects. Native Spanish, English C1.'
     }
   },
   profile: {
     es: {
-      title: 'Gonzalo Peña Páez | Desarrollador backend .NET en Barcelona',
-      description: 'Desarrollador backend .NET en Barcelona. +3 años en Socius (C#, Azure, Oracle PL/SQL). Español nativo, inglés C1. Abierto a empleo.',
+      title: 'Gonzalo Peña Páez | Desarrollador backend .NET',
+      description: 'Desarrollador backend .NET con +3 años en Socius (C#, Azure, Oracle PL/SQL). Español nativo, inglés C1. Disponible para roles remotos e internacionales.',
       h1: 'Gonzalo Peña Páez, desarrollador backend .NET',
-      intro: 'Soy desarrollador backend, con más de tres años en .NET/C#, Azure y Oracle PL/SQL en Socius, en Chile. Ahora vivo en Barcelona. Español nativo e inglés C1. Busco un puesto como backend .NET.',
+      intro: 'Soy desarrollador backend, con más de tres años en .NET/C#, Azure y Oracle PL/SQL en Socius. Español nativo e inglés C1. Busco un puesto como backend .NET en equipos internacionales o en remoto.',
       servicesLink: '¿Buscas un proyecto? Ver servicios'
     },
     en: {
-      title: 'Gonzalo Peña Páez | Backend .NET Developer in Barcelona',
-      description: 'Backend .NET developer in Barcelona. 3+ years at Socius (C#, Azure, Oracle PL/SQL). Native Spanish, English C1. Open to roles.',
+      title: 'Gonzalo Peña Páez | Backend .NET Developer',
+      description: 'Backend .NET developer with 3+ years at Socius (C#, Azure, Oracle PL/SQL). Native Spanish, English C1. Open to remote and international roles.',
       h1: 'Gonzalo Peña Páez, backend .NET developer',
-      intro: 'I am a backend developer with more than three years of .NET/C#, Azure and Oracle PL/SQL at Socius, in Chile. I now live in Barcelona. Native Spanish and English C1. I am looking for a backend .NET role.',
+      intro: 'I am a backend developer with more than three years of .NET/C#, Azure and Oracle PL/SQL at Socius. Native Spanish and English C1. I am looking for a remote or international backend .NET role.',
       servicesLink: 'Looking for a project? See services'
     }
   }
@@ -157,6 +157,7 @@ for (const [target, site, base, vars] of [
           ], `${pageKey} (${language})`);
           assert.deepEqual(links.filter(({ rel }) => rel === 'icon'), [{ rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }]);
           assert.doesNotMatch(page, /example\.com/);
+          assert.doesNotMatch(page, /barcelona/i, `Unexpected Barcelona mention on ${pageKey} (${language})`);
           for (const [, url] of page.matchAll(/(?:href|src)="(\/[^"\s]*)"/g)) {
             assert.ok(url.startsWith(base) && !url.includes('//'), `Invalid base URL on ${pageKey}: ${url}`);
             const pathname = url.split('#')[0].split('?')[0];
@@ -290,7 +291,7 @@ for (const [target, site, base, vars] of [
         assert.equal(service.url, routes.home[language]);
         assert.equal(service.email, 'mailto:gonzalopena.work@protonmail.com');
         assert.deepEqual(service.availableLanguage, ['es', 'en']);
-        assert.equal(service.areaServed.length, 2);
+        assert.deepEqual(service.areaServed, { '@type': 'Place', name: 'Worldwide' });
         assert.equal(service.hasOfferCatalog['@type'], 'OfferCatalog');
         assert.equal(service.hasOfferCatalog.itemListElement.length, 4);
         assert.deepEqual(
@@ -323,7 +324,8 @@ for (const [target, site, base, vars] of [
         assert.equal(person.description, expected.home[language].personDescription);
         assert.equal(person.url, routes.profile[language]);
         assert.match(person.jobTitle, /backend \.NET/i);
-        assert.deepEqual(person.homeLocation, { '@type': 'Place', name: siteProfile.location[language].trim() });
+        const location = siteProfile.location[language].trim();
+        assert.deepEqual(person.homeLocation, location ? { '@type': 'Place', name: location } : undefined);
         assert.equal(profilePage.url, routes.profile[language]);
         assert.deepEqual(profilePage.mainEntity, { '@id': person['@id'] });
         assert.equal(website.url, routes.home[language]);

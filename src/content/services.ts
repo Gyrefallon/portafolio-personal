@@ -59,7 +59,7 @@ export const servicePages: Record<Language, Record<ServiceKey, ServicePageConten
       breadcrumbLabel: 'Agentes de IA',
       seo: {
         title: 'Agentes de IA para empresas y soporte | Gonzalo Peña Páez',
-        description: 'Desarrollo freelance de agentes de IA conectados a tu documentación y APIs en Barcelona. Borradores de soporte y derivación humana segura.',
+        description: 'Desarrollo freelance de agentes de IA conectados a tu documentación y APIs para empresas. Borradores de soporte y derivación humana segura.',
         serviceType: 'Agentes de IA'
       },
       h1: 'Agentes de IA conectados a tu documentación y a tus sistemas',
@@ -106,7 +106,7 @@ export const servicePages: Record<Language, Record<ServiceKey, ServicePageConten
       breadcrumbLabel: 'Chatbots para WhatsApp',
       seo: {
         title: 'Chatbots para WhatsApp con IA y n8n | Gonzalo Peña Páez',
-        description: 'Desarrollo freelance de chatbots para WhatsApp Business API conectados a tu CRM, pedidos y soporte en Barcelona. Atención rápida con derivación humana.',
+        description: 'Desarrollo freelance de chatbots para WhatsApp Business API conectados a tu CRM, pedidos y soporte. Atención rápida con derivación humana.',
         serviceType: 'Chatbots para WhatsApp'
       },
       h1: 'Chatbots para WhatsApp conectados a tu operación',
@@ -153,7 +153,7 @@ export const servicePages: Record<Language, Record<ServiceKey, ServicePageConten
       breadcrumbLabel: 'Integraciones con n8n',
       seo: {
         title: 'Integraciones y automatización con n8n | Gonzalo Peña Páez',
-        description: 'Desarrollo freelance de integraciones y flujos en n8n en Barcelona. Conecta CRM, correo, formularios y APIs para eliminar trabajo manual repetitivo.',
+        description: 'Desarrollo freelance de integraciones y flujos en n8n para equipos y empresas. Conecta CRM, correo, formularios y APIs sin trabajo manual.',
         serviceType: 'Integraciones con n8n'
       },
       h1: 'Integraciones y automatización de procesos con n8n',
@@ -200,7 +200,7 @@ export const servicePages: Record<Language, Record<ServiceKey, ServicePageConten
       breadcrumbLabel: 'Software a medida',
       seo: {
         title: 'Desarrollo de software a medida y APIs | Gonzalo Peña Páez',
-        description: 'Desarrollo freelance de software a medida, portales internos y APIs REST en .NET y backend en Barcelona. Soluciones claras para procesos de negocio.',
+        description: 'Desarrollo freelance de software a medida, portales internos y APIs REST en .NET y backend. Soluciones claras para procesos de negocio.',
         serviceType: 'Software a medida'
       },
       h1: 'Desarrollo de software a medida, portales internos y APIs',
@@ -249,7 +249,7 @@ export const servicePages: Record<Language, Record<ServiceKey, ServicePageConten
       breadcrumbLabel: 'AI agents',
       seo: {
         title: 'AI Agents for Support and Operations | Gonzalo Peña Páez',
-        description: 'Freelance AI agent development connected to your documentation and APIs in Barcelona. Draft support replies and safe human handoff.',
+        description: 'Freelance AI agent development connected to your documentation and APIs for businesses. Draft support replies with safe human handoff.',
         serviceType: 'AI agents'
       },
       h1: 'AI agents connected to your documentation and systems',
@@ -296,7 +296,7 @@ export const servicePages: Record<Language, Record<ServiceKey, ServicePageConten
       breadcrumbLabel: 'WhatsApp chatbots',
       seo: {
         title: 'WhatsApp Chatbots with AI and n8n | Gonzalo Peña Páez',
-        description: 'Freelance WhatsApp Business API chatbots connected to your CRM, orders, and support stack in Barcelona. Fast replies with human handoff.',
+        description: 'Freelance WhatsApp Business API chatbots connected to your CRM, orders, and support stack. Fast customer replies with human handoff.',
         serviceType: 'WhatsApp chatbots'
       },
       h1: 'WhatsApp chatbots connected to your daily operations',
@@ -343,7 +343,7 @@ export const servicePages: Record<Language, Record<ServiceKey, ServicePageConten
       breadcrumbLabel: 'n8n integrations',
       seo: {
         title: 'n8n Integrations and Workflow Automation | Gonzalo Peña Páez',
-        description: 'Freelance n8n workflow automation and API integrations in Barcelona. Connect CRM, email, web forms, and internal tools without manual copying.',
+        description: 'Freelance n8n workflow automation and API integrations for remote teams. Connect CRM, email, web forms, and internal tools cleanly.',
         serviceType: 'n8n integrations'
       },
       h1: 'n8n integrations and workflow automation',
@@ -390,7 +390,7 @@ export const servicePages: Record<Language, Record<ServiceKey, ServicePageConten
       breadcrumbLabel: 'Custom software',
       seo: {
         title: 'Custom Software, Portals and APIs | Gonzalo Peña Páez',
-        description: 'Freelance custom software, internal portals, and .NET REST API development in Barcelona. Reliable solutions tailored to your business processes.',
+        description: 'Freelance custom software, internal portals, and .NET REST API development. Reliable solutions tailored to your business processes.',
         serviceType: 'Custom software'
       },
       h1: 'Custom software, internal portals, and backend APIs',

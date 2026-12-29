@@ -10,7 +10,7 @@ export const siteProfile = {
     linkedin: 'https://www.linkedin.com/in/gonzalopenapaez/',
     github: 'https://github.com/Gyrefallon'
   },
-  location: { es: 'Barcelona, España', en: 'Barcelona, Spain' },
+  location: { es: '', en: '' },
   alternateName: ['Gonzalo Pena Paez', 'Gonzalo Peña Paez'],
   availability: { es: 'Abierto a empleo y a proyectos freelance', en: 'Open to employment and freelance projects' },
   bookingUrl: '',
@@ -38,7 +38,7 @@ export type ServiceSummary = [title: string, description: string, example: strin
 
 export const content = {
   es: {
-    description: 'Agentes de IA, chatbots para WhatsApp, integraciones con n8n y software a medida en Barcelona. Automatiza tareas y responde más rápido.',
+    description: 'Agentes de IA, chatbots para WhatsApp, integraciones con n8n y software a medida en remoto. Automatiza tareas y responde más rápido.',
     skip: 'Saltar al contenido', navLabel: 'Navegación principal', languages: 'Idioma',
     homeLabel: 'Inicio',
     breadcrumbsLabel: 'Ruta de navegación',
@@ -52,18 +52,18 @@ export const content = {
     credibility: ['+3 años en sistemas empresariales', 'Español nativo e inglés C1'],
     seo: {
       title: 'Automatización con IA, WhatsApp y n8n | Gonzalo Peña Páez',
-      personDescription: 'Desarrollador backend .NET en Barcelona, con más de tres años en .NET/C#, Azure y Oracle PL/SQL en Socius (Chile). También realiza proyectos freelance de IA, automatización e integraciones. Español nativo, inglés C1.',
+      personDescription: 'Desarrollador backend .NET con más de tres años en .NET/C#, Azure y Oracle PL/SQL en Socius. También realiza proyectos freelance internacionales de IA, automatización e integraciones. Español nativo, inglés C1.',
       homeJobTitle: 'Desarrollador de software freelance y backend .NET',
       jobTitle: 'Desarrollador backend .NET',
       serviceName: 'Automatización con IA y desarrollo de software a medida',
-      homeImageAlt: 'Gonzalo Peña Páez: agentes de IA, chatbots para WhatsApp, integraciones con n8n y software a medida en Barcelona.',
-      imageAlt: 'Gonzalo Peña Páez: desarrollador backend .NET en Barcelona, automatización e integraciones.'
+      homeImageAlt: 'Gonzalo Peña Páez: agentes de IA, chatbots para WhatsApp, integraciones con n8n y software a medida.',
+      imageAlt: 'Gonzalo Peña Páez: desarrollador backend .NET, automatización con IA e integraciones.'
     },
     profilePage: {
-      title: 'Gonzalo Peña Páez | Desarrollador backend .NET en Barcelona',
-      description: 'Desarrollador backend .NET en Barcelona. +3 años en Socius (C#, Azure, Oracle PL/SQL). Español nativo, inglés C1. Abierto a empleo.',
+      title: 'Gonzalo Peña Páez | Desarrollador backend .NET',
+      description: 'Desarrollador backend .NET con +3 años en Socius (C#, Azure, Oracle PL/SQL). Español nativo, inglés C1. Disponible para roles remotos e internacionales.',
       h1: 'Gonzalo Peña Páez, desarrollador backend .NET',
-      intro: 'Soy desarrollador backend, con más de tres años en .NET/C#, Azure y Oracle PL/SQL en Socius, en Chile. Ahora vivo en Barcelona. Español nativo e inglés C1. Busco un puesto como backend .NET.',
+      intro: 'Soy desarrollador backend, con más de tres años en .NET/C#, Azure y Oracle PL/SQL en Socius. Español nativo e inglés C1. Busco un puesto como backend .NET en equipos internacionales o en remoto.',
       nav: { self: 'Perfil', services: 'Servicios' },
       toolsTitle: 'Herramientas',
       professionalTools: 'Experiencia profesional',
@@ -75,7 +75,7 @@ export const content = {
       servicesLink: '¿Buscas un proyecto? Ver servicios'
     },
     aboutTitle: 'Sobre mí',
-    about: 'Soy desarrollador backend con más de tres años en .NET/C#, Azure y Oracle PL/SQL en Socius, en Chile. Ahora vivo en Barcelona. Español nativo e inglés C1. Aplico esa experiencia en sistemas empresariales para diseñar agentes de IA, chatbots de WhatsApp, integraciones con n8n y software a medida orientados a operar sin fricción en tu negocio.',
+    about: 'Soy desarrollador backend con más de tres años en .NET/C#, Azure y Oracle PL/SQL en Socius. Español nativo e inglés C1. Aplico esa experiencia en sistemas empresariales para diseñar agentes de IA, chatbots de WhatsApp, integraciones con n8n y software a medida para equipos y negocios en cualquier ubicación.',
     demo: {
       label: 'Ejemplo de automatización', title: 'Asistente WhatsApp', subtitle: 'Conectado a tu operación', badge: 'n8n + IA',
       customerLabel: 'Cliente, 10:14', question: 'Hola, ¿en qué estado está el pedido #4821?',
@@ -133,8 +133,8 @@ export const content = {
         answer: 'Sí. Lo más efectivo suele ser elegir un flujo repetitivo y acotado, validarlo con casos reales de tu operación y ampliar después solo si aporta valor medible.'
       },
       {
-        question: '¿Trabajas solo con empresas en Barcelona o también en remoto?',
-        answer: 'Estoy instalado en Barcelona y trabajo en remoto con equipos y empresas de España, Europa y Latinoamérica, tanto en español como en inglés.'
+        question: '¿Trabajas en remoto con empresas y equipos de otros países?',
+        answer: 'Sí. Trabajo en remoto con empresas y equipos internacionales, tanto en español como en inglés, adaptando las reuniones y entregas a tu zona horaria.'
       }
     ] satisfies FaqItem[],
     experienceTitle: 'Experiencia aplicada.',
@@ -199,10 +199,10 @@ export const content = {
         message_long: 'El mensaje no puede superar los 2000 caracteres.'
       }
     },
-    email: 'Enviar un correo', linkedin: 'Conectar en LinkedIn', github: 'Ver GitHub', footer: 'Automatización, IA y software a medida en Barcelona'
+    email: 'Enviar un correo', linkedin: 'Conectar en LinkedIn', github: 'Ver GitHub', footer: 'Automatización, IA y software a medida en remoto'
   },
   en: {
-    description: 'AI agents, WhatsApp chatbots, n8n integrations and custom software in Barcelona. Cut manual work and respond faster to customers.',
+    description: 'Remote freelance AI agents, WhatsApp chatbots, n8n integrations and custom software. Cut manual work and respond faster to customers.',
     skip: 'Skip to content', navLabel: 'Main navigation', languages: 'Language',
     homeLabel: 'Home',
     breadcrumbsLabel: 'Breadcrumb',
@@ -216,18 +216,18 @@ export const content = {
     credibility: ['3+ years in enterprise systems', 'Native Spanish and English C1'],
     seo: {
       title: 'AI Agents, WhatsApp and n8n Automation | Gonzalo Peña Páez',
-      personDescription: 'Backend .NET developer in Barcelona, with more than three years of .NET/C#, Azure and Oracle PL/SQL at Socius (Chile). Also takes freelance AI, automation and integration projects. Native Spanish, English C1.',
+      personDescription: 'Backend .NET developer with more than three years of .NET/C#, Azure and Oracle PL/SQL at Socius. Also takes international freelance AI, automation and integration projects. Native Spanish, English C1.',
       homeJobTitle: 'Freelance software and backend .NET developer',
       jobTitle: 'Backend .NET Developer',
       serviceName: 'AI automation and custom software development',
-      homeImageAlt: 'Gonzalo Peña Páez: AI agents, WhatsApp chatbots, n8n integrations and custom software in Barcelona.',
-      imageAlt: 'Gonzalo Peña Páez: backend .NET developer in Barcelona, automation and integrations.'
+      homeImageAlt: 'Gonzalo Peña Páez: AI agents, WhatsApp chatbots, n8n integrations and custom software.',
+      imageAlt: 'Gonzalo Peña Páez: backend .NET developer, AI automation and integrations.'
     },
     profilePage: {
-      title: 'Gonzalo Peña Páez | Backend .NET Developer in Barcelona',
-      description: 'Backend .NET developer in Barcelona. 3+ years at Socius (C#, Azure, Oracle PL/SQL). Native Spanish, English C1. Open to roles.',
+      title: 'Gonzalo Peña Páez | Backend .NET Developer',
+      description: 'Backend .NET developer with 3+ years at Socius (C#, Azure, Oracle PL/SQL). Native Spanish, English C1. Open to remote and international roles.',
       h1: 'Gonzalo Peña Páez, backend .NET developer',
-      intro: 'I am a backend developer with more than three years of .NET/C#, Azure and Oracle PL/SQL at Socius, in Chile. I now live in Barcelona. Native Spanish and English C1. I am looking for a backend .NET role.',
+      intro: 'I am a backend developer with more than three years of .NET/C#, Azure and Oracle PL/SQL at Socius. Native Spanish and English C1. I am looking for a remote or international backend .NET role.',
       nav: { self: 'Profile', services: 'Services' },
       toolsTitle: 'Tools',
       professionalTools: 'Professional experience',
@@ -239,7 +239,7 @@ export const content = {
       servicesLink: 'Looking for a project? See services'
     },
     aboutTitle: 'About',
-    about: 'I am a backend developer with more than three years of .NET/C#, Azure and Oracle PL/SQL at Socius, in Chile. I now live in Barcelona. Native Spanish and English C1. I apply that enterprise systems background to build AI agents, WhatsApp chatbots, n8n integrations, and custom software that hold up in daily operations.',
+    about: 'I am a backend developer with more than three years of .NET/C#, Azure and Oracle PL/SQL at Socius. Native Spanish and English C1. I apply that enterprise systems background to build AI agents, WhatsApp chatbots, n8n integrations, and custom software for remote teams and businesses worldwide.',
     demo: {
       label: 'Example automation', title: 'WhatsApp Assistant', subtitle: 'Connected to your stack', badge: 'n8n + AI',
       customerLabel: 'Customer, 10:14', question: 'Hi, what’s the status of order #4821?',
@@ -297,8 +297,8 @@ export const content = {
         answer: 'Yes. Starting with one repetitive, well-defined process lets us validate the delivery with real examples from your operation before expanding.'
       },
       {
-        question: 'Do you work only with companies in Barcelona or also remotely?',
-        answer: 'I am based in Barcelona and work remotely with teams across Spain, Europe, and Latin America in both English and Spanish.'
+        question: 'Do you work remotely with international teams and businesses?',
+        answer: 'Yes. I work remotely with international teams and businesses in both English and Spanish, coordinating walkthroughs and handovers around your time zone.'
       }
     ] satisfies FaqItem[],
     experienceTitle: 'Experience in practice.',
@@ -363,7 +363,7 @@ export const content = {
         message_long: 'Your message cannot exceed 2000 characters.'
       }
     },
-    email: 'Send an email', linkedin: 'Connect on LinkedIn', github: 'View GitHub', footer: 'AI automation and custom software in Barcelona'
+    email: 'Send an email', linkedin: 'Connect on LinkedIn', github: 'View GitHub', footer: 'Remote AI automation and custom software'
   }
 } satisfies Record<Language, unknown>;
 

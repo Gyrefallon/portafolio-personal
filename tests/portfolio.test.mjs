@@ -77,16 +77,17 @@ for (const [language, html, title, projectLink, contactLink, lead] of [
 }
 
 test('the bilingual About section follows the existing animated hero, precedes services, and keeps job-seeking on the profile page', () => {
-  for (const [page, heading, location, freelanceAvailability, jobSeekingPhrase] of [
-    [es, 'Sobre mí', 'Ahora vivo en Barcelona.', 'Disponible para proyectos freelance', 'Abierto a empleo'],
-    [en, 'About', 'I now live in Barcelona.', 'Available for freelance projects', 'Open to employment']
+  for (const [page, heading, scopePhrase, freelanceAvailability, jobSeekingPhrase] of [
+    [es, 'Sobre mí', 'en cualquier ubicación.', 'Disponible para proyectos freelance', 'Abierto a empleo'],
+    [en, 'About', 'businesses worldwide.', 'Available for freelance projects', 'Open to employment']
   ]) {
     assert.match(page, /data-chat-demo/);
     const about = page.match(/<section[^>]*id="about"[\s\S]*?<\/section>/)?.[0] ?? '';
     assert.match(about, new RegExp(`<h2[^>]*>${heading}</h2>`));
-    for (const phrase of ['Socius', 'Oracle PL/SQL', location]) assert.ok(about.includes(phrase), phrase);
+    for (const phrase of ['Socius', 'Oracle PL/SQL', scopePhrase]) assert.ok(about.includes(phrase), phrase);
     assert.ok(page.includes(freelanceAvailability), freelanceAvailability);
     assert.ok(!page.includes(jobSeekingPhrase), `Home page should not mix job-seeking copy: ${jobSeekingPhrase}`);
+    assert.doesNotMatch(page, /barcelona/i, 'Site copy must remain international without Barcelona references');
     assert.ok(page.indexOf('data-chat-demo') < page.indexOf('id="about"'));
     assert.ok(page.indexOf('id="about"') < page.indexOf('id="services"'));
   }

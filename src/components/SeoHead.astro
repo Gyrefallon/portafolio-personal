@@ -64,10 +64,7 @@ const alternateLanguage = language === 'es' ? 'en' : 'es';
 const personId = `${homeUrls.es}#person`;
 const websiteId = `${homeUrls.es}#website`;
 const homeLocation = location[language].trim();
-const areaServed = [
-  { '@type': 'City', name: 'Barcelona' },
-  { '@type': 'Country', name: language === 'es' ? 'España' : 'Spain' }
-];
+const areaServed = { '@type': 'Place', name: 'Worldwide' };
 
 const person = {
   '@type': 'Person',
